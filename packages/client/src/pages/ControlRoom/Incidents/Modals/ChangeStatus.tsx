@@ -8,7 +8,15 @@ import React, {
 } from 'react'
 import { AddValuesProps, CloseINCProps } from '../interfaces'
 import { Typography, Chip, useTheme } from '@mui/material'
-import { ButtonsModalSection } from 'components/Buttons'
+import {
+  ButtonsModalSection,
+  DropDownINC,
+  emptyOptionsDD,
+  Options,
+  BoxModal,
+  MuiDiv,
+  LinearProgressWithLabel,
+} from 'components/index.components'
 import {
   useForm,
   useFieldArray,
@@ -20,12 +28,8 @@ import {
   TextFieldIncidents,
 } from 'components/TextFields'
 import { colorIndicator, MapINCStatusCloseInputFields } from '../data'
-import { DropDownINC, emptyOptionsDD } from 'components/DropDown'
-import { Options } from 'components/DropDown/interface'
-import { useIncidents } from 'hooks/incidents/useINC'
+import { useIncidents } from 'hooks/index.hooks'
 import { fileValidation } from 'utils/validatorRules'
-import { BoxModal, MuiDiv } from 'components/MUI'
-import { LinearProgressWithLabel } from 'components/LinearProgress/LinearProgress'
 import { useUploadProgress } from 'api/useUploadProgress'
 import CloudUploadOutlinedIcon from '@mui/icons-material/CloudUploadOutlined'
 import { ITheme } from 'themes/themeConfig'

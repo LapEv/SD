@@ -1,13 +1,16 @@
 import React, { memo, useState, useEffect, DragEvent } from 'react'
 import { Typography } from '@mui/material'
-import { ButtonsSectionNoSubmit } from 'components/Buttons'
-import { useIncidents } from 'hooks/incidents/useINC'
+import {
+  ButtonsSectionNoSubmit,
+  BoxModal,
+  MuiDiv,
+} from 'components/index.components'
+import { useIncidents } from 'hooks/index.hooks'
 import { ChooseModalProps } from '../interfaces'
 import {
   ChangeINCStateStatuses,
   INCStatuses,
 } from 'store/slices/incidents/interfaces'
-import { BoxModal, MuiDiv } from 'components/MUI'
 
 export const ChangeStateStatuses = memo(
   React.forwardRef<unknown, ChooseModalProps>(

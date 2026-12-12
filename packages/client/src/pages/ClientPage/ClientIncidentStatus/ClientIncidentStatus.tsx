@@ -1,5 +1,5 @@
 import { Container, Typography } from '@mui/material'
-import { MuiDiv } from 'components/MUI'
+import { MuiDiv } from 'components/index.components'
 import { memo } from 'react'
 
 export const ClientIncidentStatus = memo(() => {

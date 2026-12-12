@@ -4,18 +4,17 @@ import {
   ClearSearchModalSection,
   IconPopoverButton,
   RotateButton,
-} from 'components/Buttons'
-import { Item } from 'components/CheckBoxGroup'
-import { DataList } from 'components/CheckBoxGroup/interface'
-import { TextField } from 'components/TextFields'
+  Item,
+  DataList,
+  TextField,
+  MuiDiv,
+} from 'components/index.components'
 import { useFilteredData } from 'hooks/useFilteredData'
-import { useAuth } from 'hooks/auth/useAuth'
+import { useAuth, useObjects } from 'hooks/index.hooks'
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline'
-import { useObjects } from 'hooks/objects/useObjects'
 import { AddObject } from '../../Modals'
 import { ModalTitles } from '../../data'
 import { IObjectList } from '../../interfaces'
-import { MuiDiv } from 'components/MUI'
 
 export const ContractObjectList = memo(
   ({ objectID, onChooseItems }: IObjectList) => {

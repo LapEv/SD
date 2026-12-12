@@ -2,11 +2,9 @@ import { useState, memo, useEffect } from 'react'
 import { Box, ListItemText, ListItemButton } from '@mui/material'
 import Collapse from '@mui/material/Collapse'
 import { User } from 'storeAuth/interfaces'
-import { RotateButton } from 'components/Buttons'
+import { RotateButton, MuiDiv } from 'components/index.components'
+import { useAuth, useFiles } from 'hooks/index.hooks'
 import { ProfileData } from './'
-import { useAuth } from 'hooks/auth/useAuth'
-import { MuiDiv } from 'components/MUI'
-import { useFiles } from 'hooks/files/useFiles'
 
 export const ListUsers = memo((user: User) => {
   const [

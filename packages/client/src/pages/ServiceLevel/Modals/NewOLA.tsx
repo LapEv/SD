@@ -6,15 +6,17 @@ import {
   Controller,
   useFormState,
 } from 'react-hook-form'
-import { TextField } from 'components/TextFields'
+import {
+  TextField,
+  ButtonsModalSection,
+  DropDown,
+  emptyOptionsDD,
+  Options,
+  BoxModal,
+} from 'components/index.components'
+import { useSLA, useIncidents } from 'hooks/index.hooks'
 import { ChooseModalProps, AddValuesProps } from './interfaces'
 import { MapOLAInputFields } from '../data'
-import { ButtonsModalSection } from 'components/Buttons'
-import { useSLA } from 'hooks/sla/useSLA'
-import { DropDown, emptyOptionsDD } from 'components/DropDown'
-import { Options } from 'components/DropDown/interface'
-import { useIncidents } from 'hooks/incidents/useINC'
-import { BoxModal } from 'components/MUI'
 
 export const NewOLA = memo(
   React.forwardRef<unknown, ChooseModalProps>(

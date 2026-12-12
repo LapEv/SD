@@ -1,13 +1,13 @@
 import { IconButton } from '@mui/material'
 import { MuiDiv, MuiSpan } from 'components/MUI'
 import { LeftArrow, RightArrow } from 'components/SVGIcons'
-import { useFiles } from 'hooks/files/useFiles'
+import { useFiles } from 'hooks/index.hooks'
 import { useEffect, useState } from 'react'
 import { FilesData } from 'store/slices/files/interfaces'
 import { ViewImage } from './ViewImage'
 import CircularProgress from '@mui/material/CircularProgress'
 import { ViewButtons } from './ViewButtons'
-import { convertFileSize } from 'utils/convertFileSize'
+import { convertFileSize } from 'utils/index.utils'
 
 export const ViewFile = () => {
   const [{ viewFiles, isLoadingFiles }, { getViewFile, setViewFilePanel }] =

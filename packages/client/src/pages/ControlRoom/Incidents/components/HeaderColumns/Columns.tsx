@@ -1,6 +1,6 @@
-import { MuiDiv } from 'components/MUI'
+import { MuiDiv } from 'components/index.components'
 import { IColumns, INC_Data, INC_HeadCell } from '../../interfaces'
-import { useTableINC } from 'hooks/tableINC/useTableINC'
+import { useTableINC } from 'hooks/index.hooks'
 import { Box, Divider, TableCell, TableSortLabel } from '@mui/material'
 import { visuallyHidden } from '@mui/utils'
 import { DragEvent, MouseEvent, useRef } from 'react'

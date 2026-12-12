@@ -2,19 +2,23 @@ import React, { memo } from 'react'
 import { AddValuesProps, ChooseModalProps } from '../interfaces'
 import { useState, useEffect } from 'react'
 import { Typography } from '@mui/material'
-import { ButtonsModalSection } from 'components/Buttons'
-import { DropDown, emptyOptionsDD } from 'components/DropDown'
-import { Options } from 'components/DropDown/interface'
+import {
+  ButtonsModalSection,
+  emptyOptionsDD,
+  Options,
+  BoxModal,
+  MuiDiv,
+  DropDown,
+  TextField,
+} from 'components/index.components'
 import {
   useForm,
   useFieldArray,
   Controller,
   useFormState,
 } from 'react-hook-form'
-import { TextField } from 'components/TextFields'
 import { MapTypesOfWorkInputFields } from '../data'
-import { useIncidents } from 'hooks/incidents/useINC'
-import { BoxModal, MuiDiv } from 'components/MUI'
+import { useIncidents } from 'hooks/index.hooks'
 
 export const ChangeTypeOfWork = memo(
   React.forwardRef<unknown, ChooseModalProps>(

@@ -1,10 +1,8 @@
-// import { ContextRunner } from 'express-validator'
 import type { Request, Response, NextFunction } from 'express'
 import { check } from 'express-validator'
-import { SystemRepos, userRepos } from '../db'
-import { ISystem } from '/models/system'
+import { SystemRepos, UsersRepos } from 'db'
+import { ISystem } from 'models/index.models'
 
-// export const checkRegDataMiddleware = (validations: ContextRunner[]) => {
 export const checkRegDataMiddleware = async (
   req: Request,
   res: Response,
@@ -23,7 +21,7 @@ export const checkRegDataMiddleware = async (
     check('username', emptyUsername)
       .notEmpty()
       .custom(async value => {
-        const checkUserNotInUse = await userRepos.findOne({
+        const checkUserNotInUse = await UsersRepos.findOne({
           where: { username: value },
         })
         if (checkUserNotInUse) {
@@ -31,14 +29,14 @@ export const checkRegDataMiddleware = async (
         }
       }),
     check('password', lengthLimit).isLength({
-      min: passwordMinLength,
-      max: passwordMaxLength,
+      min: passwordMinLength ?? 5,
+      max: passwordMaxLength ?? 20,
     }),
     check('email', emailCheck)
       .trim()
       .isEmail()
       .custom(async value => {
-        const checkUserNotInUse = await userRepos.findOne({
+        const checkUserNotInUse = await UsersRepos.findOne({
           where: { email: value },
         })
         if (checkUserNotInUse) {

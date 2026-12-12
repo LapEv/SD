@@ -1,5 +1,5 @@
 import { ListItemIcon, ListItemText, MenuItem } from '@mui/material'
-import { useTableINC } from 'hooks/tableINC/useTableINC'
+import { useTableINC } from 'hooks/index.hooks'
 import { Check } from '@mui/icons-material'
 import { INotificationComponent } from '../../interfaces'
 

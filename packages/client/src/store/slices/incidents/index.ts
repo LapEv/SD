@@ -34,7 +34,7 @@ import {
   changeINC,
   changeStatusSVR,
   changeINCAddFiles,
-} from 'api/incidents'
+} from 'api/index.api'
 import { emptyINC } from 'pages/ControlRoom/Incidents/data'
 
 const initialState: INCState = {

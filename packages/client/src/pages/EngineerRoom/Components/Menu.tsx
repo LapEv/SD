@@ -1,5 +1,4 @@
-import { MuiDiv } from 'components/MUI'
-import { RotateButton } from 'components/Buttons'
+import { MuiDiv, RotateButton } from 'components/index.components'
 import { IMenu } from '../interfaces'
 
 export const Menu = ({ open, setOpen }: IMenu) => {

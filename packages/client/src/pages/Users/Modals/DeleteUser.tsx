@@ -2,16 +2,16 @@ import React, { ChangeEvent, memo } from 'react'
 import { ChooseModalProps } from './interfaces'
 import { useState, useEffect, SyntheticEvent } from 'react'
 import { Typography } from '@mui/material'
-import { Item } from 'components/CheckBoxGroup'
 import {
+  Item,
   ButtonsModalSection,
   ClearSearchModalSection,
-} from 'components/Buttons'
-import { useAuth } from 'hooks/auth/useAuth'
-import { TextField } from 'components/TextFields'
+  TextField,
+  BoxModal,
+  MuiDiv,
+} from 'components/index.components'
+import { useAuth, useFilteredData } from 'hooks/index.hooks'
 import { User } from 'storeAuth/interfaces'
-import { useFilteredData } from 'hooks/useFilteredData'
-import { BoxModal, MuiDiv } from 'components/MUI'
 
 export const DeleteUser = memo(
   React.forwardRef<unknown, ChooseModalProps>(

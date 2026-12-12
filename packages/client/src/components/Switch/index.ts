@@ -1,1 +1,0 @@
-export { SwitchMUI } from './Switch'

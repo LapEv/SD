@@ -2,7 +2,7 @@ import { IconButton, Popper, Tooltip } from '@mui/material'
 import { useRef, useState } from 'react'
 import { FilterPaper } from './FilterPaper'
 import FilterListOutlinedIcon from '@mui/icons-material/FilterListOutlined'
-import { useApp } from 'hooks/app/useApp'
+import { useApp } from 'hooks/index.hooks'
 
 export const TableFilter = () => {
   const [{ device }] = useApp()

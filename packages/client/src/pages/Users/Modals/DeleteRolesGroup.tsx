@@ -2,16 +2,16 @@ import React, { ChangeEvent, SyntheticEvent, memo } from 'react'
 import { ChooseModalProps } from './interfaces'
 import { useState, useEffect } from 'react'
 import { Typography } from '@mui/material'
-import { useRoles } from 'hooks/roles/useRoles'
 import {
+  Item,
   ButtonsModalSection,
   ClearSearchModalSection,
-} from 'components/Buttons'
-import { Item } from 'components/CheckBoxGroup'
-import { TextField } from 'components/TextFields'
-import { useFilteredData } from 'hooks/useFilteredData'
+  TextField,
+  BoxModal,
+  MuiDiv,
+} from 'components/index.components'
+import { useRoles, useFilteredData } from 'hooks/index.hooks'
 import { RolesGroup } from 'storeRoles/interfaces'
-import { BoxModal, MuiDiv } from 'components/MUI'
 
 export const DeleteRolesGroup = memo(
   React.forwardRef<unknown, ChooseModalProps>(

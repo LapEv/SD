@@ -6,14 +6,17 @@ import {
   Controller,
   useFormState,
 } from 'react-hook-form'
-import { TextField } from 'components/TextFields'
+import {
+  TextField,
+  ButtonsModalSection,
+  DropDown,
+  emptyOptionsDD,
+  Options,
+  BoxModal,
+} from 'components/index.components'
 import { ChooseModalProps, AddValuesProps } from './interfaces'
 import { MapDepartmentInputFields } from '../data'
-import { ButtonsModalSection } from 'components/Buttons'
-import { useStructure } from 'hooks/structure/useStructure'
-import { DropDown, emptyOptionsDD } from 'components/DropDown'
-import { Options } from 'components/DropDown/interface'
-import { BoxModal } from 'components/MUI'
+import { useStructure } from 'hooks/index.hooks'
 
 export const AddDepartments = memo(
   React.forwardRef<unknown, ChooseModalProps>(

@@ -1,7 +1,7 @@
-import { convertTSToCurrentTZ } from 'utils/convertDate'
+import { convertTSToCurrentTZ } from 'utils/index.utils'
 import { IEngineerINC } from '../interfaces'
 import { CellEngineerINC } from './CellEngineerINC'
-import { MultiTextFieldIncident } from 'components/TextFields'
+import { MultiTextFieldIncident } from 'components/index.components'
 import { CellEngineerINCActs } from './CellEngineerINCActs'
 
 export const Additionally = ({ item }: IEngineerINC) => {

@@ -5,7 +5,6 @@ import {
   operators,
   SETTINGS_DEFAULT,
 } from '../../data'
-import { useTableINC } from 'hooks/tableINC/useTableINC'
 import { useEffect, useState } from 'react'
 import { Check, ExpandLess, ExpandMore } from '@mui/icons-material'
 import { I_INCContracts, INC_HeadCell } from '../../interfaces'
@@ -13,9 +12,12 @@ import {
   ILogicOperator,
   ILogicOperatorLabel,
 } from 'store/slices/tableINC/interfaces'
-import { useMessage } from 'hooks/message/useMessage'
-import { useContracts } from 'hooks/contracts/useContracts'
-import { useApp } from 'hooks/app/useApp'
+import {
+  useTableINC,
+  useMessage,
+  useContracts,
+  useApp,
+} from 'hooks/index.hooks'
 
 export const ContractFilter = () => {
   const [{ device }] = useApp()

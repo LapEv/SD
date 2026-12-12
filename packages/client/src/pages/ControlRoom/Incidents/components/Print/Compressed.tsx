@@ -1,6 +1,6 @@
 import { Box, Typography } from '@mui/material'
-import { MuiDiv } from 'components/MUI'
-import { useIncidents } from 'hooks/incidents/useINC'
+import { MuiDiv } from 'components/index.components'
+import { useIncidents } from 'hooks/index.hooks'
 import { memo } from 'react'
 
 export const Compressed = memo(() => {

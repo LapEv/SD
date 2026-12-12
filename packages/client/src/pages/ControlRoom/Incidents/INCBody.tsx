@@ -1,11 +1,9 @@
 import { Checkbox, TableBody, TableCell, TableRow } from '@mui/material'
-import { useIncidents } from 'hooks/incidents/useINC'
-import { useTableINC } from 'hooks/tableINC/useTableINC'
+import { useIncidents, useTableINC, useFilterINCData } from 'hooks/index.hooks'
 import { useEffect, useMemo } from 'react'
-import { getComparator } from 'utils/getComparator'
+import { getComparator } from 'utils/index.utils'
 import { Cells } from './components/Cells'
 import { columnData } from './data'
-import { useFilterINCData } from 'hooks/useFilterINCData'
 
 export const INCBody = () => {
   const [{ incidents }, { setFilteredLength, setFiltered }] = useIncidents()

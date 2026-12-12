@@ -1,6 +1,5 @@
 import React, { ChangeEvent, memo } from 'react'
 import { Box, Collapse, ListItemButton, Modal } from '@mui/material'
-import { TextField } from 'components/TextFields/'
 import {
   useForm,
   useFieldArray,
@@ -11,20 +10,22 @@ import {
   MapProfileInputFields,
   MapProfileInputFieldsAdminWithoutPassword,
 } from './data'
-import { useAuth } from 'hooks/auth/useAuth'
+import { useAuth, useRoles, useMessage } from 'hooks/index.hooks'
 import { useTheme } from '@mui/material/styles'
 import { ProfileValues } from './interfaces'
-import { Item } from 'components/CheckBoxGroup'
+import {
+  Item,
+  TextField,
+  ButtonsSection,
+  RotateButton,
+  DataList,
+  AvatarBox,
+} from 'components/index.components'
 import { useEffect, useState } from 'react'
-import { useRoles } from 'hooks/roles/useRoles'
-import { ButtonsSection, RotateButton } from 'components/Buttons'
-import { DataList } from 'components/CheckBoxGroup/interface'
-import { deepEqual } from 'utils/deepEqual'
+import { deepEqual } from 'utils/index.utils'
 import { DeleteUserModal } from './Modals/DeleteUserModal'
 import { User } from 'storeAuth/interfaces'
-import { AvatarBox } from 'components/AvatarBox'
 import { ITheme, ThemeMode } from 'themes/themeConfig'
-import { useMessage } from 'hooks/message/useMessage'
 
 export const ProfileData = memo((_user: User) => {
   const modalRef = React.createRef()

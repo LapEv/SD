@@ -2,9 +2,12 @@ import React, { ChangeEvent, memo } from 'react'
 import { ModalProps } from './interfaces'
 import { useState } from 'react'
 import { Typography } from '@mui/material'
-import { ButtonsSectionNoSubmit } from 'components/Buttons'
-import { TextField } from 'components/TextFields'
-import { BoxModal, MuiDiv } from 'components/MUI'
+import {
+  ButtonsSectionNoSubmit,
+  TextField,
+  BoxModal,
+  MuiDiv,
+} from 'components/index.components'
 
 export const DeleteUserModal = memo(
   React.forwardRef<unknown, ModalProps>(

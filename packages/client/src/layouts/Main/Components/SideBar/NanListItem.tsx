@@ -10,7 +10,7 @@ import {
   Divider,
 } from '@mui/material'
 import { controlRoomMenuData } from 'layouts/Main/drawerBarData'
-import { RotateButton } from 'components/Buttons'
+import { RotateButton } from 'components/index.components'
 import { NanListItemProps } from 'layouts/Main/interfaces'
 import { ControlRoomListItem } from 'layouts/Main/Components/SideBar/ControlRoomListItem'
 

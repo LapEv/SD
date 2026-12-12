@@ -7,24 +7,22 @@ import {
   useFormState,
 } from 'react-hook-form'
 import { ChangeEvent, useState } from 'react'
-import { TextField } from 'components/TextFields'
-import { ButtonsSection } from 'components/Buttons'
-import { deepEqual } from 'utils/deepEqual'
+import { TextField, ButtonsSection, MuiDiv } from 'components/index.components'
+import {
+  deepEqual,
+  isEqualArr,
+  convertDateToStringYYYYMMDD,
+} from 'utils/index.utils'
 import { AddValuesAddContract } from 'store/slices/sla/interfaces'
 import { MapContractInputFields } from '../../data'
-import { useAuth } from 'hooks/auth/useAuth'
+import { useAuth, useContracts, useApp } from 'hooks/index.hooks'
 import { Contracts, IContractData } from 'store/slices/contracts/interfaces'
-import { convertDateToStringYYYYMMDD } from 'utils/convertDate'
-import { isEqualArr } from 'utils/isEqualArr'
-import { useContracts } from 'hooks/contracts/useContracts'
 import {
   ContractEquipmentList,
   ContractSLAList,
   ContractObjectList,
   ContractIncStatussesList,
 } from '../..'
-import { MuiDiv } from 'components/MUI'
-import { useApp } from 'hooks/app/useApp'
 
 export const ContractPage = memo(
   ({

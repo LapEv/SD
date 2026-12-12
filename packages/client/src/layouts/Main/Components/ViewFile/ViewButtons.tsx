@@ -1,9 +1,9 @@
 import { IconButton, Tooltip } from '@mui/material'
-import { MuiDiv } from 'components/MUI'
+import { MuiDiv } from 'components/index.components'
 import { ClearRounded } from '@mui/icons-material'
 import FileDownloadOutlinedIcon from '@mui/icons-material/FileDownloadOutlined'
 import DownloadForOfflineOutlinedIcon from '@mui/icons-material/DownloadForOfflineOutlined'
-import { useFiles } from 'hooks/files/useFiles'
+import { useFiles } from 'hooks/index.hooks'
 import { FilesData } from 'store/slices/files/interfaces'
 import { IViewButtons } from 'layouts/Main/interfaces'
 

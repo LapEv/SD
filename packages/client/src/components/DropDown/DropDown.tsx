@@ -1,10 +1,8 @@
 import { useState, useEffect, memo } from 'react'
-import { Autocomplete } from 'components/Autocomplete'
+import { Autocomplete, TextFieldDD } from 'components/index.components'
 import { DataDropDown, Options } from './interface'
-import { emptyOptionsDD } from '.'
-import { TextFieldDD } from 'components/TextFields'
-import { FilterOptions } from './FilterOptions'
-import { ListDropDown } from './components/ListDropDown'
+import { emptyOptionsDD } from './data'
+import { FilterOptions, ListDropDown } from './components/index'
 
 export const DropDown = memo(
   ({

@@ -1,13 +1,15 @@
 import React, { memo, useEffect, useState, SyntheticEvent } from 'react'
 import { ListItemText, ListItemButton, Modal } from '@mui/material'
 import Collapse from '@mui/material/Collapse'
-import { RotateButton, EditButton } from 'components/Buttons'
-import { ModalChangeName } from 'components/ModaQuestions'
-import { useSLA } from 'hooks/sla/useSLA'
+import {
+  RotateButton,
+  EditButton,
+  ModalChangeName,
+  MuiDiv,
+} from 'components/index.components'
+import { useSLA, useAuth } from 'hooks/index.hooks'
 import { IServiceListData } from 'store/slices/sla/interfaces'
 import { SLAPage } from './'
-import { useAuth } from 'hooks/auth/useAuth'
-import { MuiDiv } from 'components/MUI'
 
 export const SLAList = memo(
   ({

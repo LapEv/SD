@@ -6,14 +6,11 @@ import { ExportExcel } from './ExportExcel/ExportExcel'
 import { QuickSearch } from './QuickSearch/QuickSearch'
 import { Print } from './Print/Print'
 import { NewIncidentBar } from './NewIncident/NewIncidentBar'
-import { useAuth } from 'hooks/auth/useAuth'
-import { DropDownMenuToolTip } from 'components/DropDownButtonMenu'
+import { useAuth, useTableINC, useApp } from 'hooks/index.hooks'
+import { DropDownMenuToolTip, MuiDiv } from 'components/index.components'
 import { menuData } from '../menuData'
-import { useTableINC } from 'hooks/tableINC/useTableINC'
 import { FilterElements } from './Filter/FilterElements'
 import { QuickFilter } from './QuickFilter/QuickFilter'
-import { useApp } from 'hooks/app/useApp'
-import { MuiDiv } from 'components/MUI'
 
 export const CustomToolbar = () => {
   const [{ superAdmin }] = useAuth()

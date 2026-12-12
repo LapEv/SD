@@ -1,11 +1,8 @@
 import { Divider } from '@mui/material'
-import { TextButton } from 'components/Buttons'
-import { useAuth } from 'hooks/auth/useAuth'
-import { useTableINC } from 'hooks/tableINC/useTableINC'
+import { TextButton } from 'components/index.components'
+import { useAuth, useTableINC, useSystem, useMessage } from 'hooks/index.hooks'
 import { useEffect } from 'react'
 import { ISavedButtonTemplate } from '../../interfaces'
-import { useSystem } from 'hooks/system/useSystem'
-import { useMessage } from 'hooks/message/useMessage'
 
 export const SavedButtonTemplate = ({
   setSettingsMenuOpen,

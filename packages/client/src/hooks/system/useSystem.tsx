@@ -1,6 +1,6 @@
 import { useSelector } from 'react-redux'
 import { SystemActions } from './systemActions'
-import { RootState } from 'store/index'
+import { RootState } from 'store/index.store'
 import { useAppDispatch } from 'store/hooks'
 import { SystemState } from 'store/slices/system/interfaces'
 import {
@@ -8,7 +8,7 @@ import {
   generatePassword,
   getSystem,
   setSystem,
-} from 'api/system'
+} from 'api/index.api'
 
 export function useSystem(): [SystemState, SystemActions] {
   const system = useSelector((state: RootState) => state.system)

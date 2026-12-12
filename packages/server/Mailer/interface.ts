@@ -53,12 +53,6 @@ export interface IRegINCfromMail {
   text: string
 }
 
-export interface GetTamplateFromMail {
-  fromAddress: string
-  subjectText: string
-  mailText: string
-}
-
 export interface GetTamplateFromSD {
   newStatus: string
   client: string

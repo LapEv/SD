@@ -16,9 +16,10 @@ import {
   deleteAvatar,
   resetPassword,
   changeUserAppOptionsNoMessage,
-} from 'api/user'
-import { signin, signup } from 'api/user'
-import { RootState } from 'store/index'
+  signin,
+  signup,
+} from 'api/index.api'
+import { RootState } from 'store/index.store'
 import { useAppDispatch } from 'store/hooks'
 import {
   setActiveUserInfo,

@@ -13,12 +13,12 @@ import {
   notificationINCLabel,
   timeIntervalData,
 } from '../../data'
-import { useTableINC } from 'hooks/tableINC/useTableINC'
+import { useTableINC } from 'hooks/index.hooks'
 import { useRef, useState } from 'react'
 import { Check, ExpandLess, ExpandMore, Settings } from '@mui/icons-material'
 import { NotificationsINC } from './NotificationsINC'
 import { TimeInterval } from './TimeInterval'
-import { MuiDiv } from 'components/MUI'
+import { MuiDiv } from 'components/index.components'
 import { SavedButtonTemplate } from './SavedButtonTemplate'
 import { LoadSavedTemplates } from './LoadSavedTemplates'
 

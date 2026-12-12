@@ -6,9 +6,11 @@ import {
   Controller,
   useFormState,
 } from 'react-hook-form'
-import { MultiTextFieldIncident } from 'components/TextFields'
-import { ButtonsModalSection } from 'components/Buttons'
-import { BoxModal } from 'components/MUI'
+import {
+  MultiTextFieldIncident,
+  ButtonsModalSection,
+  BoxModal,
+} from 'components/index.components'
 import { AddValuesProps, CommentWaitINCProps } from '../../interfaces'
 import { MapCommentWaitINCInputFields } from '../../data'
 

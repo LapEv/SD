@@ -1,10 +1,12 @@
-import { DropDownINCFilter, DropDownINCFilterMobile } from 'components/DropDown'
+import {
+  DropDownINCFilter,
+  DropDownINCFilterMobile,
+} from 'components/index.components'
 import { empty_INClist } from 'pages/ControlRoom/Incidents/data'
 import { IListFilter } from 'pages/ControlRoom/Incidents/interfaces'
 import { memo, useEffect, useState } from 'react'
 import { IListFilterComponents } from './interfaces'
-import { useClassifier } from 'hooks/classifier/useClassifier'
-import { useApp } from 'hooks/app/useApp'
+import { useClassifier, useApp } from 'hooks/index.hooks'
 
 export const ListTypicalMalfunction = memo(
   ({ item, filterList, onFilter, disabled }: IListFilterComponents) => {

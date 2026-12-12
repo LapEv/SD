@@ -1,7 +1,7 @@
 import React, { useState, memo } from 'react'
 import { Divider } from '@mui/material'
 import { ChooseModalProps } from '../interfaces'
-import { BoxModalEditINC, MuiDiv } from 'components/MUI'
+import { BoxModalEditINC, MuiDiv } from 'components/index.components'
 import { INC } from 'store/slices/incidents/interfaces'
 import {
   TitleINC,
@@ -15,7 +15,7 @@ import {
   Buttons,
   AddActsModal,
 } from '../index'
-import { deepEqual } from 'utils/deepEqual'
+import { deepEqual } from 'utils/index.utils'
 
 export const ChangeIncident = memo(
   React.forwardRef<unknown, ChooseModalProps>(

@@ -1,5 +1,5 @@
 import { useSelector } from 'react-redux'
-import { RootState } from 'store/index'
+import { RootState } from 'store/index.store'
 import { useAppDispatch } from 'store/hooks'
 import { ClassifierActions } from './ClassifierActions'
 import {
@@ -18,7 +18,7 @@ import {
   getClassifierModelsById,
   getTypicalMalfunctionsById,
   changeModelsInTypicalMalfunction,
-} from 'api/classifier'
+} from 'api/index.api'
 import { ClassifierState } from 'store/slices/classifier/interfaces'
 import {
   resetModels,

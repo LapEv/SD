@@ -1,20 +1,19 @@
-import { departmentStartData } from './department'
-import { divisionStartData } from './division'
-import { userStartData } from './user'
-import { userStatusStartData } from './userStatus'
+import bcrypt from 'bcryptjs'
 import {
   AddressesRepos,
   ClassifierEquipmentRepos,
   ClassifierModelsRepos,
   ClientsRepos,
-  DepartmentRepos,
-  DivisionRepos,
-  // FilesRepos,
+  DepartmentsRepos,
+  DivisionsRepos,
   IncidentRepos,
   IncidentStatusesRepos,
-  OLARepos,
   ObjectsRepos,
+  OLARepos,
   RegionsRepos,
+  RolesGroupRepos,
+  RolesRepos,
+  sequelize,
   SLARepos,
   SystemRepos,
   ThroughModelRolesGroupRepos,
@@ -22,40 +21,42 @@ import {
   TypesCompletedWorkRepos,
   TypesOfWorkRepos,
   TypicalMalfunctionsRepos,
-  UserStatusRepos,
-  roleGroupRepos,
-  roleRepos,
-  sequelize,
-  userRepos,
-} from '../../db'
-import bcrypt from 'bcryptjs'
-import { rolesStartData } from './role'
-import { rolesGroupStartData } from './rolesGroup'
-import { addressesStartData, regionsStartData } from './addresses'
+  UserCategoryRepos,
+  UsersRepos,
+} from 'db'
 import {
+  IAddresses,
+  IClassifierEquipment,
+  IClassifierModels,
+  IDepartment,
+  IDivision,
+  IRegions,
+  IRoles,
+  ITypesOfWork,
+  ITypicalMalfunctions,
+  RolesGroup,
+} from 'models/index.models'
+import {
+  systemStartData,
   equipmentsStartData,
   modelsStartData,
   typ_malfunctionsStartData,
-} from './classifier'
-import { AZStartData, slaStartData } from './sla'
-import { clientsStartData } from './clients'
-import { objectsStartData } from './objects'
-import {
+  addressesStartData,
+  regionsStartData,
+  departmentStartData,
+  divisionStartData,
+  rolesGroupStartData,
+  rolesStartData,
+  userStartData,
+  clientsStartData,
+  objectsStartData,
+  slaStartData,
+  AZStartData,
+  userCategoryStartData,
+  typesCompletedWorkStartData,
   incStatusesStartData,
   typesOfWorkStartData,
-  typesCompletedWorkStartData,
-} from './incident'
-import { IDivision } from '/models/divisions'
-import {
-  IClassifierEquipment,
-  IClassifierModels,
-  ITypicalMalfunctions,
-} from '/models/classifier'
-import { ITypesOfWork } from '/models/incidents'
-import { IAddresses, IRegions } from '/models/adresses'
-import { IDepartment } from '/models/departments'
-import { RolesGroup, IRoles } from '/models/roles'
-import { systemStartData } from './system'
+} from './index.startData'
 
 export const firstStart = async () => {
   try {
@@ -67,11 +68,11 @@ export const firstStart = async () => {
     }
 
     console.log('Check for tables!')
-    const rolesGroup = await roleGroupRepos.getAll()
-    const roles = await roleRepos.getAll()
-    const divisions = await DivisionRepos.getAll()
-    const department = await DivisionRepos.getAll()
-    const users = await userRepos.getAll()
+    const rolesGroup = await RolesGroupRepos.getAll()
+    const roles = await RolesRepos.getAll()
+    const divisions = await DivisionsRepos.getAll()
+    const department = await DivisionsRepos.getAll()
+    const users = await UsersRepos.getAll()
     const regions = await RegionsRepos.getAll()
     const addresses = await AddressesRepos.getAll()
     const equipments = await ClassifierEquipmentRepos.getAll()
@@ -85,7 +86,6 @@ export const firstStart = async () => {
     const typesOfWork = await TypesOfWorkRepos.getAll()
     const typesCompletedWork = await TypesCompletedWorkRepos.getAll()
     const system = await SystemRepos.getAll()
-    // const files = await FilesRepos.getAll()
 
     console.log('End Check for tables!!')
 
@@ -112,13 +112,13 @@ export const firstStart = async () => {
       await RegionsRepos.drop({ cascade: true })
       await ObjectsRepos.drop({ cascade: true })
     } else {
-      console.log('Check Addresses')
+      console.log('Check Addresses & Regions')
       if (addresses.length || regions.length) {
         console.log(
           'Первый запуск таблиц Address и Regions невозможен! Какая-то из таблиц уже существует!',
         )
       } else {
-        console.log('Create Addresses')
+        console.log('Create Addresses & Regions')
         if (!regions.length) {
           const newRegions = (await RegionsRepos.bulkCreate(
             regionsStartData,
@@ -144,22 +144,6 @@ export const firstStart = async () => {
         }
       }
     }
-
-    // const deleteFiles = false
-    // if (deleteFiles) {
-    //   console.log('Delete Files!')
-    //   await FilesRepos.drop({ cascade: true })
-    // } else {
-    //   console.log('Check Files')
-    //   if (files.length) {
-    //     console.log(
-    //       'Первый запуск таблиц Files невозможен! Какая-то из таблиц уже существует!'
-    //     )
-    //   } else {
-    //     console.log('Create Files!')
-    //     await FilesRepos.bulkCreate(typesCompletedWorkStartData)
-    //   }
-    // }
 
     const deleteTypesCompletedWork = false
     if (deleteTypesCompletedWork) {
@@ -193,7 +177,6 @@ export const firstStart = async () => {
         await IncidentStatusesRepos.bulkCreate(incStatusesStartData)
       }
     }
-    console.log('End delete Clients! ')
 
     const deleteSLA = false
     if (deleteSLA) {
@@ -205,7 +188,7 @@ export const firstStart = async () => {
       console.log('Check SLA')
       if (sla.length || ola.length || typesOfWork.length) {
         console.log(
-          'Первый запуск таблиц SLA, OLA, TypesOfWork невозможен! Какая-то из таблиц уже существует!',
+          'Запуск таблиц SLA, OLA, TypesOfWork невозможен! Какая-то из таблиц уже существует!',
         )
       } else {
         console.log('Create SLA')
@@ -218,12 +201,6 @@ export const firstStart = async () => {
             id_typeOfWork: index === 5 ? typesWork[4].id : typesWork[index].id,
           }
         })
-        // const newOLA = olaStartData.map((item, index) => {
-        //   return {
-        //     ...item,
-        //     id_typeOfWork: index <= 0 ? typesWork[index].id : typesWork[1].id,
-        //   }
-        // })
         await SLARepos.bulkCreate(newSLA)
         await SLARepos.create({
           ...AZStartData[0],
@@ -237,12 +214,8 @@ export const firstStart = async () => {
           ...AZStartData[2],
           id_typeOfWork: typesWork[0].id,
         })
-
-        // await OLARepos.bulkCreate(newOLA)
       }
     }
-
-    console.log('End delete SLA!')
 
     const deleteClassifier = false
     if (deleteClassifier) {
@@ -320,8 +293,8 @@ export const firstStart = async () => {
 
     const deleteRoles = false
     if (deleteRoles) {
-      await roleRepos.drop({ cascade: true })
-      await roleGroupRepos.drop({ cascade: true })
+      await RolesRepos.drop({ cascade: true })
+      await RolesGroupRepos.drop({ cascade: true })
     } else {
       if (roles.length || rolesGroup.length) {
         console.log(
@@ -329,13 +302,13 @@ export const firstStart = async () => {
         )
       } else {
         console.log('Start create Roles DB')
-        const newRolesGroup = (await roleGroupRepos.bulkCreate(
+        const newRolesGroup = (await RolesGroupRepos.bulkCreate(
           rolesGroupStartData,
         )) as RolesGroup[]
         const newRolesData = rolesStartData.map(({ role, nameRole }) => {
           return { role, nameRole, active: true }
         })
-        const newRoles = (await roleRepos.bulkCreate(newRolesData)) as IRoles[]
+        const newRoles = (await RolesRepos.bulkCreate(newRolesData)) as IRoles[]
 
         const newthroughRoles = rolesStartData
           .map(({ group, role }) => {
@@ -359,10 +332,10 @@ export const firstStart = async () => {
     const del = false
     if (del) {
       console.log('Delete Users & Divisions')
-      await DepartmentRepos.drop({ cascade: true })
-      await DivisionRepos.drop({ cascade: true })
-      await userRepos.drop({ cascade: true })
-      await UserStatusRepos.drop({ cascade: true })
+      await DepartmentsRepos.drop({ cascade: true })
+      await DivisionsRepos.drop({ cascade: true })
+      await UsersRepos.drop({ cascade: true })
+      await UserCategoryRepos.drop({ cascade: true })
       return
     }
 
@@ -372,7 +345,7 @@ export const firstStart = async () => {
       )
     } else {
       console.log('Create Div, Dep, Users, UserStatusses!')
-      const newDivision = (await DivisionRepos.bulkCreate(
+      const newDivision = (await DivisionsRepos.bulkCreate(
         divisionStartData,
       )) as IDivision[]
       const newDepartmentData = departmentStartData.map(value => {
@@ -383,11 +356,11 @@ export const firstStart = async () => {
           )?.id,
         }
       })
-      const newDepartment = (await DepartmentRepos.bulkCreate(
+      const newDepartment = (await DepartmentsRepos.bulkCreate(
         newDepartmentData,
       )) as IDepartment[]
-      await UserStatusRepos.bulkCreate(userStatusStartData)
-      const rolesGroup = (await roleGroupRepos.findAll({})) as RolesGroup[]
+      await UserCategoryRepos.bulkCreate(userCategoryStartData)
+      const rolesGroup = (await RolesGroupRepos.findAll({})) as RolesGroup[]
       const newuserStartData = userStartData.map(value => {
         const hashPassword = bcrypt.hashSync(value.password, 7)
         return {
@@ -411,7 +384,7 @@ export const firstStart = async () => {
         ({ department, division, rolesGroup, ...obj }) => obj,
         /* eslint-enable @typescript-eslint/no-unused-vars */
       )
-      await userRepos.bulkCreate(userData)
+      await UsersRepos.bulkCreate(userData)
       console.log('Create Div, Dep, Users, UserStatusses completed!')
     }
 

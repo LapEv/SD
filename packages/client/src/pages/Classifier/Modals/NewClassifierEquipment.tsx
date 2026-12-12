@@ -6,12 +6,14 @@ import {
   Controller,
   useFormState,
 } from 'react-hook-form'
-import { TextField } from 'components/TextFields'
+import {
+  TextField,
+  ButtonsModalSection,
+  BoxModal,
+} from 'components/index.components'
+import { useClassifier } from 'hooks/index.hooks'
 import { ChooseModalProps, AddValuesProps } from './interfaces'
 import { MapClassifierInputFields } from '../data'
-import { ButtonsModalSection } from 'components/Buttons'
-import { useClassifier } from 'hooks/classifier/useClassifier'
-import { BoxModal } from 'components/MUI'
 
 export const NewClassifierEquipment = memo(
   React.forwardRef<unknown, ChooseModalProps>(
@@ -29,7 +31,7 @@ export const NewClassifierEquipment = memo(
         name: 'list',
       })
 
-      function changeData({ list }: AddValuesProps) {
+      const changeData = ({ list }: AddValuesProps) => {
         newClassifierEquipment({ equipment: list[0].value })
         handleModal(false)
       }

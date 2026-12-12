@@ -6,18 +6,18 @@ import {
   Controller,
   useFormState,
 } from 'react-hook-form'
-import { TextField } from 'components/TextFields'
-import { ChooseModalProps, AddValuesProps } from './interfaces'
-import { MapRolesGroupInputFields } from '../data'
 import {
+  TextField,
   ButtonsModalSection,
   ClearSearchModalSection,
-} from 'components/Buttons'
-import { useRoles } from 'hooks/roles/useRoles'
+  Item,
+  BoxModal,
+  MuiDiv,
+} from 'components/index.components'
+import { ChooseModalProps, AddValuesProps } from './interfaces'
+import { MapRolesGroupInputFields } from '../data'
 import { NewRolesGroup, Roles } from 'storeRoles/interfaces'
-import { Item } from 'components/CheckBoxGroup'
-import { useFilteredData } from 'hooks/useFilteredData'
-import { BoxModal, MuiDiv } from 'components/MUI'
+import { useFilteredData, useRoles } from 'hooks/index.hooks'
 
 export const AddRolesGroup = memo(
   React.forwardRef<unknown, ChooseModalProps>(

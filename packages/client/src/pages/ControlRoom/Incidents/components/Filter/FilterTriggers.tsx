@@ -1,7 +1,11 @@
 import { memo } from 'react'
 import { Divider, Stack } from '@mui/material'
-import { ClearButton, ClearButtonMobile } from 'components/Buttons'
-import { SelectMUI } from 'components/Select'
+import {
+  ClearButton,
+  ClearButtonMobile,
+  SelectMUI,
+  MuiDiv,
+} from 'components/index.components'
 import { IFilterTriggers, INC_HeadCell, IOperator } from '../../interfaces'
 import {
   columnData,
@@ -9,7 +13,7 @@ import {
   operators,
   SETTINGS_DEFAULT,
 } from '../../data'
-import { useTableINC } from 'hooks/tableINC/useTableINC'
+import { useTableINC, useApp } from 'hooks/index.hooks'
 import { CheckOperators } from 'pages/ControlRoom/Incidents'
 import { Dayjs } from 'dayjs'
 import {
@@ -19,8 +23,6 @@ import {
   ILogicOperatorModel,
 } from 'store/slices/tableINC/interfaces'
 import { FilterValue } from './FilterValue'
-import { MuiDiv } from 'components/MUI'
-import { useApp } from 'hooks/app/useApp'
 
 export const FilterTriggers = memo(
   ({ item, filterList, setFilterList }: IFilterTriggers) => {

@@ -2,18 +2,19 @@ import React, { ChangeEvent, SyntheticEvent, memo } from 'react'
 import { ChooseModalProps } from './interfaces'
 import { useState, useEffect } from 'react'
 import { Typography } from '@mui/material'
-import { useRoles } from 'hooks/roles/useRoles'
 import {
   ButtonsModalSection,
+  DropDown,
+  emptyOptionsDD,
+  Options,
+  TextField,
+  BoxModal,
+  MuiDiv,
+  DataList,
   ClearSearchModalSection,
-} from 'components/Buttons'
-import { DataList } from 'components/CheckBoxGroup/interface'
-import { Item } from 'components/CheckBoxGroup'
-import { DropDown, emptyOptionsDD } from 'components/DropDown'
-import { Options } from 'components/DropDown/interface'
-import { useFilteredData } from 'hooks/useFilteredData'
-import { TextField } from 'components/TextFields'
-import { BoxModal, MuiDiv } from 'components/MUI'
+  Item,
+} from 'components/index.components'
+import { useRoles, useFilteredData } from 'hooks/index.hooks'
 
 export const ChangeRolesGroup = memo(
   React.forwardRef<unknown, ChooseModalProps>(

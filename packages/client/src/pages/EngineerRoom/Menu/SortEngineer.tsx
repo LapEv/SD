@@ -1,4 +1,4 @@
-import { MuiDiv } from 'components/MUI'
+import { MuiDiv } from 'components/index.components'
 import {
   ClickAwayListener,
   IconButton,
@@ -13,8 +13,8 @@ import SwapVertOutlinedIcon from '@mui/icons-material/SwapVertOutlined'
 import SouthOutlinedIcon from '@mui/icons-material/SouthOutlined'
 import NorthOutlinedIcon from '@mui/icons-material/NorthOutlined'
 import { sortEngineerData } from '../data'
-import { useEngineer } from 'hooks/engineer/useEngineer'
-import { Order } from 'utils/getComparator'
+import { useEngineer } from 'hooks/index.hooks'
+import { Order } from 'utils/index.utils'
 
 export const SortEngineer = () => {
   const sortEngineerMenuTriggerRef = useRef<HTMLButtonElement>(null)

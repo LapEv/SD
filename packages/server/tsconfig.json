@@ -21,13 +21,23 @@
     "forceConsistentCasingInFileNames": true,
     "lib": ["DOM", "es2019", "esnext.asynciterable"],
     "types": ["node"],
-    // "baseUrl": ".",
+    "baseUrl": "./",
     "paths": {
-      "*": ["./types/*"],
-      "/*": ["./*"],
+      "*": ["types/*"],
+      "/*": ["./node_modules/*", "../../node_modules/*"],
+      "db": ["./db"],
+      "data/*": ["./data/*"],
+      "Files/*": ["./Files/*"],
+      "mailer/*": ["mailer/*"],
+      "models/*": ["./models/*"],
+      "middleware/*": ["./middleware/*"],
+      "routers/*": ["./routers/*"],
+      "services/*": ["./services/*"],
+      "tasks/*": ["./tasks/*"],
+      "utils/*": ["./utils/*"],
       "react": ["./node_modules/@types/react"]
     },
-    // "typeRoots": ["./types", "./node_modules/@types"],
+    "typeRoots": ["./types", "./node_modules/@types"],
     "skipLibCheck": true,
     "outDir": "dist"
   }

@@ -10,9 +10,9 @@ import {
   newDivision,
   changeNameDivision,
   changeNameDepartment,
-} from 'api/structure'
+} from 'api/index.api'
 import { setActiveDepartment, setActiveDivision } from 'store/slices/structure'
-import { RootState } from 'store/index'
+import { RootState } from 'store/index.store'
 import { StructureState } from 'store/slices/structure/interfaces'
 
 export function useStructure(): [StructureState, StructureActions] {

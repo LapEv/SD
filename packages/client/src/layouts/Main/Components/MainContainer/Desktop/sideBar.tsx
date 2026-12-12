@@ -1,12 +1,11 @@
 import { memo } from 'react'
 import { List, Typography, Link, Divider } from '@mui/material'
-import { Routes } from 'utils/routes'
+import { Routes } from 'utils/index.utils'
 import { useAuth } from 'hooks/auth/useAuth'
-import { LinkButton } from 'components/LinkButton'
+import { LinkButton, MuiDiv } from 'components/index.components'
 import { SideBarProps } from '../../../interfaces'
 import { DataItems } from 'layouts/Main/Components/SideBar/DataItems'
 import { Link as RouterLink } from 'react-router-dom'
-import { MuiDiv } from 'components/MUI'
 import { AvatarBar } from './AvatarBar'
 
 export const SideBar = memo(({ open = false }: SideBarProps) => {
@@ -21,7 +20,7 @@ export const SideBar = memo(({ open = false }: SideBarProps) => {
             className="mainLink"
             component={RouterLink}
             to={`/`}>
-            SBI
+            SD
           </Link>
         ) : (
           <></>

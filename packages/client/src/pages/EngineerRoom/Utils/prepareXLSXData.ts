@@ -1,5 +1,5 @@
 import { INC } from 'store/slices/incidents/interfaces'
-import { convertTSToCurrentTZ } from 'utils/convertDate'
+import { convertTSToCurrentTZ } from 'utils/index.utils'
 import { engineerLabelsForExcel } from '../data'
 
 export const prepareXLSXData = (filtered: INC[]) => {

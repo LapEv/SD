@@ -1,13 +1,10 @@
 import React, { memo, useEffect, useState } from 'react'
 import { Container, Modal, Typography, List } from '@mui/material'
-import { useAuth } from 'hooks/auth/useAuth'
-import { DropDownMenu } from 'components/DropDownButtonMenu'
+import { useAuth, useClients, useApp } from 'hooks/index.hooks'
+import { DropDownMenu, MuiDiv } from 'components/index.components'
 import { menuData } from './data'
 import { ChooseModal } from './Modals/ChooseModal'
-import { useClients } from 'hooks/clients/useClients'
 import { ClientsList } from './ClientsList'
-import { MuiDiv } from 'components/MUI'
-import { useApp } from 'hooks/app/useApp'
 
 export const ClientsPage = memo(() => {
   const modalClientRef = React.createRef()

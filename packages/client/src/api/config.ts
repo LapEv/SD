@@ -1,5 +1,5 @@
 import axios, { InternalAxiosRequestConfig } from 'axios'
-import { store } from 'store/index'
+import { store } from 'store/index.store'
 import { setViewFilePanel } from 'store/slices/files'
 import { setModal } from 'store/slices/tableINC'
 import { clearUser } from 'storeAuth/index'
@@ -145,7 +145,7 @@ export const ApiEndPoints = {
     getTypesCompletedWork: 'incidents/getTypesCompletedWork',
     newTypeCompletedWork: 'incidents/newTypeCompletedWork',
     deleteTypesCompletedWork: 'incidents/deleteTypesCompletedWork',
-    changeTypesCompletedWork: 'changeTypesCompletedWork',
+    changeTypesCompletedWork: 'incidents/changeTypesCompletedWork',
     checkForCloseINC: 'incidents/checkForCloseINC',
   },
   Files: {

@@ -1,6 +1,5 @@
-import { mailConst } from '../../../data/const'
-import { checkOurMail } from '../../../Mailer/checkOurMail'
-import { MailDataChangeStatus } from '/Mailer/interface'
+import { mailConst } from 'data/const'
+import { checkOurMail, MailDataChangeStatus } from 'mailer/index.mailer'
 
 export const htmlChangeStatus = async ({
   incident,

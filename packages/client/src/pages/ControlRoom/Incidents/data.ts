@@ -975,7 +975,7 @@ export const MapINCInputFields = [
     // tabIndex: 10,
   },
   {
-    name: 'cientINC',
+    name: 'clientINC',
     label: 'Введите клиентский номер',
     validation: NoRequiredValidation,
     type: 'text',
@@ -999,7 +999,7 @@ export const MapINCInputFields = [
     // tabIndex: 13,
   },
   {
-    name: 'comments',
+    name: 'comment',
     label: 'Введите комментарии',
     validation: commentINCValidation,
     type: 'text',
@@ -1013,7 +1013,7 @@ export const MapINCMobileInputFields = [
     name: 'client',
     label: 'Выберите клиента',
     validation: NoRequiredValidation,
-    type: 'text',
+    type: 'dropdown',
     required: true,
     // tabIndex: 1,
   },
@@ -1083,7 +1083,7 @@ export const MapINCMobileInputFields = [
     // tabIndex: 9,
   },
   {
-    name: 'cientINC',
+    name: 'clientINC',
     label: 'Введите клиентский номер',
     validation: NoRequiredValidation,
     type: 'text',
@@ -1114,9 +1114,8 @@ export const MapINCMobileInputFields = [
     required: false,
     // tabIndex: 13,
   },
-
   {
-    name: 'comments',
+    name: 'comment',
     label: 'Введите комментарии',
     validation: commentINCValidation,
     type: 'text',

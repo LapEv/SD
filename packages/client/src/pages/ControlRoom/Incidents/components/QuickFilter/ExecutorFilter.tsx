@@ -6,7 +6,6 @@ import {
   operators,
   SETTINGS_DEFAULT,
 } from '../../data'
-import { useTableINC } from 'hooks/tableINC/useTableINC'
 import { useEffect, useState } from 'react'
 import { Check, ExpandLess, ExpandMore } from '@mui/icons-material'
 import { useIncidents } from 'hooks/incidents/useINC'
@@ -15,9 +14,7 @@ import {
   ILogicOperator,
   ILogicOperatorLabel,
 } from 'store/slices/tableINC/interfaces'
-import { useMessage } from 'hooks/message/useMessage'
-import { useAuth } from 'hooks/auth/useAuth'
-import { useApp } from 'hooks/app/useApp'
+import { useTableINC, useMessage, useAuth, useApp } from 'hooks/index.hooks'
 
 export const ExecutorFilter = () => {
   const [{ device }] = useApp()

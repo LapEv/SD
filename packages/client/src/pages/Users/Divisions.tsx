@@ -1,11 +1,10 @@
-import { useStructure } from 'hooks/structure/useStructure'
 import { memo, useEffect, useState } from 'react'
 import { ListItemText, ListItemButton } from '@mui/material'
 import { Division } from 'store/slices/structure/interfaces'
 import Collapse from '@mui/material/Collapse'
-import { RotateButton } from 'components/Buttons'
+import { RotateButton, MuiDiv } from 'components/index.components'
+import { useStructure } from 'hooks/index.hooks'
 import { DepartmentData } from './Department'
-import { MuiDiv } from 'components/MUI'
 
 export const Divisions = memo(
   ({ divisionName, id_division, Departments }: Division) => {

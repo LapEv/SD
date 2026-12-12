@@ -1,7 +1,7 @@
 import { createRef, SyntheticEvent } from 'react'
 import { Modal } from '@mui/material'
 import { ChooseModal } from './ChooseModal'
-import { useTableINC } from 'hooks/tableINC/useTableINC'
+import { useTableINC } from 'hooks/index.hooks'
 
 export const MUIModal = () => {
   const [{ modal }, { setModal }] = useTableINC()

@@ -1,5 +1,5 @@
 import { useSelector } from 'react-redux'
-import { RootState } from 'store/index'
+import { RootState } from 'store/index.store'
 import { useAppDispatch } from 'store/hooks'
 import { INCActions } from './incActions'
 import { INCEngineerState } from 'store/slices/engineer/interface'
@@ -19,7 +19,7 @@ import {
   changeStatusDoneSVR,
   getINCsByFieldEngineer,
   getINCbyID,
-} from 'api/engineer'
+} from 'api/index.api'
 
 export function useEngineer(): [INCEngineerState, INCActions] {
   const engineer = useSelector((state: RootState) => state.engineer)

@@ -1,7 +1,6 @@
-import { Button } from 'components/Buttons'
 import { memo } from 'react'
 import { HandleSection } from './interfaces'
-import { MuiDiv } from 'components/MUI'
+import { Button, MuiDiv } from 'components/index.components'
 
 export const ButtonsSection = memo(
   ({

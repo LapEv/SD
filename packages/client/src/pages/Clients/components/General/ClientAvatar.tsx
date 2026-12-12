@@ -1,6 +1,5 @@
 import { Box, IconButton, TextField, useTheme } from '@mui/material'
-import { Button } from 'components/Buttons'
-import { AvatarBox } from 'components/AvatarBox'
+import { Button, AvatarBox } from 'components/index.components'
 import {
   memo,
   useCallback,
@@ -11,9 +10,8 @@ import {
 } from 'react'
 import { FileProps } from 'storeAuth/interfaces'
 import { fileValidationAvatar } from 'utils/validatorRules'
-import { useMessage } from 'hooks/message/useMessage'
+import { useMessage, useSystem } from 'hooks/index.hooks'
 import { ITheme, ThemeMode } from 'themes/themeConfig'
-import { useSystem } from 'hooks/system/useSystem'
 import { ClientAvatarProps } from 'pages/Clients/interfaces'
 
 export const ClientAvatar = memo(

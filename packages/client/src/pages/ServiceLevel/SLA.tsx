@@ -6,21 +6,21 @@ import {
   useFormState,
 } from 'react-hook-form'
 import { ChangeEvent, memo, useEffect, useState } from 'react'
-import { TextField } from 'components/TextFields'
-import { ButtonsSection } from 'components/Buttons'
-import { deepEqual } from 'utils/deepEqual'
+import {
+  TextField,
+  ButtonsSection,
+  Options,
+  DropDown,
+  emptyOptionsDD,
+} from 'components/index.components'
+import { deepEqual } from 'utils/index.utils'
 import {
   IServiceListDataPage,
   SLAList,
   SLAValues,
 } from 'store/slices/sla/interfaces'
-import { useSLA } from 'hooks/sla/useSLA'
+import { useSLA, useAuth, useIncidents, useApp } from 'hooks/index.hooks'
 import { MapOLAViewInputFields, MapSLAViewInputFields } from './data'
-import { useAuth } from 'hooks/auth/useAuth'
-import { Options } from 'components/DropDown/interface'
-import { DropDown, emptyOptionsDD } from 'components/DropDown'
-import { useIncidents } from 'hooks/incidents/useINC'
-import { useApp } from 'hooks/app/useApp'
 
 export const SLAPage = memo(
   ({

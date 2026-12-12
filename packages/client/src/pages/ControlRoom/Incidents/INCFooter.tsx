@@ -1,7 +1,6 @@
 import { TablePagination, Typography } from '@mui/material'
-import { MuiDiv } from 'components/MUI'
-import { useIncidents } from 'hooks/incidents/useINC'
-import { useTableINC } from 'hooks/tableINC/useTableINC'
+import { MuiDiv } from 'components/index.components'
+import { useIncidents, useTableINC } from 'hooks/index.hooks'
 
 export const INCFooter = () => {
   const [{ filteredLength }] = useIncidents()

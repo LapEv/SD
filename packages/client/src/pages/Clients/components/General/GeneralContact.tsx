@@ -1,8 +1,12 @@
 import { Collapse, ListItemButton, ListItemText, Stack } from '@mui/material'
-import { RotateButton } from 'components/Buttons'
-import { MultiTextField, TextField } from 'components/TextFields'
-import { MuiDiv } from 'components/MUI'
-import { useApp } from 'hooks/app/useApp'
+import {
+  RotateButton,
+  MultiTextField,
+  TextField,
+  MuiDiv,
+  Item,
+} from 'components/index.components'
+import { useApp, useClients } from 'hooks/index.hooks'
 import { MapClientGeneralContactsInputFields } from 'pages/Clients/data'
 import {
   ClientsAddValuesProps,
@@ -15,10 +19,8 @@ import {
   useForm,
   useFormState,
 } from 'react-hook-form'
-import { useClients } from 'hooks/clients/useClients'
 import { INewDataContact } from 'store/slices/clients/interfaces'
-import { deepEqual } from 'utils/deepEqual'
-import { Item } from 'components/CheckBoxGroup'
+import { deepEqual } from 'utils/index.utils'
 
 export const GeneralContact = ({
   contact,

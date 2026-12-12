@@ -1,9 +1,10 @@
 import React, { memo, useEffect, useState } from 'react'
-import { useAuth } from 'hooks/auth/useAuth'
-import { DropDownINConTable, emptyOptionsDD } from 'components/DropDown'
-import { Options } from 'components/DropDown/interface'
-import { useIncidents } from 'hooks/incidents/useINC'
-import { useMessage } from 'hooks/message/useMessage'
+import { useAuth, useIncidents, useMessage, useFiles } from 'hooks/index.hooks'
+import {
+  DropDownINConTable,
+  emptyOptionsDD,
+  Options,
+} from 'components/index.components'
 import { Modal } from '@mui/material'
 import { ModalTitles, logs } from '../../data'
 import { ChangeStatus } from '../../Modals/ChangeStatus'
@@ -17,8 +18,7 @@ import {
 import { INCStatuses } from 'store/slices/incidents/interfaces'
 import { CommentWaitINC } from './CommentWaitINC'
 import { CommentReturnINC } from './CommentReturnINC'
-import { convertTSToCurrentTZ } from 'utils/convertDate'
-import { useFiles } from 'hooks/files/useFiles'
+import { convertTSToCurrentTZ } from 'utils/index.utils'
 import { CommentCancel } from './CommentCancel'
 
 export const Status = memo(

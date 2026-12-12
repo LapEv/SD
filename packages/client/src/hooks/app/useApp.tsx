@@ -1,5 +1,5 @@
 import { useSelector } from 'react-redux'
-import { RootState } from 'store/index'
+import { RootState } from 'store/index.store'
 import { useAppDispatch } from 'store/hooks'
 import { AppState } from 'store/slices/app/interfaces'
 import { setDataWidth, setDevice, setbtnDisabled } from 'store/slices/app'

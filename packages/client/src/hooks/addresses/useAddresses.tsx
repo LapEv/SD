@@ -1,5 +1,5 @@
 import { useSelector } from 'react-redux'
-import { RootState } from 'store/index'
+import { RootState } from 'store/index.store'
 import { useAppDispatch } from 'store/hooks'
 import { AddressesActions } from './AddressesActions'
 import { AddressesState } from 'store/slices/addresses/interfaces'
@@ -13,7 +13,7 @@ import {
   deleteRegion,
   changeAddress,
   changeRegion,
-} from 'api/address'
+} from 'api/index.api'
 import { addAddress, clearNewIDAddress } from 'store/slices/addresses'
 
 export function useAddresses(): [AddressesState, AddressesActions] {

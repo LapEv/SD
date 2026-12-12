@@ -1,5 +1,5 @@
 import { useSelector } from 'react-redux'
-import { RootState } from 'store/index'
+import { RootState } from 'store/index.store'
 import { useAppDispatch } from 'store/hooks'
 import { FilesState } from 'store/slices/files/interfaces'
 import { FilesActions } from './filesActions'
@@ -13,7 +13,7 @@ import {
   getViewFile,
   getClientAvatar,
   getAvatarByClientId,
-} from 'api/files'
+} from 'api/index.api'
 import {
   resetUploadFiles,
   setViewFiles,

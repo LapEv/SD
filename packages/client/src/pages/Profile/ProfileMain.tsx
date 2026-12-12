@@ -6,15 +6,12 @@ import {
   Controller,
   useFormState,
 } from 'react-hook-form'
-import { useAuth } from 'hooks/auth/useAuth'
+import { useAuth, useFiles } from 'hooks/index.hooks'
 import { ChangeEvent, memo, useEffect } from 'react'
-import { TextField } from 'components/TextFields'
-import { Button } from 'components/Buttons'
+import { TextField, Button, BoxModal } from 'components/index.components'
 import { ProfileMainProps, ProfileValues } from './interfaces'
 import { ProfileAvatar, ProfileAppOptions } from '.'
-import { useFiles } from 'hooks/files/useFiles'
 import { FilesData } from 'store/slices/files/interfaces'
-import { BoxModal } from 'components/MUI'
 
 export const ProfileMain = memo(({ setModal, dataUser }: ProfileMainProps) => {
   const [

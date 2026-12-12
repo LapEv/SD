@@ -3,19 +3,18 @@ import {
   ClearSearchModalSection,
   IconPopoverButton,
   RotateButton,
-} from 'components/Buttons'
+  MuiDiv,
+  TextField,
+  SelectMUI,
+} from 'components/index.components'
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline'
 import { IGeneralContactBox } from 'pages/Clients/interfaces'
 import { ChangeEvent, createRef, useState } from 'react'
 import { GeneralContact } from './GeneralContact'
-import { MuiDiv } from 'components/MUI'
 import { NewContact } from 'pages/Clients/Modals'
 import { menuFilterActive, ModalTitles } from 'pages/Clients/data'
-import { useAuth } from 'hooks/auth/useAuth'
-import { TextField } from 'components/TextFields'
-import { useFilteredData } from 'hooks/useFilteredData'
+import { useAuth, useFilteredData } from 'hooks/index.hooks'
 import { IClientContact } from 'store/slices/clients/interfaces'
-import { SelectMUI } from 'components/Select'
 
 export const GeneralContactsBox = ({
   clientData,

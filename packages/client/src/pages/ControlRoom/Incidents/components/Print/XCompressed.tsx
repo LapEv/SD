@@ -1,5 +1,5 @@
 import { Box, Typography } from '@mui/material'
-import { useIncidents } from 'hooks/incidents/useINC'
+import { useIncidents } from 'hooks/index.hooks'
 import { memo } from 'react'
 
 export const XCompressed = memo(() => {

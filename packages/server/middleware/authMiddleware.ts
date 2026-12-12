@@ -1,6 +1,6 @@
+import { auth } from 'data/auth'
 import type { Request, Response, NextFunction } from 'express'
 import jwt, { Secret } from 'jsonwebtoken'
-import { auth } from '../data/auth'
 const { SECRET_KEY } = process.env
 
 interface jwtAnswer {

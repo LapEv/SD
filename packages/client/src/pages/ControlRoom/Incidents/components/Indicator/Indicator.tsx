@@ -1,7 +1,6 @@
-import { LinearProgressWithLabel } from 'components/LinearProgress/LinearProgress'
+import { LinearProgressWithLabel, MuiDiv } from 'components/index.components'
 import { IIndicatorCell } from '../../interfaces'
 import { GetIndicatorData } from 'pages/ControlRoom/Incidents'
-import { MuiDiv } from 'components/MUI'
 
 export const Indicator = ({
   timeSLA,

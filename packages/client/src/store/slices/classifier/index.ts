@@ -21,7 +21,7 @@ import {
   getClassifierModelsById,
   getTypicalMalfunctionsById,
   changeModelsInTypicalMalfunction,
-} from 'api/classifier'
+} from 'api/index.api'
 
 const initialState: ClassifierState = {
   equipments: [],

@@ -7,6 +7,7 @@ export interface FilesData {
   mimetype: string
   path: string
   src?: string
+  id_incFiles?: string
 }
 
 export interface UploadFiles {

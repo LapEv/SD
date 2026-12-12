@@ -1,23 +1,19 @@
+import { memo, useEffect, useState } from 'react'
 import {
   MapClientGeneralInfoInputFields,
   MapClientGeneralWebInputFields,
 } from 'pages/Clients/data'
 import { useForm, useFieldArray, useFormState } from 'react-hook-form'
-import { ButtonsSection } from 'components/Buttons'
-import { memo, useEffect, useState } from 'react'
-import { deepEqual } from 'utils/deepEqual'
-import { useClients } from 'hooks/clients/useClients'
-import { BoxModal } from 'components/MUI'
+import { ButtonsSection, BoxModal } from 'components/index.components'
+import { deepEqual } from 'utils/index.utils'
+import { useClients, useApp, useSystem, useFiles } from 'hooks/index.hooks'
 import { ClientsAddValuesProps, IGeneralBox } from 'pages/Clients/interfaces'
 import { GeneralInfo } from './GeneralInfo'
 import { GeneralWeb } from './GeneralWeb'
 import { GeneralContactsBox } from './GeneralContactsBox'
-import { useApp } from 'hooks/app/useApp'
 import { Clients } from 'store/slices/clients/interfaces'
-import { useSystem } from 'hooks/system/useSystem'
 import { ClientAvatar } from './ClientAvatar'
 import { FilesData } from 'store/slices/files/interfaces'
-import { useFiles } from 'hooks/files/useFiles'
 import { passwordClientActive } from 'utils/validatorRules'
 
 export const GeneralBox = memo(({ clientData }: IGeneralBox) => {

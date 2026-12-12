@@ -1,5 +1,5 @@
 import { useSelector } from 'react-redux'
-import { RootState } from 'store/index'
+import { RootState } from 'store/index.store'
 import { useAppDispatch } from 'store/hooks'
 import { SLAState } from 'store/slices/sla/interfaces'
 import { SLAActions } from './slaActions'
@@ -12,7 +12,7 @@ import {
   deleteOLA,
   changeSLA,
   changeOLA,
-} from 'api/sla'
+} from 'api/index.api'
 import { setActiveList, setActiveSLA } from 'store/slices/sla'
 
 export function useSLA(): [SLAState, SLAActions] {

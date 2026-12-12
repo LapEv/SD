@@ -1,9 +1,9 @@
 import { memo } from 'react'
 import { Autocomplete } from '@mui/material'
-import { TextFieldIncidents } from 'components/TextFields'
+import { TextFieldIncidents } from 'components/index.components'
 import { IDropDownINConEdit, Options } from './interface'
-import { emptyOptionsDD } from '.'
-import { ListDropDown } from './components/ListDropDown'
+import { emptyOptionsDD } from './data'
+import { ListDropDown } from './components'
 
 export const DropDownINConEdit = memo(
   ({

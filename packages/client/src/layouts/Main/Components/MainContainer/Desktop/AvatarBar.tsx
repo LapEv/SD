@@ -1,24 +1,14 @@
-import { AvatarBox } from 'components/AvatarBox'
-import { useAuth } from 'hooks/auth/useAuth'
-import { useClients } from 'hooks/clients/useClients'
-import { useFiles } from 'hooks/files/useFiles'
-import { memo, useEffect } from 'react'
-import { FilesData } from 'store/slices/files/interfaces'
-import { Avatar } from 'components/SVGIcons/Avatar'
+import { AvatarBox } from 'components/index.components'
+import { useAuth, useClients } from 'hooks/index.hooks'
+import { memo } from 'react'
+import { Avatar, AvatarClient } from 'components/SVGIcons'
 import { SideBarProps } from 'layouts/Main/interfaces'
-import { AvatarClient } from 'components/SVGIcons/AvatarClient'
 
 export const AvatarBar = memo(({ open }: SideBarProps) => {
   const [{ user, avatar }] = useAuth()
-  const [, { getAvatar, getAvatarByClientId }] = useFiles()
   const [{ avatarClient }] = useClients()
 
   if (user.status === 'client') {
-    useEffect(() => {
-      if (avatarClient && avatarClient.length) return
-      getAvatarByClientId(user.id as string)
-    }, [])
-
     if (avatarClient && avatarClient.length) {
       return (
         <AvatarBox
@@ -43,14 +33,6 @@ export const AvatarBar = memo(({ open }: SideBarProps) => {
   }
 
   if (user.status === 'employee') {
-    useEffect(() => {
-      if (avatar.length) return
-      const file = (user?.Files as FilesData[]) ?? []
-      if (!file.length) return
-      const pathfile = file[0].path
-      getAvatar(pathfile)
-    }, [])
-
     if (avatar && avatar.length) {
       return (
         <AvatarBox

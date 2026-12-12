@@ -1,13 +1,15 @@
 import React, { useEffect, useState, memo, SyntheticEvent } from 'react'
 import { ListItemText, ListItemButton, Modal } from '@mui/material'
 import Collapse from '@mui/material/Collapse'
-import { EditButton, RotateButton } from 'components/Buttons'
-import { ModalChangeName } from 'components/ModaQuestions'
+import {
+  EditButton,
+  RotateButton,
+  ModalChangeName,
+  MuiDiv,
+} from 'components/index.components'
 import { ContractsPage } from 'store/slices/contracts/interfaces'
-import { useContracts } from 'hooks/contracts/useContracts'
+import { useContracts, useAuth } from 'hooks/index.hooks'
 import { ContractPage } from '../..'
-import { useAuth } from 'hooks/auth/useAuth'
-import { MuiDiv } from 'components/MUI'
 
 export const ContractsList = memo(
   ({

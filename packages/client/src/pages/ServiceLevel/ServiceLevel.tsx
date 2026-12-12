@@ -1,12 +1,10 @@
 import React, { memo, useState } from 'react'
 import { Container, Modal, Typography, List } from '@mui/material'
-import { useAuth } from 'hooks/auth/useAuth'
-import { DropDownMenu } from 'components/DropDownButtonMenu'
+import { useAuth, useApp } from 'hooks/index.hooks'
+import { DropDownMenu, MuiDiv } from 'components/index.components'
 import { ServiceList, menuData } from '.'
 import { ChooseModal } from './Modals/ChooseModal'
 import { ServiceDataList } from './data'
-import { MuiDiv } from 'components/MUI'
-import { useApp } from 'hooks/app/useApp'
 
 export const ServiceLevelPage = memo(() => {
   const modalClientRef = React.createRef()

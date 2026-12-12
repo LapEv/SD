@@ -4,7 +4,7 @@ import {
   changeStatusDoneSVR,
   getINCsByFieldEngineer,
   getINCbyID,
-} from 'api/engineer'
+} from 'api/index.api'
 import { AnswerGetEngineerINC, INCEngineerState } from './interface'
 import { INC, IncidentLogsForINC } from '../incidents/interfaces'
 import { SETTINGS_DEFAULT, SETTINGS_STORAGE_KEY } from 'pages/EngineerRoom/data'

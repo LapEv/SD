@@ -1,8 +1,8 @@
-import { MuiDiv } from 'components/MUI'
+import { MuiDiv } from 'components/index.components'
 import { IconButton, Tooltip } from '@mui/material'
 import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined'
 import AddCircleOutlineOutlinedIcon from '@mui/icons-material/AddCircleOutlineOutlined'
-import { useFiles } from 'hooks/files/useFiles'
+import { useFiles } from 'hooks/index.hooks'
 import { ICellEngineerINCActs } from '../interfaces'
 
 export const CellEngineerINCActs = ({

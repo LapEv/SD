@@ -6,13 +6,15 @@ import {
   Controller,
   useFormState,
 } from 'react-hook-form'
-import { TextField } from 'components/TextFields'
-import { ChooseModalProps, AddValuesProps } from '../interfaces'
-import { ButtonsModalSection } from 'components/Buttons'
+import {
+  TextField,
+  ButtonsModalSection,
+  BoxModal,
+  MuiDiv,
+} from 'components/index.components'
+import { useTableINC, useAuth } from 'hooks/index.hooks'
+import { AddValuesProps, ChooseModalProps } from '../interfaces'
 import { MapSavedTemplateInputFields } from '../data'
-import { BoxModal, MuiDiv } from 'components/MUI'
-import { useTableINC } from 'hooks/tableINC/useTableINC'
-import { useAuth } from 'hooks/auth/useAuth'
 import { ISavedTemplates } from 'store/slices/tableINC/interfaces'
 
 export const NewSavedTemplate = memo(

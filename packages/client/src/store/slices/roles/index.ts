@@ -11,7 +11,7 @@ import {
   getRolesGroupNotRoles,
   changeNameRolesGroup,
   changeNameRole,
-} from 'api/roles'
+} from 'api/index.api'
 
 const initialState: RolesState = {
   roles: [],

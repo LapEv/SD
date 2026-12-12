@@ -1,7 +1,7 @@
 import { TableCell, useTheme } from '@mui/material'
 import { ICells, overdueLabel } from '../interfaces'
 import { Indicator } from './Indicator/Indicator'
-import { convertTSToCurrentTZ } from 'utils/convertDate'
+import { convertTSToCurrentTZ } from 'utils/index.utils'
 import { Status } from './Status/Status'
 import { Executor } from './Executor/Executor'
 import { Responsible } from './Responsible/Responsible'

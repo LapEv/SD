@@ -1,11 +1,10 @@
-import { throughModelRolesGroup } from './models/roles'
 import { ModelCtor, Sequelize, SequelizeOptions } from 'sequelize-typescript'
 import { Repository } from './types/Repository'
 import {
   roles,
   rolesGroup,
-  division,
-  department,
+  divisions,
+  departments,
   users,
   userStatus,
   clients,
@@ -17,29 +16,27 @@ import {
   typicalMalfunctions,
   sla,
   ola,
-} from './models/index.models'
-import { firstStart } from './data/firstStart/index.startData'
-import { addresses, regions } from './models/adresses'
-import {
-  throughContractsEquipments,
-  throughContractsObjects,
-  throughContractsSLA,
-  throughContractsModels,
-  throughContractsIncStatusses,
-} from './models/contracts'
-import {
+  addresses,
+  regions,
   incident,
   incidentLogs,
   incindentStatuses,
   typesCompletedWork,
   typesOfWork,
-} from './models/incidents'
-import { throughModelTypMalfunctions } from './models/classifier'
-import { files } from './models/files'
+  throughModelTypMalfunctions,
+  files,
+  system,
+  contacts,
+  throughModelRolesGroup,
+  throughContractsEquipments,
+  throughContractsObjects,
+  throughContractsSLA,
+  throughContractsModels,
+  throughContractsIncStatusses,
+} from 'models/index.models'
 import dotenv from 'dotenv'
-import { isDev } from './data/app'
-import { system } from './models/system'
-import { contacts } from './models/contacts'
+import { isDev } from 'data/app'
+import { firstStart } from 'data/firstStart/index.startData'
 
 dotenv.config({ path: '../../.env' })
 
@@ -72,8 +69,8 @@ export const ThroughModelRolesGroup = sequelize.define(
   {},
 )
 
-export const Division = sequelize.define('Division', division, {})
-export const Department = sequelize.define('Department', department, {})
+export const Divisions = sequelize.define('Division', divisions, {})
+export const Departments = sequelize.define('Department', departments, {})
 export const Users = sequelize.define('Users', users, {})
 export const UserStatus = sequelize.define('UserStatus', userStatus, {})
 
@@ -162,8 +159,8 @@ Roles.belongsToMany(RolesGroup, {
 RolesGroup.hasMany(Users, { foreignKey: 'id_rolesGroup' })
 Users.belongsTo(RolesGroup, { foreignKey: 'id_rolesGroup', targetKey: 'id' })
 
-Division.hasMany(Users, { foreignKey: 'id_division' })
-Users.belongsTo(Division, { foreignKey: 'id_division', targetKey: 'id' })
+Divisions.hasMany(Users, { foreignKey: 'id_division' })
+Users.belongsTo(Divisions, { foreignKey: 'id_division', targetKey: 'id' })
 
 Users.hasMany(Files, { foreignKey: 'id_avatarFiles' })
 Files.belongsTo(Users, { foreignKey: 'id_avatarFiles', targetKey: 'id' })
@@ -174,11 +171,11 @@ Files.belongsTo(Clients, {
   targetKey: 'id',
 })
 
-Department.hasMany(Users, { foreignKey: 'id_department' })
-Users.belongsTo(Department, { foreignKey: 'id_department', targetKey: 'id' })
+Departments.hasMany(Users, { foreignKey: 'id_department' })
+Users.belongsTo(Departments, { foreignKey: 'id_department', targetKey: 'id' })
 
-Division.hasMany(Department, { foreignKey: 'id_division' })
-Department.belongsTo(Division, { foreignKey: 'id_division', targetKey: 'id' })
+Divisions.hasMany(Departments, { foreignKey: 'id_division' })
+Departments.belongsTo(Divisions, { foreignKey: 'id_division', targetKey: 'id' })
 
 Regions.hasMany(Addresses, { foreignKey: 'id_region' })
 Addresses.belongsTo(Regions, { foreignKey: 'id_region', targetKey: 'id' })
@@ -349,6 +346,7 @@ Incidents.belongsTo(Users, {
   targetKey: 'id',
   as: 'UserDone',
 })
+
 Users.hasOne(Incidents, {
   foreignKey: 'id_incClosingCheck',
   sourceKey: 'id',
@@ -410,15 +408,15 @@ Files.belongsTo(Incidents, { foreignKey: 'id_incFiles' })
 Incidents.hasMany(IncidentLogs, { foreignKey: 'id_incLog' })
 IncidentLogs.belongsTo(Incidents, { foreignKey: 'id_incLog' })
 
-export const userRepos = new Repository(Users as ModelCtor)
-export const roleGroupRepos = new Repository(RolesGroup as ModelCtor)
-export const roleRepos = new Repository(Roles as ModelCtor)
+export const UsersRepos = new Repository(Users as ModelCtor)
+export const RolesGroupRepos = new Repository(RolesGroup as ModelCtor)
+export const RolesRepos = new Repository(Roles as ModelCtor)
 export const ThroughModelRolesGroupRepos = new Repository(
   ThroughModelRolesGroup as ModelCtor,
 )
-export const DivisionRepos = new Repository(Division as ModelCtor)
-export const DepartmentRepos = new Repository(Department as ModelCtor)
-export const UserStatusRepos = new Repository(UserStatus as ModelCtor)
+export const DivisionsRepos = new Repository(Divisions as ModelCtor)
+export const DepartmentsRepos = new Repository(Departments as ModelCtor)
+export const UserCategoryRepos = new Repository(UserStatus as ModelCtor)
 
 export const RegionsRepos = new Repository(Regions as ModelCtor)
 export const AddressesRepos = new Repository(Addresses as ModelCtor)

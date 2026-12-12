@@ -6,15 +6,17 @@ import {
   useFormState,
 } from 'react-hook-form'
 import { MapPasswordInputFields } from './ProfileFieldsData'
-import { TextField } from 'components/TextFields'
-import { ButtonsModalSection } from 'components/Buttons'
+import {
+  TextField,
+  ButtonsModalSection,
+  BoxModal,
+} from 'components/index.components'
 import {
   ProfileChangePasswordProps,
   ProfileChangePasswordValues,
 } from './interfaces'
-import { useAuth } from 'hooks/auth/useAuth'
+import { useAuth } from 'hooks/index.hooks'
 import { memo } from 'react'
-import { BoxModal } from 'components/MUI'
 
 export const ProfileChangePassword = memo(
   ({ handleModal, userId }: ProfileChangePasswordProps) => {

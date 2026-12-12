@@ -5,13 +5,16 @@ import {
   Controller,
   useFormState,
 } from 'react-hook-form'
-import { useAuth } from 'hooks/auth/useAuth'
+import { useAuth } from 'hooks/index.hooks'
 import { MapLoginFields } from './LoginData'
-import { Button } from 'components/Buttons'
-import { TextField } from 'components/TextFields/'
+import {
+  Button,
+  TextField,
+  BoxModal,
+  MuiDiv,
+} from 'components/index.components'
 import { LoginValues } from './interfaces'
 import { memo } from 'react'
-import { BoxModal, MuiDiv } from 'components/MUI'
 
 export const LoginPageData = memo(() => {
   const [, { signin }] = useAuth()

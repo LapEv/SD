@@ -6,6 +6,7 @@ import dotenv from 'dotenv'
 dotenv.config({ path: '../../.env' })
 export default defineConfig(({ mode }) => {
   return {
+    plugins: [react() as PluginOption[]],
     server: {
       port: Number(process.env.CLIENT_PORT) || 3002,
     },
@@ -17,7 +18,6 @@ export default defineConfig(({ mode }) => {
           : (process.env.SERVER_HOST ?? 'http://www.sdtest.sb-i.ru'),
       ),
     },
-    plugins: [react() as PluginOption[]],
     esbuild: {
       logOverride: { 'this-is-undefined-in-esm': 'silent' },
     },
@@ -44,6 +44,7 @@ export default defineConfig(({ mode }) => {
     },
     build: {
       rollupOptions: {
+        jsx: { mode: 'automatic' },
         onwarn(warning, warn) {
           // Suppress "Module level directives cause errors when bundled" warnings
           if (warning.code === 'MODULE_LEVEL_DIRECTIVE') {

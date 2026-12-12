@@ -6,13 +6,14 @@ import {
   Controller,
   useFormState,
 } from 'react-hook-form'
-import { TextField } from 'components/TextFields'
 import { ChooseModalProps, AddValuesProps } from './interfaces'
 import { MapRegionInputFields } from '../data'
-import { ButtonsModalSection } from 'components/Buttons'
-import { useAddresses } from 'hooks/addresses/useAddresses'
-import { useMessage } from 'hooks/message/useMessage'
-import { BoxModal } from 'components/MUI'
+import {
+  ButtonsModalSection,
+  TextField,
+  BoxModal,
+} from 'components/index.components'
+import { useAddresses, useMessage } from 'hooks/index.hooks'
 
 export const AddRegion = memo(
   React.forwardRef<unknown, ChooseModalProps>(

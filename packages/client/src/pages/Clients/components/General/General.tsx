@@ -1,6 +1,5 @@
 import { Collapse, ListItemButton, ListItemText } from '@mui/material'
-import { RotateButton } from 'components/Buttons'
-import { MuiDiv } from 'components/MUI'
+import { RotateButton, MuiDiv } from 'components/index.components'
 import { memo, useState } from 'react'
 import { GeneralBox } from './GeneralBox'
 import { IClientsList } from 'pages/Clients/interfaces'

@@ -1,13 +1,10 @@
 import React, { memo, useEffect, useState } from 'react'
 import { Container, Typography, List, Modal } from '@mui/material'
-import { useStructure } from 'hooks/structure/useStructure'
-import { DropDownMenu } from 'components/DropDownButtonMenu'
+import { useStructure, useAuth, useApp } from 'hooks/index.hooks'
+import { DropDownMenu, MuiDiv } from 'components/index.components'
 import { ChooseModal } from './Modals'
 import { Divisions } from './'
-import { useAuth } from 'hooks/auth/useAuth'
 import { menuData } from './menuData'
-import { MuiDiv } from 'components/MUI'
-import { useApp } from 'hooks/app/useApp'
 
 export const UsersPage = memo(() => {
   const modalRef = React.createRef()
@@ -57,14 +54,17 @@ export const UsersPage = memo(() => {
         )}
       </MuiDiv>
       <List className={'pageListContainer'}>
-        {divisions.map(({ divisionName, id, Departments }) => (
-          <Divisions
-            divisionName={divisionName}
-            id_division={id}
-            key={id}
-            Departments={Departments}
-          />
-        ))}
+        {divisions.map(
+          ({ divisionName, id, Departments }) =>
+            divisionName !== 'Клиенты' && (
+              <Divisions
+                divisionName={divisionName}
+                id_division={id}
+                key={id}
+                Departments={Departments}
+              />
+            ),
+        )}
       </List>
     </Container>
   )

@@ -1,4 +1,4 @@
-import { getComparator, Order } from 'utils/getComparator'
+import { getComparator, Order } from 'utils/index.utils'
 import { useMemo } from 'react'
 
 export const useFilteredSortedDataByArray = <T>(
@@ -16,8 +16,7 @@ export const useFilteredSortedDataByArray = <T>(
           )
           .sort(
             getComparator(order, orderBy) as
-              | ((a: T, b: T) => number)
-              | undefined,
+              ((a: T, b: T) => number) | undefined,
           )
       : data.sort(
           getComparator(order, orderBy) as ((a: T, b: T) => number) | undefined,

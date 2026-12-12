@@ -1,10 +1,8 @@
 import { Collapse, ListItemButton, ListItemText, Stack } from '@mui/material'
 import { Controller } from 'react-hook-form'
-import { RotateButton } from 'components/Buttons'
-import { TextField } from 'components/TextFields'
+import { RotateButton, TextField, MuiDiv } from 'components/index.components'
 import { ChangeEvent, memo, useState } from 'react'
 import { IGeneralInfo } from 'pages/Clients/interfaces'
-import { MuiDiv } from 'components/MUI'
 
 export const GeneralInfo = memo(
   ({

@@ -1,17 +1,18 @@
 import React, { memo, useEffect, useState } from 'react'
 import { Collapse, ListItemButton, ListItemText, Modal } from '@mui/material'
-import { IconPopoverButton, RotateButton } from 'components/Buttons'
-import { CheckBoxGroups } from 'components/CheckBoxGroup'
-import { ICheckBoxGroupData } from 'components/CheckBoxGroup/interface'
+import {
+  IconPopoverButton,
+  RotateButton,
+  CheckBoxGroups,
+  ICheckBoxGroupData,
+  SelectMUI,
+  MuiDiv,
+} from 'components/index.components'
 import { filterFirstElement } from '../../Modals/data'
-import { SelectMUI } from 'components/Select'
-import { useAuth } from 'hooks/auth/useAuth'
+import { useAuth, useClassifier, useFilteredData } from 'hooks/index.hooks'
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline'
-import { useClassifier } from 'hooks/classifier/useClassifier'
-import { useFilteredData } from 'hooks/useFilteredData'
 import { SwitchToClassifierPage } from '../..'
 import { IEquipmentList } from '../../interfaces'
-import { MuiDiv } from 'components/MUI'
 
 export const ContractEquipmentList = memo(
   ({

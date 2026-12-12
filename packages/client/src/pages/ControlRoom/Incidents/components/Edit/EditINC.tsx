@@ -1,7 +1,7 @@
 import { IconButton } from '@mui/material'
-import { MuiDiv } from 'components/MUI'
+import { MuiDiv } from 'components/index.components'
 import EditNoteOutlinedIcon from '@mui/icons-material/EditNoteOutlined'
-import { useTableINC } from 'hooks/tableINC/useTableINC'
+import { useTableINC } from 'hooks/index.hooks'
 import { IEditINC } from '../../interfaces'
 
 export const EditINC = ({ row }: IEditINC) => {

@@ -1,6 +1,6 @@
+import { distPath, isDev } from 'data/app'
 import express from 'express'
 import path from 'path'
-import { distPath, isDev } from '../data/app'
 
 const staticMiddleware = () => {
   if (isDev) {

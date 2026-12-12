@@ -1,7 +1,7 @@
 import { useState, MouseEvent, memo } from 'react'
 import { Popover, IconButton } from '@mui/material'
 import { IconButtonProps } from './interfaces'
-import { PopoverTypography } from 'components/Popover/PopoverTypography'
+import { PopoverTypography } from 'components/index.components'
 
 export const IconPopoverButton = memo(
   ({

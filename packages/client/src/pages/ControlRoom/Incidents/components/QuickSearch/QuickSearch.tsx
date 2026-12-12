@@ -4,12 +4,10 @@ import {
   TextField,
   Tooltip,
 } from '@mui/material'
-import { MuiDiv } from 'components/MUI'
 import SearchOutlinedIcon from '@mui/icons-material/SearchOutlined'
-import { useRef, useState } from 'react'
-import { useTableINC } from 'hooks/tableINC/useTableINC'
-import { ClearButton } from 'components/Buttons'
-import { useApp } from 'hooks/app/useApp'
+import { useEffect, useRef, useState } from 'react'
+import { useTableINC, useApp } from 'hooks/index.hooks'
+import { ClearButton, MuiDiv } from 'components/index.components'
 
 export const QuickSearch = () => {
   const [{ searchValue }, { setSearchValue }] = useTableINC()
@@ -27,11 +25,20 @@ export const QuickSearch = () => {
     setOpenSearch(false)
   }
 
+  useEffect(() => {
+    if (openSearch) {
+      if (textFiledRef.current) {
+        textFiledRef.current?.focus()
+      }
+    }
+  }, [openSearch])
+
   return (
     <ClickAwayListener onClickAway={ClickAway}>
       <MuiDiv className={'searchFilterBox'}>
         <TextField
-          ref={textFiledRef}
+          // ref={textFiledRef}
+          inputRef={textFiledRef}
           variant="standard"
           className={'searchFilter'}
           sx={{

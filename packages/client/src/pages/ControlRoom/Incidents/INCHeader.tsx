@@ -1,6 +1,6 @@
 import { TableRow, TableHead } from '@mui/material'
 import { columnData } from './data'
-import { useTableINC } from 'hooks/tableINC/useTableINC'
+import { useTableINC } from 'hooks/index.hooks'
 import { useMemo } from 'react'
 import { Columns } from './components/HeaderColumns/Columns'
 import { CheckBoxColumns } from './components/HeaderColumns/CheckBoxColumns'

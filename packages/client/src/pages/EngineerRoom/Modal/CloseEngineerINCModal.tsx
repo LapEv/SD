@@ -1,11 +1,9 @@
 import React from 'react'
 import { Modal } from '@mui/material'
-import { useAuth } from 'hooks/auth/useAuth'
+import { useAuth, useEngineer, useIncidents } from 'hooks/index.hooks'
 import { INC } from 'store/slices/incidents/interfaces'
 import { DataCloseEngineerINC } from '../interfaces'
-import { useEngineer } from 'hooks/engineer/useEngineer'
 import { CloseEngineerINC } from '../Components/CloseEngineerINC'
-import { useIncidents } from 'hooks/incidents/useINC'
 
 export interface ICloseEngineerINCModal {
   openCloseINCModal: boolean

@@ -1,7 +1,6 @@
 import React, { ChangeEvent, memo } from 'react'
 import { useState, useEffect } from 'react'
 import { Typography } from '@mui/material'
-import { Item } from 'components/CheckBoxGroup'
 import { AddValuesProps, ChooseModalProps } from './interfaces'
 import {
   useForm,
@@ -13,15 +12,15 @@ import {
   ButtonsModalSection,
   ClearSearchModalSection,
   IconPopoverButton,
-} from 'components/Buttons'
-import { useAuth } from 'hooks/auth/useAuth'
-import { TextField } from 'components/TextFields'
+  Item,
+  TextField,
+  BoxModal,
+  MuiDiv,
+} from 'components/index.components'
+import { useAuth, useFilteredData, useSystem } from 'hooks/index.hooks'
 import { User } from 'storeAuth/interfaces'
-import { useFilteredData } from 'hooks/useFilteredData'
-import { BoxModal, MuiDiv } from 'components/MUI'
 import { MapResetPasswordNameInputFields } from '../data'
 import LockResetIcon from '@mui/icons-material/LockReset'
-import { useSystem } from 'hooks/system/useSystem'
 
 export const ResetPassword = memo(
   React.forwardRef<unknown, ChooseModalProps>(

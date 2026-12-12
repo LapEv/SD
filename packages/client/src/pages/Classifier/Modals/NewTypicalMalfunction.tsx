@@ -6,16 +6,20 @@ import {
   Controller,
   useFormState,
 } from 'react-hook-form'
-import { TextField } from 'components/TextFields'
 import { ChooseModalProps, AddValuesProps } from './interfaces'
 import { MapTypMalfunctionInputFields } from '../data'
-import { ButtonsModalSection } from 'components/Buttons'
-import { DropDown, emptyOptionsDD } from 'components/DropDown'
-import { Options } from 'components/DropDown/interface'
-import { useClassifier } from 'hooks/classifier/useClassifier'
-import { Item } from 'components/CheckBoxGroup'
+import {
+  TextField,
+  ButtonsModalSection,
+  BoxModal,
+  DropDown,
+  emptyOptionsDD,
+  Item,
+  MuiDiv,
+  Options,
+} from 'components/index.components'
+import { useClassifier } from 'hooks/index.hooks'
 import { ClassifierModels } from 'store/slices/classifier/interfaces'
-import { BoxModal, MuiDiv } from 'components/MUI'
 
 export const NewTypicalMalfunction = memo(
   React.forwardRef<unknown, ChooseModalProps>(
@@ -39,7 +43,7 @@ export const NewTypicalMalfunction = memo(
         name: 'list',
       })
 
-      function changeData({ list }: AddValuesProps) {
+      const changeData = ({ list }: AddValuesProps) => {
         newTypicalMalfunction({
           id_equipment: equipment.id,
           typicalMalfunction: list[0].value,

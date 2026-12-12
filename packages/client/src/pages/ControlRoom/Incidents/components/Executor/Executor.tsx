@@ -1,8 +1,10 @@
 import { memo, useEffect, useMemo, useState } from 'react'
-import { useAuth } from 'hooks/auth/useAuth'
-import { DropDownINConTable, emptyOptionsDD } from 'components/DropDown'
-import { Options } from 'components/DropDown/interface'
-import { useIncidents } from 'hooks/incidents/useINC'
+import { useAuth, useIncidents } from 'hooks/index.hooks'
+import {
+  DropDownINConTable,
+  emptyOptionsDD,
+  Options,
+} from 'components/index.components'
 import { IExecutor } from '../../interfaces'
 import { emptyExecutor } from '../../data'
 

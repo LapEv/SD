@@ -1,6 +1,6 @@
 import { IconButton, Tooltip } from '@mui/material'
 import AddCircleOutlinedIcon from '@mui/icons-material/AddCircleOutlined'
-import { useTableINC } from 'hooks/tableINC/useTableINC'
+import { useTableINC } from 'hooks/index.hooks'
 
 export const NewIncidentBar = () => {
   const [, { setModal }] = useTableINC()

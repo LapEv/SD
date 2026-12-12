@@ -5,17 +5,17 @@ import {
   ButtonsSectionNoSubmit,
   EditButton,
   RotateButton,
-} from 'components/Buttons'
+  Item,
+  ModalChangeName,
+  MuiDiv,
+  DataList,
+} from 'components/index.components'
 import {
   ClassifierModels,
   TypicalMalfunctions,
 } from 'store/slices/classifier/interfaces'
-import { useClassifier } from 'hooks/classifier/useClassifier'
-import { Item } from 'components/CheckBoxGroup'
-import { DataList } from 'components/CheckBoxGroup/interface'
-import { ModalChangeName } from 'components/ModaQuestions'
-import { isEqualArrObjects } from 'utils/isEqualArrObjects'
-import { MuiDiv } from 'components/MUI'
+import { useClassifier } from 'hooks/index.hooks'
+import { isEqualArrObjects } from 'utils/index.utils'
 
 export const Models = memo(
   ({ model, id, typicalModels, TypicalMalfunctions }: ClassifierModels) => {

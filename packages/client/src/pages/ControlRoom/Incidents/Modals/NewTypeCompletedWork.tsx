@@ -6,12 +6,14 @@ import {
   Controller,
   useFormState,
 } from 'react-hook-form'
-import { TextField } from 'components/TextFields'
-import { ButtonsModalSection } from 'components/Buttons'
-import { useIncidents } from 'hooks/incidents/useINC'
+import {
+  TextField,
+  ButtonsModalSection,
+  BoxModal,
+} from 'components/index.components'
+import { useIncidents } from 'hooks/index.hooks'
 import { AddValuesProps, ChooseModalProps } from '../interfaces'
 import { MapTypesCompletedWorkInputFields } from '../data'
-import { BoxModal } from 'components/MUI'
 
 export const NewTypeCompletedWork = memo(
   React.forwardRef<unknown, ChooseModalProps>(

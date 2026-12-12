@@ -1,14 +1,12 @@
 import React from 'react'
 import { Modal } from '@mui/material'
-import { useFiles } from 'hooks/files/useFiles'
-import { useAuth } from 'hooks/auth/useAuth'
+import { useFiles, useAuth, useEngineer } from 'hooks/index.hooks'
 import { INC } from 'store/slices/incidents/interfaces'
 import { FilesData } from 'store/slices/files/interfaces'
 import { DataAddAct } from '../interfaces'
 import { AddEngineerAct } from '../Components/AddEngineerAct'
 import { timeEngineerIntervalData } from '../data'
 import { createLogs } from '../Utils/createLogs'
-import { useEngineer } from 'hooks/engineer/useEngineer'
 
 export interface IAddEngineerActsModal {
   inc: INC

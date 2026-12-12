@@ -1,13 +1,10 @@
 import { Container, List, Modal, Typography } from '@mui/material'
-import { MuiDiv } from 'components/MUI'
+import { MuiDiv, DropDownMenu } from 'components/index.components'
 import { createRef, memo, useEffect, useState } from 'react'
 import { menuData, sections } from './data'
 import { Sections } from './Sections'
-import { useSystem } from 'hooks/system/useSystem'
-import { useAuth } from 'hooks/auth/useAuth'
-import { DropDownMenu } from 'components/DropDownButtonMenu'
+import { useSystem, useAuth, useApp } from 'hooks/index.hooks'
 import { ChooseModal } from './Modals/ChooseModal'
-import { useApp } from 'hooks/app/useApp'
 
 export const SystemPage = memo(() => {
   const [, { getSystem }] = useSystem()

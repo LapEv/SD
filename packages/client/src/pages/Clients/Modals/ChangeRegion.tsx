@@ -2,19 +2,23 @@ import React, { memo } from 'react'
 import { AddValuesProps, ChooseModalProps } from './interfaces'
 import { useState, useEffect } from 'react'
 import { Typography } from '@mui/material'
-import { ButtonsModalSection } from 'components/Buttons'
-import { DropDown, emptyOptionsDD } from 'components/DropDown'
-import { useAddresses } from 'hooks/addresses/useAddresses'
-import { Options } from 'components/DropDown/interface'
+import {
+  ButtonsModalSection,
+  DropDown,
+  emptyOptionsDD,
+  Options,
+  TextField,
+  BoxModal,
+  MuiDiv,
+} from 'components/index.components'
+import { useAddresses } from 'hooks/index.hooks'
 import {
   useForm,
   useFieldArray,
   Controller,
   useFormState,
 } from 'react-hook-form'
-import { TextField } from 'components/TextFields'
 import { MapNewRegionInputFields } from './data'
-import { BoxModal, MuiDiv } from 'components/MUI'
 
 export const ChangeRegion = memo(
   React.forwardRef<unknown, ChooseModalProps>(

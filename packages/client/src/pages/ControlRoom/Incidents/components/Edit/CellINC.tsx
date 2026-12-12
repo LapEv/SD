@@ -1,4 +1,4 @@
-import { MuiDiv } from 'components/MUI'
+import { MuiDiv } from 'components/index.components'
 import { ICellINC } from '../../interfaces'
 
 export const CellINC = ({ label, value }: ICellINC) => {

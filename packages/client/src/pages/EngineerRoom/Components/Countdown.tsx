@@ -1,6 +1,6 @@
-import { MuiDiv } from 'components/MUI'
+import { MuiDiv } from 'components/index.components'
 import Countdown from 'react-countdown'
-import { checkDaysToString } from 'utils/checkDaysToString'
+import { checkDaysToString } from 'utils/index.utils'
 import { ICountdown, ICountdownRender } from '../interfaces'
 
 export const CountdownSLA = ({ timeSLA }: ICountdown) => {

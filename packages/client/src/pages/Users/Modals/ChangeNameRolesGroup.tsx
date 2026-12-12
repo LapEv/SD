@@ -2,11 +2,15 @@ import React, { memo } from 'react'
 import { AddValuesProps, ChooseModalProps } from './interfaces'
 import { useState, useEffect } from 'react'
 import { Typography } from '@mui/material'
-import { useRoles } from 'hooks/roles/useRoles'
-import { ButtonsModalSection } from 'components/Buttons'
-import { DropDown, emptyOptionsDD } from 'components/DropDown'
-import { Options } from 'components/DropDown/interface'
-import { TextField } from 'components/TextFields'
+import {
+  ButtonsModalSection,
+  DropDown,
+  emptyOptionsDD,
+  Options,
+  TextField,
+  BoxModal,
+} from 'components/index.components'
+import { useRoles } from 'hooks/index.hooks'
 import {
   useForm,
   useFieldArray,
@@ -14,7 +18,6 @@ import {
   useFormState,
 } from 'react-hook-form'
 import { MapNewRolesGroupInputFields } from '../data'
-import { BoxModal } from 'components/MUI'
 
 export const ChangeNameRolesGroup = memo(
   React.forwardRef<unknown, ChooseModalProps>(

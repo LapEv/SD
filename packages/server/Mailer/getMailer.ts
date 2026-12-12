@@ -2,10 +2,10 @@ import Connection, { MessageFunctions, ImapMessageAttributes } from 'imap'
 import Imap from 'imap'
 const { simpleParser } = require('mailparser')
 import { ParsedMail } from 'mailparser'
+import { AppConst } from 'data/const'
+import { SystemRepos } from 'db'
+import { ISystem } from 'models/index.models'
 import { checkTemplateFromMail } from './checkTemplate'
-import { SystemRepos } from '../db'
-import { ISystem } from '../models/system'
-import { AppConst } from '/data/const'
 
 export const getEmails = async () => {
   try {

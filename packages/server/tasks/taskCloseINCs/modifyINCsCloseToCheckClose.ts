@@ -1,5 +1,5 @@
-import { IncidentRepos, IncidentStatusesRepos } from '../../db'
-import { IIncindentStatuses, Incindent } from '/models/incidents'
+import { IIncindentStatuses, Incindent } from 'models/index.models'
+import { IncidentRepos, IncidentStatusesRepos } from 'db'
 
 export const modifyINCsCloseToCheckClose = async () => {
   try {

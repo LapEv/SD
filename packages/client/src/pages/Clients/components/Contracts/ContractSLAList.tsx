@@ -1,19 +1,23 @@
 import React, { memo, useEffect, useState } from 'react'
 import { Collapse, ListItemButton, ListItemText, Modal } from '@mui/material'
-import { IconPopoverButton, RotateButton } from 'components/Buttons'
-import { useSLA } from 'hooks/sla/useSLA'
-import { Item } from 'components/CheckBoxGroup'
-import { DataList } from 'components/CheckBoxGroup/interface'
+import {
+  IconPopoverButton,
+  RotateButton,
+  Item,
+  DataList,
+  SelectMUI,
+  MuiDiv,
+} from 'components/index.components'
+import {
+  useSLA,
+  useFilteredData,
+  useAuth,
+  useIncidents,
+} from 'hooks/index.hooks'
 import { filterFirstElement } from '../../Modals/data'
-import { SelectMUI } from 'components/Select'
-import { useFilteredData } from 'hooks/useFilteredData'
-import { useAuth } from 'hooks/auth/useAuth'
-import { NewSLA } from 'pages/ServiceLevel/Modals'
-import { ModalTitles } from 'pages/ServiceLevel/data'
+import { NewSLA, ModalTitles } from 'pages/ServiceLevel'
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline'
-import { useIncidents } from 'hooks/incidents/useINC'
 import { ISLAList } from '../../interfaces'
-import { MuiDiv } from 'components/MUI'
 
 export const ContractSLAList = memo(({ slaID, onChooseItems }: ISLAList) => {
   const modalRef = React.createRef()

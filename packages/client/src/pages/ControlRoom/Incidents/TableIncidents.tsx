@@ -1,20 +1,22 @@
 import { useEffect, memo } from 'react'
-import { useIncidents } from 'hooks/incidents/useINC'
+import {
+  useIncidents,
+  useAuth,
+  useTableINC,
+  useMessage,
+  useFiles,
+} from 'hooks/index.hooks'
 import { Table, TableContainer } from '@mui/material'
-import { useAuth } from 'hooks/auth/useAuth'
 import { INCHeader } from './INCHeader'
 import { INCBody } from './INCBody'
-import { useTableINC } from 'hooks/tableINC/useTableINC'
 import {
   getInitialSettings,
   GetEndDate,
   GetStoredData,
 } from 'pages/ControlRoom/Incidents'
-import { MuiDiv } from 'components/MUI'
+import { MuiDiv } from 'components/index.components'
 import { io } from 'socket.io-client'
 import { baseURL } from 'api/config'
-import { useMessage } from 'hooks/message/useMessage'
-import { useFiles } from 'hooks/files/useFiles'
 import { createINC } from 'store/slices/incidents'
 
 export const TableIncidents = memo(() => {

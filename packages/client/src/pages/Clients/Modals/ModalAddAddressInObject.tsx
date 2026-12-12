@@ -6,14 +6,18 @@ import {
   Controller,
   useFormState,
 } from 'react-hook-form'
-import { TextField } from 'components/TextFields'
 import { AddValuesPropsTwoForms, IModalAddAddressInObject } from './interfaces'
 import { MapNewAddressModalInputFields } from '../data'
-import { ButtonsModalSection } from 'components/Buttons'
-import { DropDown, emptyOptionsDD } from 'components/DropDown'
-import { useAddresses } from 'hooks/addresses/useAddresses'
-import { Options } from 'components/DropDown/interface'
-import { BoxModal, MuiDiv } from 'components/MUI'
+import {
+  ButtonsModalSection,
+  DropDown,
+  emptyOptionsDD,
+  TextField,
+  BoxModal,
+  MuiDiv,
+  Options,
+} from 'components/index.components'
+import { useAddresses } from 'hooks/index.hooks'
 
 export const ModalAddAddressInObject = memo(
   React.forwardRef<unknown, IModalAddAddressInObject>(

@@ -1,6 +1,6 @@
 import { AnswerIndicatorData, IIndicatorCell } from '../interfaces'
 import { colorIndicator } from '../data'
-import { convertTime } from 'utils/convertTime'
+import { convertTime } from 'utils/index.utils'
 
 export const GetIndicatorData = ({
   timeSLA,

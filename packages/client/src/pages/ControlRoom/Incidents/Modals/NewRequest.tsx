@@ -2,9 +2,8 @@ import React, { memo } from 'react'
 import { Typography } from '@mui/material'
 // import { useForm, useFieldArray, useFormState } from 'react-hook-form'
 // import { ChooseModalProps, AddValuesProps } from './interfaces'
-import { ButtonsModalSection } from 'components/Buttons'
+import { ButtonsModalSection, BoxModal } from 'components/index.components'
 import { ChooseModalProps } from '../interfaces'
-import { BoxModal } from 'components/MUI'
 // import { MapINCStatusInputFields } from '../data'
 
 export const NewRequest = memo(

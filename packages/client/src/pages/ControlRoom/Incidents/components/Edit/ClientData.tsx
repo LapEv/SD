@@ -1,7 +1,6 @@
-import { MuiDiv } from 'components/MUI'
+import { MuiDiv, TextFieldIncidents } from 'components/index.components'
 import { CellINC } from './CellINC'
 import { IEditDataINC } from '../../interfaces'
-import { TextFieldIncidents } from 'components/TextFields'
 
 export const ClientData = ({ newINC, setNewINC }: IEditDataINC) => {
   return (

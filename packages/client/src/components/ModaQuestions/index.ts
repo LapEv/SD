@@ -1,1 +1,0 @@
-export { ModalChangeName } from './ModalChangeName'

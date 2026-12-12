@@ -1,15 +1,18 @@
-import { useAuth } from 'hooks/auth/useAuth'
-import { useRoles } from 'hooks/roles/useRoles'
-import { useStructure } from 'hooks/structure/useStructure'
-import { useAddresses } from 'hooks/addresses/useAddresses'
-import { useClassifier } from 'hooks/classifier/useClassifier'
-import { useClients } from 'hooks/clients/useClients'
-import { useContracts } from 'hooks/contracts/useContracts'
-import { useObjects } from 'hooks/objects/useObjects'
-import { useSLA } from 'hooks/sla/useSLA'
-import { useIncidents } from 'hooks/incidents/useINC'
-import { useFiles } from 'hooks/files/useFiles'
-import { useEngineer } from 'hooks/engineer/useEngineer'
+import {
+  useAuth,
+  useRoles,
+  useStructure,
+  useAddresses,
+  useClassifier,
+  useClients,
+  useContracts,
+  useObjects,
+  useSLA,
+  useIncidents,
+  useFiles,
+  useEngineer,
+  useSystem,
+} from 'hooks/index.hooks'
 
 export const checkLoading = () => {
   const [{ isLoadingAuth }] = useAuth()
@@ -24,6 +27,7 @@ export const checkLoading = () => {
   const [{ isLoadingINC }] = useIncidents()
   const [{ isLoadingFiles }] = useFiles()
   const [{ isLoadingEngineerINC }] = useEngineer()
+  const [{ isLoadingSystem }] = useSystem()
 
   if (
     isLoadingAuth ||
@@ -37,7 +41,8 @@ export const checkLoading = () => {
     isLoadingSLA ||
     isLoadingINC ||
     isLoadingFiles ||
-    isLoadingEngineerINC
+    isLoadingEngineerINC ||
+    isLoadingSystem
   )
     return true
   return false

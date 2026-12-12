@@ -1,8 +1,13 @@
 import { useSelector } from 'react-redux'
-import { RootState } from 'store/index'
+import { RootState } from 'store/index.store'
 import { useAppDispatch } from 'store/hooks'
 import { ObjectsActions } from './objectsActions'
-import { changeObject, deleteObjects, getObjects, newObject } from 'api/objects'
+import {
+  changeObject,
+  deleteObjects,
+  getObjects,
+  newObject,
+} from 'api/index.api'
 import { setActiveObject } from 'store/slices/objects'
 import { ObjectsState } from 'store/slices/objects/interfaces'
 

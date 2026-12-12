@@ -1,9 +1,9 @@
-import { MuiDiv, MuiSpan } from 'components/MUI'
+import { MuiDiv, MuiSpan } from 'components/index.components'
 import { IDataINC } from '../../interfaces'
-import { convertTSToCurrentTZ } from 'utils/convertDate'
+import { convertTSToCurrentTZ } from 'utils/index.utils'
 import { Divider } from '@mui/material'
 import { useEffect } from 'react'
-import { useSystem } from 'hooks/system/useSystem'
+import { useSystem } from 'hooks/index.hooks'
 
 export const Logs = ({ newINC }: IDataINC) => {
   const [{ system }, { getSystem }] = useSystem()

@@ -1,7 +1,6 @@
 import React, { memo } from 'react'
 import { Typography } from '@mui/material'
-import { ButtonsSectionNoSubmit } from 'components/Buttons'
-import { BoxModal } from 'components/MUI'
+import { ButtonsSectionNoSubmit, BoxModal } from 'components/index.components'
 import { ModalAnswerProps } from '../../interfaces'
 
 export const AnswerModal = memo(

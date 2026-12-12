@@ -1,7 +1,7 @@
 import { Request, Response, NextFunction } from 'express'
 import jwt, { Secret, JwtPayload } from 'jsonwebtoken'
-import { Roles, roleGroupRepos } from '../db'
-import { IRolesGroup, IRoles } from '/models/roles'
+import { Roles, RolesGroupRepos } from 'db'
+import { IRoles, IRolesGroup } from 'models/index.models'
 const { SECRET_KEY } = process.env
 
 const include = [
@@ -12,13 +12,13 @@ const include = [
   },
 ]
 
-module.exports = function (roles: []) {
-  return async function (_req: Request, res: Response, next: NextFunction) {
-    if (_req.method === 'OPTIONS') {
+export const roleMiddleware = (roles: string[]) => {
+  return async function (req: Request, res: Response, next: NextFunction) {
+    if (req.method === 'OPTIONS') {
       next()
     }
     try {
-      const token = _req.header('Authorization')?.replace('Bearer ', '')
+      const token = req.header('Authorization')?.replace('Bearer ', '')
       if (!token) {
         return res.status(403).json({ message: 'The user is not logged in' })
       }
@@ -28,7 +28,7 @@ module.exports = function (roles: []) {
       if (roles.includes(rolesGroup as never)) {
         hasRole = true
       }
-      const groupRoles = (await roleGroupRepos.findAll({
+      const groupRoles = (await RolesGroupRepos.findAll({
         where: { group: rolesGroup },
         include,
       })) as IRolesGroup[]

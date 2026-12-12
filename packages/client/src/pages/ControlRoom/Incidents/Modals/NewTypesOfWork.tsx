@@ -6,12 +6,14 @@ import {
   Controller,
   useFormState,
 } from 'react-hook-form'
-import { TextField } from 'components/TextFields'
+import {
+  TextField,
+  ButtonsModalSection,
+  BoxModal,
+} from 'components/index.components'
+import { useIncidents } from 'hooks/index.hooks'
 import { ChooseModalProps, AddValuesProps } from '../interfaces'
-import { ButtonsModalSection } from 'components/Buttons'
 import { MapTypesOfWorkInputFields } from '../data'
-import { useIncidents } from 'hooks/incidents/useINC'
-import { BoxModal } from 'components/MUI'
 
 export const NewTypesOfWork = memo(
   React.forwardRef<unknown, ChooseModalProps>(

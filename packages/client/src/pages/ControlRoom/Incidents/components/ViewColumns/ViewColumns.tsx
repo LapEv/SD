@@ -6,12 +6,13 @@ import {
   Popper,
   Tooltip,
 } from '@mui/material'
-import { MuiDiv } from 'components/MUI'
-import { ClearSearchModalSection } from 'components/Buttons'
-import { Item } from 'components/CheckBoxGroup'
-import { TextFieldIncidents } from 'components/TextFields'
-import { useTableINC } from 'hooks/tableINC/useTableINC'
-import { useFilteredData } from 'hooks/useFilteredData'
+import {
+  MuiDiv,
+  ClearSearchModalSection,
+  Item,
+  TextFieldIncidents,
+} from 'components/index.components'
+import { useTableINC, useFilteredData } from 'hooks/index.hooks'
 import { ChangeEvent, useRef, useState } from 'react'
 import { IColumnOptions } from 'store/slices/tableINC/interfaces'
 

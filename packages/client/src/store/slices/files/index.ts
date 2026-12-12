@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit'
 import { FilesData, FilesState, ICheckViewFiles } from './interfaces'
-import { getFile, getFilesData, getViewFile, uploadFiles } from 'api/files'
+import { getFile, getFilesData, getViewFile, uploadFiles } from 'api/index.api'
 
 const initialState: FilesState = {
   filesData: [],

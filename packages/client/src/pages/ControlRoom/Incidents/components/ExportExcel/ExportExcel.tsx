@@ -1,7 +1,7 @@
 import { IconButton, Tooltip } from '@mui/material'
 import FileDownloadOutlinedIcon from '@mui/icons-material/FileDownloadOutlined'
 import * as XLSX from 'xlsx'
-import { useIncidents } from 'hooks/incidents/useINC'
+import { useIncidents } from 'hooks/index.hooks'
 import { prepareDataINCs } from './prepareDataINCs'
 
 export const ExportExcel = () => {

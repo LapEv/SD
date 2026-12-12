@@ -6,16 +6,20 @@ import {
   Controller,
   useFormState,
 } from 'react-hook-form'
-import { TextField } from 'components/TextFields'
 import { ChooseModalProps, AddValuesProps } from './interfaces'
 import { MapModelsInputFields } from '../data'
-import { ButtonsModalSection } from 'components/Buttons'
-import { useClassifier } from 'hooks/classifier/useClassifier'
-import { DropDown, emptyOptionsDD } from 'components/DropDown'
-import { Options } from 'components/DropDown/interface'
-import { Item } from 'components/CheckBoxGroup'
+import {
+  TextField,
+  ButtonsModalSection,
+  BoxModal,
+  DropDown,
+  emptyOptionsDD,
+  Item,
+  MuiDiv,
+  Options,
+} from 'components/index.components'
+import { useClassifier } from 'hooks/index.hooks'
 import { TypicalMalfunctions } from 'store/slices/classifier/interfaces'
-import { BoxModal, MuiDiv } from 'components/MUI'
 
 export const NewClassifierModel = memo(
   React.forwardRef<unknown, ChooseModalProps>(
@@ -42,7 +46,7 @@ export const NewClassifierModel = memo(
         name: 'list',
       })
 
-      function changeData({ list }: AddValuesProps) {
+      const changeData = ({ list }: AddValuesProps) => {
         newClassifierModel({
           id_equipment: equipment.id,
           model: list[0].value,
@@ -88,6 +92,7 @@ export const NewClassifierModel = memo(
           ref={ref}
           tabIndex={-1}
           className={'modalMainContainer modalMainContainerMH8'}
+          component="form"
           onSubmit={handleSubmit(changeData)}>
           <Typography variant={'h1'}>{title}</Typography>
           <DropDown

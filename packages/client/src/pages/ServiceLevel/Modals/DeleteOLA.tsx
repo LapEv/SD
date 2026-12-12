@@ -2,16 +2,16 @@ import React, { ChangeEvent, memo } from 'react'
 import { ChooseModalProps } from './interfaces'
 import { useState, useEffect, SyntheticEvent } from 'react'
 import { Typography } from '@mui/material'
-import { Item } from 'components/CheckBoxGroup'
 import {
+  Item,
   ButtonsModalSection,
   ClearSearchModalSection,
-} from 'components/Buttons'
-import { useFilteredData } from 'hooks/useFilteredData'
-import { TextField } from 'components/TextFields'
-import { useSLA } from 'hooks/sla/useSLA'
+  TextField,
+  BoxModal,
+  MuiDiv,
+} from 'components/index.components'
+import { useFilteredData, useSLA } from 'hooks/index.hooks'
 import { OLA } from 'store/slices/sla/interfaces'
-import { BoxModal, MuiDiv } from 'components/MUI'
 
 export const DeleteOLA = memo(
   React.forwardRef<unknown, ChooseModalProps>(

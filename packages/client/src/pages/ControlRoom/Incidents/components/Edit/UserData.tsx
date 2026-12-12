@@ -1,11 +1,9 @@
-import { MuiDiv } from 'components/MUI'
+import { MuiDiv, DropDownINConEdit, Options } from 'components/index.components'
 import { IEditDataINC } from '../../interfaces'
 import { CellINC } from './CellINC'
-import { DropDownINConEdit } from 'components/DropDown'
-import { Options } from 'components/DropDown/interface'
 import { emptyExecutor, emptyResponsible } from '../../data'
 import { useMemo } from 'react'
-import { useAuth } from 'hooks/auth/useAuth'
+import { useAuth } from 'hooks/index.hooks'
 
 export const UserData = ({ newINC, setNewINC }: IEditDataINC) => {
   const [{ fieldEngineers, dispatchers, user }] = useAuth()

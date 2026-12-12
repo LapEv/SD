@@ -1,5 +1,5 @@
 import { useSelector } from 'react-redux'
-import { RootState } from 'store/index'
+import { RootState } from 'store/index.store'
 import { useAppDispatch } from 'store/hooks'
 import { ContractsActions } from './contractsActions'
 import {
@@ -9,7 +9,7 @@ import {
   getContractsByClientID,
   newContract,
   newContractName,
-} from 'api/contracts'
+} from 'api/index.api'
 import { ContractsState } from 'store/slices/contracts/interfaces'
 import { resetContracts, setActiveContract } from 'store/slices/contracts'
 

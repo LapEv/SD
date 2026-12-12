@@ -9,8 +9,9 @@ import {
   deleteDepartment,
   changeNameDivision,
   changeNameDepartment,
-} from 'api/structure'
-import { deleteUser, newUser } from 'api/user'
+  deleteUser,
+  newUser,
+} from 'api/index.api'
 
 const initialState: StructureState = {
   divisions: [],

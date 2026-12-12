@@ -9,7 +9,7 @@ import {
   deleteOLA,
   changeSLA,
   changeOLA,
-} from 'api/sla'
+} from 'api/index.api'
 
 const initialState: SLAState = {
   sla: [],

@@ -1,8 +1,11 @@
 import React, { memo } from 'react'
 import { ChooseModalProps, ProfileChangePasswordValues } from './interfaces'
 import { Typography } from '@mui/material'
-import { ButtonsModalSection } from 'components/Buttons'
-import { TextField } from 'components/TextFields'
+import {
+  ButtonsModalSection,
+  TextField,
+  BoxModal,
+} from 'components/index.components'
 import {
   useForm,
   useFieldArray,
@@ -10,8 +13,7 @@ import {
   useFormState,
 } from 'react-hook-form'
 import { MapPasswordInputFields } from '../data'
-import { BoxModal } from 'components/MUI'
-import { useSystem } from 'hooks/system/useSystem'
+import { useSystem } from 'hooks/index.hooks'
 
 export const ChangePassword = memo(
   React.forwardRef<unknown, ChooseModalProps>(

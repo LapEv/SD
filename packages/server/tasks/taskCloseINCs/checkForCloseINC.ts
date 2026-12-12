@@ -1,15 +1,18 @@
+import { AppConst } from 'data/const'
 import {
   IncidentLogsRepos,
   IncidentRepos,
   IncidentStatusesRepos,
   SystemRepos,
-  userRepos,
-} from '../../db'
+  UsersRepos,
+} from 'db'
+import {
+  IIncindentStatuses,
+  Incindent,
+  ISystem,
+  User,
+} from 'models/index.models'
 import { Op } from 'sequelize'
-import { IIncindentStatuses, Incindent } from '/models/incidents'
-import { AppConst } from '../../data/const'
-import { User } from '/models/users'
-import { ISystem } from '/models/system'
 
 export const modifyINCsCloseToCheckClose = async () => {
   try {
@@ -67,7 +70,7 @@ export const checkForCloseINC = async () => {
     if (!idINCs.length) {
       return { status: true, error: 'No incidents for close.' }
     }
-    const superAdmin = (await userRepos.findOne({
+    const superAdmin = (await UsersRepos.findOne({
       where: { status: 'SUPERADMIN' },
     })) as User
 

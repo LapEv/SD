@@ -1,7 +1,6 @@
-import { MuiDiv } from 'components/MUI'
+import { MuiDiv, ClearButton } from 'components/index.components'
 import { Indicator } from '../Indicator/Indicator'
 import { ITitleINC, overdueLabel } from '../../interfaces'
-import { ClearButton } from 'components/Buttons'
 import { ITheme } from 'themes/themeConfig'
 import { useTheme } from '@emotion/react'
 

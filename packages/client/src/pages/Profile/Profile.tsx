@@ -1,10 +1,10 @@
 import { Container, Modal, Typography } from '@mui/material'
 import { memo, useState } from 'react'
 import { ProfileMain } from './ProfileMain'
-import { useAuth } from 'hooks/auth/useAuth'
+import { useAuth } from 'hooks/index.hooks'
 import { ProfileChangePassword } from './ProfileChangePassword'
 import { UserProfile } from 'storeAuth/interfaces'
-import { MuiDiv } from 'components/MUI'
+import { MuiDiv } from 'components/index.components'
 
 export const ProfilePage = memo(() => {
   const [{ user }] = useAuth()

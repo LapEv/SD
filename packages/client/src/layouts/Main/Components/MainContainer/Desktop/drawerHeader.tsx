@@ -3,7 +3,7 @@ import { styled } from '@mui/material/styles'
 import { IconButton, Link } from '@mui/material'
 import { LeftArrow, RightArrow } from 'components/SVGIcons'
 import { DrawerHeaderProps } from '../../../interfaces'
-import { MuiDiv } from 'components/MUI'
+import { MuiDiv } from 'components/index.components'
 import { Link as RouterLink } from 'react-router-dom'
 import { ITheme, ThemeMode } from 'themes/themeConfig'
 

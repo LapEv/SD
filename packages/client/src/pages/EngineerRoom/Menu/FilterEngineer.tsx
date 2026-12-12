@@ -1,4 +1,4 @@
-import { MuiDiv } from 'components/MUI'
+import { MuiDiv, Item } from 'components/index.components'
 import {
   ClickAwayListener,
   IconButton,
@@ -6,7 +6,6 @@ import {
   Popper,
   Tooltip,
 } from '@mui/material'
-import { Item } from 'components/CheckBoxGroup'
 import { useRef, useState } from 'react'
 import FilterListOutlinedIcon from '@mui/icons-material/FilterListOutlined'
 import { IFilterEngineer } from '../interfaces'

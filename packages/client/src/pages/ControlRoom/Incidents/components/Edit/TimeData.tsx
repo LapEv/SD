@@ -1,4 +1,4 @@
-import { convertTSToCurrentTZ } from 'utils/convertDate'
+import { convertTSToCurrentTZ } from 'utils/index.utils'
 import { IDataINC } from '../../interfaces'
 import { CellINC } from './CellINC'
 

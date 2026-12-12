@@ -1,6 +1,5 @@
 import { Checkbox, Divider, TableCell } from '@mui/material'
-import { useIncidents } from 'hooks/incidents/useINC'
-import { useTableINC } from 'hooks/tableINC/useTableINC'
+import { useIncidents, useTableINC } from 'hooks/index.hooks'
 
 export const CheckBoxColumns = () => {
   const [{ selected }, { setSelected }] = useTableINC()

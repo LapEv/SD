@@ -1,10 +1,10 @@
-import { Order } from 'utils/getComparator'
-import { SettingsEngineer } from './interfaces'
 import {
   commentINCValidation,
   forSpacePartsValidation,
   NoRequiredValidation,
 } from 'utils/validatorRules'
+import { SettingsEngineer } from './interfaces'
+import { Order } from 'utils/getComparator'
 
 export const timeEngineerIntervalData = [
   { label: '- за 1 мес', value: 30 },

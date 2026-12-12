@@ -1,6 +1,6 @@
 import { Chip, Stack } from '@mui/material'
-import { MuiDiv } from 'components/MUI'
-import { useTableINC } from 'hooks/tableINC/useTableINC'
+import { MuiDiv } from 'components/index.components'
+import { useTableINC } from 'hooks/index.hooks'
 import { columnData, operators, SETTINGS_DEFAULT } from '../../data'
 import { overdueLabel } from '../../interfaces'
 

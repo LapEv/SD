@@ -6,13 +6,17 @@ import {
   useFormState,
 } from 'react-hook-form'
 import { ChangeEvent, memo, useEffect, useState } from 'react'
-import { TextFieldFilled } from 'components/TextFields'
-import { ButtonsSection } from 'components/Buttons'
-import { deepEqual } from 'utils/deepEqual'
+import {
+  TextFieldFilled,
+  ButtonsSection,
+  BoxModal,
+  MuiDiv,
+  NumberField,
+} from 'components/index.components'
+import { deepEqual } from 'utils/index.utils'
 import { chooseMapFields } from './data'
 import { ISystemData } from './interfaces'
-import { useSystem } from 'hooks/system/useSystem'
-import { BoxModal, MuiDiv } from 'components/MUI'
+import { useSystem, useApp } from 'hooks/index.hooks'
 import {
   IAdditionalSystem,
   IAuthSystem,
@@ -22,8 +26,6 @@ import {
   ISystem,
   ISystemValues,
 } from 'store/slices/system/interfaces'
-import { NumberField } from 'components/TextFields/NumberField'
-import { useApp } from 'hooks/app/useApp'
 
 export const SystemData = memo(({ id }: ISystemData) => {
   const [{ system, error }, { setSystem }] = useSystem()

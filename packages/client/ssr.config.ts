@@ -44,6 +44,7 @@ export default defineConfig(({ mode }) => {
           warn(warning)
         },
       },
+      jsx: { mode: 'automatic' },
     },
     resolve: {
       alias: {

@@ -1,20 +1,19 @@
 import { ClickAwayListener, Paper } from '@mui/material'
 import { memo, useState } from 'react'
 import { FilterTriggers } from './FilterTriggers'
-import { useMessage } from 'hooks/message/useMessage'
+import { useMessage, useTableINC, useApp } from 'hooks/index.hooks'
 import { IFilter } from '../../interfaces'
-import { useTableINC } from 'hooks/tableINC/useTableINC'
+import {} from 'hooks/tableINC/useTableINC'
 import { operators, SETTINGS_DEFAULT } from '../../data'
 import {
   GetActiveColumnOptions,
   CheckOperators,
 } from 'pages/ControlRoom/Incidents'
-import { ButtonsFilterINCs } from 'components/Buttons'
+import { ButtonsFilterINCs } from 'components/index.components'
 import {
   ILogicOperator,
   ILogicOperatorLabel,
 } from 'store/slices/tableINC/interfaces'
-import { useApp } from 'hooks/app/useApp'
 
 export const FilterPaper = memo(({ handleCloseFilterPanel }: IFilter) => {
   const [{ filterListOptions, columnOptions }, { setFilterListOptions }] =

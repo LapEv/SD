@@ -1,13 +1,14 @@
+import { SystemRepos } from 'db'
 import {
-  MailDataRegInc,
-  MailDataChangeStatus,
-  IRegINCfromMail,
   ErrorSendMail,
+  IRegINCfromMail,
+  MailDataChangeStatus,
+  MailDataRegInc,
 } from './interface'
-import { AppConst, mailConst } from '../data/const'
-import { htmlRegistration, htmlChangeStatus } from '.'
-import { SystemRepos } from '../db'
-import { ISystem } from '../models/system'
+import { ISystem } from 'models/index.models'
+import { AppConst, mailConst } from 'data/const'
+import { htmlRegistration } from './HTMLtemplates/IncidentStatuses/registation'
+import { htmlChangeStatus } from './HTMLtemplates/IncidentStatuses/changeStatus'
 
 const nodemailer = require('nodemailer')
 

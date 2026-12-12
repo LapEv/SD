@@ -6,12 +6,15 @@ import {
   Controller,
   useFormState,
 } from 'react-hook-form'
-import { MultiTextField, TextField } from 'components/TextFields'
 import { AddValuesProps, ChooseModalPropsContacts } from './interfaces'
 import { EmptyContact, MapClientGeneralNewContactsInputFields } from '../data'
-import { ButtonsModalSection } from 'components/Buttons'
-import { BoxModal } from 'components/MUI'
-import { useClients } from 'hooks/clients/useClients'
+import {
+  ButtonsModalSection,
+  BoxModal,
+  MultiTextField,
+  TextField,
+} from 'components/index.components'
+import { useClients } from 'hooks/index.hooks'
 
 export const NewContact = memo(
   React.forwardRef<unknown, ChooseModalPropsContacts>(

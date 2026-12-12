@@ -15,7 +15,7 @@ import { Normal } from './Normal'
 import { Compressed } from './Compressed'
 import { XCompressed } from './XCompressed'
 import * as usePrint from 'react-to-print'
-import { MuiDiv } from 'components/MUI'
+import { MuiDiv } from 'components/index.components'
 
 export const Print = memo(() => {
   const [printMenuOpen, setPrintMenuOpen] = useState(false)

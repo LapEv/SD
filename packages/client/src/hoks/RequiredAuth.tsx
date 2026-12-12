@@ -1,4 +1,4 @@
-import { useAuth } from 'hooks/auth/useAuth'
+import { useAuth } from 'hooks/index.hooks'
 import {
   clientData,
   DispatcherData,
@@ -8,8 +8,7 @@ import {
 } from 'layouts/Main/drawerBarData'
 import { JSX, memo, useEffect } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router-dom'
-import { isEmptyObjField } from 'utils/isEmptyObject'
-import { Routes } from 'utils/routes'
+import { isEmptyObjField, Routes } from 'utils/index.utils'
 
 export const RequiredAuth = memo(({ children }: { children: JSX.Element }) => {
   const [{ user }] = useAuth()

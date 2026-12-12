@@ -1,12 +1,15 @@
 import { Collapse, ListItemButton, ListItemText, Stack } from '@mui/material'
 import { Controller } from 'react-hook-form'
-import { IconPopoverButton, RotateButton } from 'components/Buttons'
-import { TextField } from 'components/TextFields'
+import {
+  IconPopoverButton,
+  RotateButton,
+  TextField,
+  MuiDiv,
+} from 'components/index.components'
 import { ChangeEvent, memo, useState } from 'react'
 import { IGeneraWeb } from 'pages/Clients/interfaces'
-import { MuiDiv } from 'components/MUI'
 import LockResetIcon from '@mui/icons-material/LockReset'
-import { useSystem } from 'hooks/system/useSystem'
+import { useSystem } from 'hooks/index.hooks'
 
 export const GeneralWeb = memo(
   ({ clientData, fieldsWeb, errors, control, checkForChange }: IGeneraWeb) => {

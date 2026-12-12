@@ -2,8 +2,7 @@ import React, { memo } from 'react'
 import { ChooseModalProps } from './interfaces'
 import { useNavigate } from 'react-router-dom'
 import { Typography } from '@mui/material'
-import { ButtonsSection } from 'components/Buttons'
-import { BoxModal } from 'components/MUI'
+import { ButtonsSection, BoxModal } from 'components/index.components'
 
 export const SwitchToClassifierPage = memo(
   React.forwardRef<unknown, ChooseModalProps>(

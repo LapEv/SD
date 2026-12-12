@@ -2,16 +2,16 @@ import React, { ChangeEvent, SyntheticEvent, memo } from 'react'
 import { ChooseModalProps } from './interfaces'
 import { useState, useEffect } from 'react'
 import { Typography } from '@mui/material'
-import { Item } from 'components/CheckBoxGroup'
 import {
+  Item,
   ButtonsModalSection,
   ClearSearchModalSection,
-} from 'components/Buttons'
-import { useAddresses } from 'hooks/addresses/useAddresses'
-import { useFilteredData } from 'hooks/useFilteredData'
-import { TextField } from 'components/TextFields'
+  TextField,
+  BoxModal,
+  MuiDiv,
+} from 'components/index.components'
+import { useAddresses, useFilteredData } from 'hooks/index.hooks'
 import { Addresses } from 'store/slices/addresses/interfaces'
-import { BoxModal, MuiDiv } from 'components/MUI'
 
 export const DeleteAddress = memo(
   React.forwardRef<unknown, ChooseModalProps>(

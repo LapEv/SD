@@ -1,10 +1,12 @@
-import { DropDownINCFilter, DropDownINCFilterMobile } from 'components/DropDown'
+import {
+  DropDownINCFilter,
+  DropDownINCFilterMobile,
+} from 'components/index.components'
 import { empty_INClist } from 'pages/ControlRoom/Incidents/data'
 import { IListFilter } from 'pages/ControlRoom/Incidents/interfaces'
 import { memo, useEffect, useState } from 'react'
 import { IListFilterComponents } from './interfaces'
-import { useClients } from 'hooks/clients/useClients'
-import { useApp } from 'hooks/app/useApp'
+import { useClients, useApp } from 'hooks/index.hooks'
 
 export const ListClient = memo(
   ({ item, filterList, onFilter, disabled }: IListFilterComponents) => {

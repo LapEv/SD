@@ -1,12 +1,9 @@
 import React, { memo, useEffect, useState } from 'react'
 import { Container, Modal, Typography, List } from '@mui/material'
-import { useAuth } from 'hooks/auth/useAuth'
-import { DropDownMenu } from 'components/DropDownButtonMenu'
+import { useAuth, useClassifier, useApp } from 'hooks/index.hooks'
+import { DropDownMenu, MuiDiv } from 'components/index.components'
 import { menuData, Equipments } from './'
 import { ChooseModal } from './Modals/ChooseModal'
-import { useClassifier } from 'hooks/classifier/useClassifier'
-import { MuiDiv } from 'components/MUI'
-import { useApp } from 'hooks/app/useApp'
 
 export const ClassifierPage = memo(() => {
   const modalClientRef = React.createRef()

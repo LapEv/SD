@@ -7,7 +7,7 @@ import {
   getContractsByClientID,
   newContract,
   newContractName,
-} from 'api/contracts'
+} from 'api/index.api'
 
 const initialState: ContractsState = {
   contracts: [],

@@ -1,14 +1,14 @@
 import { styled, Theme, CSSObject } from '@mui/material/styles'
 import { Divider, useTheme, Drawer as MuiDrawer } from '@mui/material'
-import { MuiDiv } from 'components/MUI'
-import { useApp } from 'hooks/app/useApp'
+import { MuiDiv } from 'components/index.components'
+import { useApp } from 'hooks/index.hooks'
 import { useEffect, useState } from 'react'
 import { ITheme, ThemeMode } from 'themes/themeConfig'
 import { compressedWidth, drawerWidth } from 'layouts/Main/drawerBarData'
 import { Outlet } from 'react-router-dom'
 import { Nav } from './Mobile/Nav'
-import { DrawerHeader } from './Desktop/drawerHeader'
-import { SideBar } from './Desktop/sideBar'
+import { SideBar } from './Desktop/SideBar'
+import { DrawerHeader } from './Desktop/DrawerHeader'
 
 interface IMainContainer {
   boxRef: React.RefObject<HTMLDivElement | null>

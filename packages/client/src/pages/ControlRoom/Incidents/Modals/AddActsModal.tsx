@@ -2,10 +2,13 @@ import React from 'react'
 import { Modal } from '@mui/material'
 import { AddAct } from '../components/Edit/AddAct'
 import { DataAddAct } from '../interfaces'
-import { useFiles } from 'hooks/files/useFiles'
-import { useIncidents } from 'hooks/incidents/useINC'
-import { useAuth } from 'hooks/auth/useAuth'
-import { useTableINC } from 'hooks/tableINC/useTableINC'
+import {
+  useFiles,
+  useIncidents,
+  useAuth,
+  useTableINC,
+  useMessage,
+} from 'hooks/index.hooks'
 import { INC } from 'store/slices/incidents/interfaces'
 import { createLogs } from '../components/Edit/createLogs'
 import { ModalTitles, timeIntervalData } from '../data'
@@ -22,11 +25,20 @@ export const AddActsModal = ({ inc, newINC, setNewINC }: IAddActsModal) => {
   const [, { changeINCAddFiles }] = useIncidents()
   const [{ user }] = useAuth()
   const [{ timeInterval }] = useTableINC()
+  const [, { setMessage }] = useMessage()
 
   const modalClientRef = React.createRef()
 
   const handleModalAddAct = ({ state, files, act }: DataAddAct) => {
     if (!state) {
+      setAddAct({ status: false, id_incFiles: '' })
+      return
+    }
+    if (!files?.length) {
+      setMessage({
+        text: 'Такие файлы уже существуют. Обратитесь к администратору.',
+        type: 'error',
+      })
       setAddAct({ status: false, id_incFiles: '' })
       return
     }
@@ -50,7 +62,6 @@ export const AddActsModal = ({ inc, newINC, setNewINC }: IAddActsModal) => {
       })
       setAddAct({ status: false, id_incFiles: '' })
       checkViewFiles({ id: newINC.id, files })
-
       setViewFiles({ idINC: viewFiles.idINC, files })
       return
     }

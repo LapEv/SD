@@ -1,10 +1,13 @@
 import React, { useState, DragEvent, memo, useRef, ChangeEvent } from 'react'
 import { Chip, Typography, useTheme } from '@mui/material'
-import { ButtonsSection } from 'components/Buttons'
+import {
+  ButtonsSection,
+  BoxModal,
+  MuiDiv,
+  LinearProgressWithLabel,
+} from 'components/index.components'
 import CloudUploadOutlinedIcon from '@mui/icons-material/CloudUploadOutlined'
 import { fileValidation } from 'utils/validatorRules'
-import { BoxModal, MuiDiv } from 'components/MUI'
-import { LinearProgressWithLabel } from 'components/LinearProgress/LinearProgress'
 import { useUploadProgress } from 'api/useUploadProgress'
 import { FilesData } from 'store/slices/files/interfaces'
 import { ITheme } from 'themes/themeConfig'

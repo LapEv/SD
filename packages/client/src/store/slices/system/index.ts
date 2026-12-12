@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit'
 import { ISystem, SystemState } from './interfaces'
-import { generatePassword, getSystem, setSystem } from 'api/system'
+import { generatePassword, getSystem, setSystem } from 'api/index.api'
 
 const initialState: SystemState = {
   system: {

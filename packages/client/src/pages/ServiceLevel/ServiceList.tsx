@@ -1,11 +1,10 @@
 import { memo, useEffect, useState } from 'react'
 import { ListItemText, ListItemButton } from '@mui/material'
 import Collapse from '@mui/material/Collapse'
-import { RotateButton } from 'components/Buttons'
+import { RotateButton, MuiDiv } from 'components/index.components'
 import { IServiceList, IServiceListDataPage } from 'store/slices/sla/interfaces'
-import { useSLA } from 'hooks/sla/useSLA'
+import { useSLA } from 'hooks/index.hooks'
 import { SLAList } from '.'
-import { MuiDiv } from 'components/MUI'
 
 export const ServiceList = memo(({ name, label }: IServiceList) => {
   const [{ sla, ola, activeList }, { setActiveList, getSLA, getOLA }] = useSLA()

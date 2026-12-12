@@ -6,13 +6,14 @@ import {
   Controller,
   useFormState,
 } from 'react-hook-form'
-import { TextField } from 'components/TextFields'
 import { ChooseModalProps, AddValuesProps } from './interfaces'
 import { MapClientInputFields } from '../data'
-import { ButtonsModalSection } from 'components/Buttons'
-import { useMessage } from 'hooks/message/useMessage'
-import { useClients } from 'hooks/clients/useClients'
-import { BoxModal } from 'components/MUI'
+import {
+  TextField,
+  ButtonsModalSection,
+  BoxModal,
+} from 'components/index.components'
+import { useClients, useMessage } from 'hooks/index.hooks'
 
 export const AddClient = memo(
   React.forwardRef<unknown, ChooseModalProps>(

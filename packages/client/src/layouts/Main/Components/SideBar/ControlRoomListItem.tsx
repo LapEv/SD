@@ -2,7 +2,7 @@ import { memo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Box, ListItemButton, ListItemIcon, ListItemText } from '@mui/material'
 import { NanListItemProps } from 'layouts/Main/interfaces'
-import { useApp } from 'hooks/app/useApp'
+import { useApp } from 'hooks/index.hooks'
 
 export const ControlRoomListItem = memo(
   ({ icon, text, to, isExpanded, closeMobileMenu }: NanListItemProps) => {

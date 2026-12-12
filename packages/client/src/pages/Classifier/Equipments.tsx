@@ -1,15 +1,18 @@
 import React, { memo, useEffect, useState, SyntheticEvent } from 'react'
 import { ListItemText, ListItemButton, Modal } from '@mui/material'
 import Collapse from '@mui/material/Collapse'
-import { RotateButton, EditButton } from 'components/Buttons'
+import {
+  RotateButton,
+  EditButton,
+  ModalChangeName,
+  MuiDiv,
+} from 'components/index.components'
 import {
   ClassifierEquipment,
   ClassifierModels,
 } from 'store/slices/classifier/interfaces'
-import { useClassifier } from 'hooks/classifier/useClassifier'
+import { useClassifier } from 'hooks/index.hooks'
 import { Models } from './Models'
-import { ModalChangeName } from 'components/ModaQuestions'
-import { MuiDiv } from 'components/MUI'
 
 export const Equipments = memo(
   ({

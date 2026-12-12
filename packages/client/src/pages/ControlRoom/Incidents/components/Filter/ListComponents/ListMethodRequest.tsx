@@ -1,4 +1,7 @@
-import { DropDownINCFilter, DropDownINCFilterMobile } from 'components/DropDown'
+import {
+  DropDownINCFilter,
+  DropDownINCFilterMobile,
+} from 'components/index.components'
 import { empty_INClist } from 'pages/ControlRoom/Incidents/data'
 import {
   IListFilter,

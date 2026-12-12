@@ -11,13 +11,11 @@ import {
   changeClient,
   changeClientAvatar,
   deleteClientAvatar,
-} from 'api/clients'
-import { newContact } from 'api/contacts'
-import {
+  newContact,
   getAvatarByClientId,
   getAvatarListClient,
   getClientAvatar,
-} from 'api/files'
+} from 'api/index.api'
 import { passwordClientActive } from 'utils/validatorRules'
 
 const initialState: ClientsState = {

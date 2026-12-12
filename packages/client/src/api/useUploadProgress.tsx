@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { UploadFiles } from 'store/slices/files/interfaces'
-import { ApiEndPoints, authFileHost } from './config'
+import { ApiEndPoints, authFileHost } from 'api/config'
 
 export const useUploadProgress = ({
   files,

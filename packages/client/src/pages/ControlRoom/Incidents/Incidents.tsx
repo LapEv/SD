@@ -3,7 +3,7 @@ import { Container } from '@mui/material'
 import { TableIncidents } from './TableIncidents'
 import { CustomToolbar } from './components/CustomToolbar'
 import { MUIModal } from './Modals/MUIModal'
-import { MuiDiv } from 'components/MUI'
+import { MuiDiv } from 'components/index.components'
 import { INCFooter } from './INCFooter'
 
 export const IncidentsPage = memo(() => {

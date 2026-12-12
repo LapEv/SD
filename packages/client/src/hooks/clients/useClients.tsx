@@ -1,5 +1,5 @@
 import { useSelector } from 'react-redux'
-import { RootState } from 'store/index'
+import { RootState } from 'store/index.store'
 import { useAppDispatch } from 'store/hooks'
 import { ClientsActions } from './clientsActions'
 import {
@@ -13,7 +13,7 @@ import {
   changeClient,
   changeClientAvatar,
   deleteClientAvatar,
-} from 'api/clients'
+} from 'api/index.api'
 import { ClientsState } from 'store/slices/clients/interfaces'
 import {
   setActiveClient,
@@ -22,7 +22,7 @@ import {
   setNewDataInputs,
   setClientAvatar,
 } from 'store/slices/clients'
-import { changeContact, newContact } from 'api/contacts'
+import { changeContact, newContact } from 'api/clients/contacts'
 
 export function useClients(): [ClientsState, ClientsActions] {
   const clients = useSelector((state: RootState) => state.clients)

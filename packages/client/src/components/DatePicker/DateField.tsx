@@ -1,7 +1,7 @@
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs'
 import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider'
 import { DatePicker } from '@mui/x-date-pickers/DatePicker'
-import { CalendarIcon, ClearIconElement } from 'components/Icons'
+import { CalendarIcon, ClearIconElement } from 'components/index.components'
 import { IDateField } from './interface'
 import { memo } from 'react'
 import { Dayjs } from 'dayjs'

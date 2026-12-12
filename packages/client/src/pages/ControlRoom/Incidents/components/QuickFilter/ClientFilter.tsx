@@ -5,7 +5,7 @@ import {
   operators,
   SETTINGS_DEFAULT,
 } from '../../data'
-import { useTableINC } from 'hooks/tableINC/useTableINC'
+import { useTableINC, useMessage, useClients, useApp } from 'hooks/index.hooks'
 import { useEffect, useState } from 'react'
 import { Check, ExpandLess, ExpandMore } from '@mui/icons-material'
 import { I_INCClients, INC_HeadCell } from '../../interfaces'
@@ -13,9 +13,6 @@ import {
   ILogicOperator,
   ILogicOperatorLabel,
 } from 'store/slices/tableINC/interfaces'
-import { useMessage } from 'hooks/message/useMessage'
-import { useClients } from 'hooks/clients/useClients'
-import { useApp } from 'hooks/app/useApp'
 
 export const ClientFilter = () => {
   const [{ device }] = useApp()

@@ -2,16 +2,16 @@ import React, { ChangeEvent, memo } from 'react'
 import { ChooseModalProps } from './interfaces'
 import { useState, useEffect, SyntheticEvent } from 'react'
 import { Typography } from '@mui/material'
-import { Item } from 'components/CheckBoxGroup'
 import {
+  Item,
   ButtonsModalSection,
   ClearSearchModalSection,
-} from 'components/Buttons'
-import { useStructure } from 'hooks/structure/useStructure'
-import { useFilteredData } from 'hooks/useFilteredData'
+  TextField,
+  BoxModal,
+  MuiDiv,
+} from 'components/index.components'
+import { useStructure, useFilteredData } from 'hooks/index.hooks'
 import { Division } from 'store/slices/structure/interfaces'
-import { TextField } from 'components/TextFields'
-import { BoxModal, MuiDiv } from 'components/MUI'
 
 export const DeleteDivision = memo(
   React.forwardRef<unknown, ChooseModalProps>(

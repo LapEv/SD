@@ -7,7 +7,17 @@ import React, {
   useEffect,
 } from 'react'
 import { Chip, Typography, useTheme } from '@mui/material'
-import { ButtonsModalSection } from 'components/Buttons'
+import {
+  ButtonsModalSection,
+  BoxModal,
+  MuiDiv,
+  LinearProgressWithLabel,
+  DropDownINC,
+  emptyOptionsDD,
+  Options,
+  MultiTextFieldIncident,
+  TextFieldIncidents,
+} from 'components/index.components'
 import {
   useForm,
   useFieldArray,
@@ -16,19 +26,11 @@ import {
 } from 'react-hook-form'
 import CloudUploadOutlinedIcon from '@mui/icons-material/CloudUploadOutlined'
 import { fileValidation } from 'utils/validatorRules'
-import { BoxModal, MuiDiv } from 'components/MUI'
-import { LinearProgressWithLabel } from 'components/LinearProgress/LinearProgress'
 import { useUploadProgress } from 'api/useUploadProgress'
 import { ITheme } from 'themes/themeConfig'
 import { AddValuesProps, CloseEngineerINCProps } from '../interfaces'
 import { colorIndicator, MapINCStatusCloseInputFields } from '../data'
-import { useIncidents } from 'hooks/incidents/useINC'
-import { DropDownINC, emptyOptionsDD } from 'components/DropDown'
-import { Options } from 'components/DropDown/interface'
-import {
-  MultiTextFieldIncident,
-  TextFieldIncidents,
-} from 'components/TextFields'
+import { useIncidents } from 'hooks/index.hooks'
 
 export const CloseEngineerINC = memo(
   React.forwardRef<unknown, CloseEngineerINCProps>(

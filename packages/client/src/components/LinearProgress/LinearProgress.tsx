@@ -4,7 +4,7 @@ import LinearProgress, {
   linearProgressClasses,
 } from '@mui/material/LinearProgress'
 import { memo } from 'react'
-import { MuiDiv } from 'components/MUI'
+import { MuiDiv } from 'components/index.components'
 
 export const StyledLinearProgress = styled(LinearProgress)(({ sx }) => ({
   [`& .${linearProgressClasses.bar}`]: {

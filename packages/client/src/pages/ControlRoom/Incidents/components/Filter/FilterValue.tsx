@@ -1,12 +1,14 @@
 import { ChangeEvent } from 'react'
-import { TextFieldsFilter } from 'components/TextFields'
 import dayjs from 'dayjs'
 import { IFilterValue, overdueLabel } from '../../interfaces'
-import { SelectMUI } from 'components/Select'
-import { DateTimePickerField } from 'components/DatePicker'
+import {
+  DateTimePickerField,
+  TextFieldsFilter,
+  SelectMUI,
+  ClearButton,
+} from 'components/index.components'
 import { ListComponents } from './ListComponents/ListComponents'
-import { ClearButton } from 'components/Buttons'
-import { useApp } from 'hooks/app/useApp'
+import { useApp } from 'hooks/index.hooks'
 
 export const FilterValue = ({
   item,

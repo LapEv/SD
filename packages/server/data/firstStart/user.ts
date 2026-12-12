@@ -105,3 +105,22 @@ export const userStartData = [
     reasonOfDelete: '',
   },
 ]
+
+export const userCategoryStartData = [
+  {
+    category: 'employee',
+    categoryName: 'Сотрудник компании',
+  },
+  {
+    category: 'client',
+    categoryName: 'Клиент',
+  },
+  {
+    category: 'partner',
+    categoryName: 'Контрагент',
+  },
+  {
+    category: 'vendor',
+    categoryName: 'Поставщик',
+  },
+]

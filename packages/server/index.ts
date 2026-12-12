@@ -2,17 +2,19 @@ import * as dotenv from 'dotenv'
 import cors from 'cors'
 import express, { Express } from 'express'
 import { createServer } from 'vite'
-import { dbConnect, SystemRepos } from './db'
-import { apiRouter } from './routers/index.router'
-import { isDev, srcPath } from './data/app'
-import staticMiddleware from './middleware/static.middleware'
-import ssrMiddleware from './middleware/ssr.middleware'
+import { dbConnect, SystemRepos } from 'db'
+import { isDev, srcPath } from 'data/app'
+import { ISystem } from 'models/index.models'
+import { getLastINC } from 'utils/getLastINC'
+import { apiRouter } from 'routers/index.router'
+import { taskCloseINCs } from 'tasks/index.tasks'
+import staticMiddleware from 'middleware/static.middleware'
+import ssrMiddleware from 'middleware/ssr.middleware'
+import { filesPath } from 'data/app'
 const fileUpload = require('express-fileupload')
+const socket = require('utils/socket')
 // import { getEmails } from './Mailer/getMailer'
-import { getLastINC } from './utils/getLastINC'
-import { taskCloseINCs } from './tasks'
-import { ISystem } from './models/system'
-const socket = require('./utils/socket')
+// import { checkTemplate } from './Mailer/checkTemplate'
 
 async function init() {
   await dbConnect()
@@ -28,7 +30,7 @@ async function init() {
       limits: {
         fileSize: maxSizeFileUpload * 1024 * 1024 * 1024, //20MB max file(s) size
       },
-      tempFileDir: '/Files/',
+      tempFileDir: filesPath,
     }),
   )
 
@@ -45,12 +47,6 @@ async function init() {
       `http://${process.env.SERVER_HOST}:${process.env.SERVER_PORT}`,
       `https://${process.env.SERVER_HOST}:${process.env.CLIENT_PORT}`,
       `https://${process.env.SERVER_HOST}:${process.env.SERVER_PORT}`,
-      // `http://sd.sb-i.ru:${process.env.CLIENT_PORT}`,
-      // `http://sd.sb-i.ru:${process.env.SERVER_PORT}`,
-      // `http://www.sd.sb-i.ru:${process.env.CLIENT_PORT}`,
-      // `http://www.sd.sb-i.ru:${process.env.SERVER_PORT}`,
-      // `https://sd.sb-i.ru:${process.env.CLIENT_PORT}`,
-      // `https://sd.sb-i.ru:${process.env.SERVER_PORT}`,
     ],
     credentials: true,
     optionSuccessStatus: 200,
@@ -77,10 +73,6 @@ async function init() {
 
   getLastINC()
   taskCloseINCs()
-
-  // setInterval(() => {
-  //   getEmails()
-  // }, 60000)
 
   app.get('/', (_, res) => {
     res.json('👋 Server ready ')

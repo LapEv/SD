@@ -1,7 +1,6 @@
 import { ListItemIcon, ListItemText, MenuItem } from '@mui/material'
 import { ITimeIntervalComponent } from '../../interfaces'
-import { useTableINC } from 'hooks/tableINC/useTableINC'
-import { useIncidents } from 'hooks/incidents/useINC'
+import { useTableINC, useIncidents } from 'hooks/index.hooks'
 import { Check } from '@mui/icons-material'
 
 export const TimeInterval = ({

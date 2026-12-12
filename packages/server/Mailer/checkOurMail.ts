@@ -1,5 +1,5 @@
-import { SystemRepos } from '../db'
-import { ISystem } from '/models/system'
+import { SystemRepos } from 'db'
+import { ISystem } from 'models/index.models'
 
 export const checkOurMail = async () => {
   const systemOptions = (await SystemRepos.findAll({})) as ISystem[]

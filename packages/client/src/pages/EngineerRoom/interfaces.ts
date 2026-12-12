@@ -1,4 +1,4 @@
-import { DataList } from 'components/CheckBoxGroup/interface'
+import { DataList } from 'components/index.components'
 import { ISortEngineerStatus } from 'store/slices/engineer/interface'
 import { FilesData } from 'store/slices/files/interfaces'
 import { INC } from 'store/slices/incidents/interfaces'

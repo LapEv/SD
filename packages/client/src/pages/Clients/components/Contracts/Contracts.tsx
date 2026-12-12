@@ -1,8 +1,10 @@
 import { Collapse, ListItemButton, ListItemText } from '@mui/material'
-import { RotateButton, IconPopoverButton } from 'components/Buttons'
-import { MuiDiv } from 'components/MUI'
-import { useAuth } from 'hooks/auth/useAuth'
-import { useContracts } from 'hooks/contracts/useContracts'
+import {
+  RotateButton,
+  IconPopoverButton,
+  MuiDiv,
+} from 'components/index.components'
+import { useAuth, useContracts } from 'hooks/index.hooks'
 import { memo, useState } from 'react'
 import { ContractsList } from './ContractsList'
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline'

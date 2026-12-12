@@ -1,6 +1,6 @@
-import { IncidentRepos } from '../db'
-import { IIncindent } from '../models/incidents'
-import { AppConst } from '../data/const'
+import { AppConst } from 'data/const'
+import { IncidentRepos } from 'db'
+import { IIncindent } from 'models/index.models'
 
 export const getLastINC = async () => {
   const lastINC = (await IncidentRepos.findAll({

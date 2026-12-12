@@ -9,24 +9,27 @@ import {
 import {
   MultiTextFieldIncident,
   TextFieldIncidents,
-} from 'components/TextFields'
-import { ButtonsModalSection } from 'components/Buttons'
+  ButtonsModalSection,
+  DropDownINC,
+  emptyOptionsDD,
+  Options,
+  BoxModal,
+  DateTimePickerFieldEditINC,
+} from 'components/index.components'
 import { MapINCInputFields, MapINCMobileInputFields } from '../data'
-import { useIncidents } from 'hooks/incidents/useINC'
-import { DropDownINC, emptyOptionsDD } from 'components/DropDown'
-import { useClients } from 'hooks/clients/useClients'
-import { Options } from 'components/DropDown/interface'
-import { useContracts } from 'hooks/contracts/useContracts'
+import {
+  useIncidents,
+  useClients,
+  useContracts,
+  useAuth,
+  useTableINC,
+  useApp,
+} from 'hooks/index.hooks'
 import { Contracts } from 'store/slices/contracts/interfaces'
 import { SLA } from 'store/slices/sla/interfaces'
-import { DateTimePickerFieldEditINC } from 'components/DatePicker'
 import dayjs, { Dayjs } from 'dayjs'
 import { getSLATime } from 'utils/getSLATime'
-import { useAuth } from 'hooks/auth/useAuth'
 import { AddValuesProps, ChooseModalProps, methodsReuqest } from '../interfaces'
-import { BoxModal } from 'components/MUI'
-import { useTableINC } from 'hooks/tableINC/useTableINC'
-import { useApp } from 'hooks/app/useApp'
 
 export const NewIncident = memo(
   React.forwardRef<unknown, ChooseModalProps>(
@@ -86,7 +89,15 @@ export const NewIncident = memo(
         const id_incStatus = incStatuses.find(item =>
           item.statusINC.includes('Зарегистрирован'),
         )?.id as string
-
+        const clientINC =
+          list.find(({ name }) => name === 'clientINC')?.value ?? ''
+        const description =
+          list.find(({ name }) => name === 'description')?.value ?? ''
+        const comment = list.find(({ name }) => name === 'comment')?.value ?? ''
+        const applicant =
+          list.find(({ name }) => name === 'applicant')?.value ?? ''
+        const applicantContacts =
+          list.find(({ name }) => name === 'applicantContacts')?.value ?? ''
         const newINCobject = {
           clientID: selectedClient.id,
           contractID: selectedContract.id,
@@ -95,15 +106,15 @@ export const NewIncident = memo(
           typeOfWorkID: selectedTypeOfWork.id,
           slaDiff,
           id_incStatus,
-          clientINC: list[10].value,
+          clientINC,
           responsibleID: user.id as string,
           equipmentId: selectedEquipment.id,
           modelId: selectedModel.id,
           typicalMalfunctionID: selectedTypicalMalfunction.id,
-          description: list[6].value,
-          comment: list[13].value,
-          applicant: list[11].value,
-          applicantContacts: list[12].value,
+          description,
+          comment,
+          applicant,
+          applicantContacts,
           methodsReuqest: methodsReuqest.manually,
           timeInterval,
         }
@@ -440,7 +451,7 @@ export const NewIncident = memo(
                           />
                         )
                       }
-                      if (name === 'description' || name === 'comments') {
+                      if (name === 'description' || name === 'comment') {
                         return (
                           <MultiTextFieldIncident
                             {...field}

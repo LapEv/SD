@@ -1,5 +1,5 @@
 import { useSelector } from 'react-redux'
-import { RootState } from 'store/index'
+import { RootState } from 'store/index.store'
 import { useAppDispatch } from 'store/hooks'
 import { INCActions } from './incActions'
 import { INCState } from 'store/slices/incidents/interfaces'
@@ -27,7 +27,7 @@ import {
   changeINC,
   changeINCAddFiles,
   checkForCloseINC,
-} from 'api/incidents'
+} from 'api/index.api'
 import {
   setLoadingINC,
   setFilteredLength,

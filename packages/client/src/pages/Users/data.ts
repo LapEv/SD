@@ -127,7 +127,7 @@ export const MapProfileInputFieldsAdmin = [
   {
     name: 'post',
     label: 'Должность',
-    validation: nameValidation,
+    validation: textValidation,
     value: '',
     required: true,
   },
@@ -231,7 +231,7 @@ export const MapProfileInputFields = [
   {
     name: 'post',
     label: 'Должность',
-    validation: nameValidation,
+    validation: textValidation,
     value: '',
     required: true,
   },

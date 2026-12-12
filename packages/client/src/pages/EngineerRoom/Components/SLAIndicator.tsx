@@ -1,4 +1,4 @@
-import { MuiDiv } from 'components/MUI'
+import { MuiDiv } from 'components/index.components'
 import { Indicator } from 'pages/ControlRoom/Incidents'
 import { CountdownSLA } from './Countdown'
 import { ITheme } from 'themes/themeConfig'

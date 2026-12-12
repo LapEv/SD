@@ -13,10 +13,12 @@ import {
   deleteAvatar,
   changeUserAppOptions,
   changeUserAppOptionsNoMessage,
-} from 'api/user'
-import { signin, signup } from 'api/user'
+  signin,
+  signup,
+  getAvatar,
+  getAvatarListUser,
+} from 'api/index.api'
 import { AuthState, ICheckUser, User, UserStatus } from './interfaces'
-import { getAvatar, getAvatarListUser } from 'api/files'
 import { ThemeColor } from 'themes/themeConfig'
 
 const initialState: AuthState = {

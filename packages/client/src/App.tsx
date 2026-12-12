@@ -1,22 +1,23 @@
 import { memo, MouseEvent, useEffect, useRef } from 'react'
 import { Routes, Route } from 'react-router-dom'
-import ErrorBoundary from 'components/ErrorBoundary'
-import './App.css'
-import * as Pages from 'pages/index'
-import * as Layouts from 'layouts/index'
-import { Routes as Paths } from 'utils/routes'
-import { RequiredAuth } from 'hoks/RequiredAuth'
 import CircularProgress from '@mui/material/CircularProgress'
-import { isEmptyObjField } from 'utils/isEmptyObject'
-import { checkLoading } from 'utils/checkLoading'
-import { useAuth } from 'hooks/auth/useAuth'
-import { Message } from 'components/Message'
-import { FullScreen } from 'components/FullScreen'
-import { useTableINC } from 'hooks/tableINC/useTableINC'
+import {
+  Message,
+  ErrorBoundary,
+  FullScreen,
+  MuiDiv,
+} from 'components/index.components'
+import './App.css'
+import * as Pages from 'pages/index.pages'
+import { MainLayout, ViewFile } from 'layouts/index'
+import {
+  Routes as Paths,
+  isEmptyObjField,
+  checkLoading,
+} from 'utils/index.utils'
+import { RequiredAuth } from 'hoks/RequiredAuth'
 import { minHeaderColumnWidth } from 'pages/ControlRoom/Incidents/data'
-import { MuiDiv } from 'components/MUI'
-import { ViewFile } from 'layouts/Main/Components/ViewFile/ViewFile'
-import { useFiles } from 'hooks/files/useFiles'
+import { useAuth, useFiles, useTableINC } from 'hooks/index.hooks'
 
 const App = memo(() => {
   const [{ user }, { checkUser }] = useAuth()
@@ -88,7 +89,7 @@ const App = memo(() => {
           <Message />
           {viewFilePanel && <ViewFile />}
           <Routes>
-            <Route path={Paths.Index} element={<Layouts.Main />}>
+            <Route path={Paths.Index} element={<MainLayout />}>
               <Route
                 index
                 element={

@@ -10,7 +10,7 @@ import {
   deleteRegion,
   changeRegion,
   newAddressForObject,
-} from 'api/address'
+} from 'api/index.api'
 
 const initialState: AddressesState = {
   addresses: [],

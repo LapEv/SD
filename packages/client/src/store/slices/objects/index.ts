@@ -1,6 +1,11 @@
 import { createSlice } from '@reduxjs/toolkit'
 import { Objects, ObjectsState } from './interfaces'
-import { changeObject, deleteObjects, getObjects, newObject } from 'api/objects'
+import {
+  changeObject,
+  deleteObjects,
+  getObjects,
+  newObject,
+} from 'api/index.api'
 
 const initialState: ObjectsState = {
   objects: [],

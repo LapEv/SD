@@ -1,12 +1,14 @@
-import { MuiDiv } from 'components/MUI'
+import {
+  MuiDiv,
+  DropDownINConEdit,
+  DateTimePickerFieldEditINC,
+  Options,
+} from 'components/index.components'
 import { IEditDataINC } from '../../interfaces'
-import { DropDownINConEdit } from 'components/DropDown'
-import { Options } from 'components/DropDown/interface'
 import { useEffect, useMemo, useState } from 'react'
-import { useContracts } from 'hooks/contracts/useContracts'
-import { DateTimePickerFieldEditINC } from 'components/DatePicker'
+import { useContracts } from 'hooks/index.hooks'
 import dayjs, { Dayjs } from 'dayjs'
-import { getSLATime } from 'utils/getSLATime'
+import { getSLATime } from 'utils/index.utils'
 import { SLA } from 'store/slices/sla/interfaces'
 import 'dayjs/locale/ru'
 

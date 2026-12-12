@@ -1,19 +1,21 @@
 import { Container, List, Typography } from '@mui/material'
-import { MuiDiv } from 'components/MUI'
-import { useAuth } from 'hooks/auth/useAuth'
-import { useIncidents } from 'hooks/incidents/useINC'
+import { MuiDiv } from 'components/index.components'
+import {
+  useAuth,
+  useIncidents,
+  useEngineer,
+  useMessage,
+  useFilteredSortedDataByArray,
+} from 'hooks/index.hooks'
 import { memo, useEffect } from 'react'
 import { MenuEngineer } from './Menu/MenuEngineer'
 import { INC } from 'store/slices/incidents/interfaces'
 import { IncidentData } from './IncidentData'
-import { useEngineer } from 'hooks/engineer/useEngineer'
 import { GetInitialSettings } from './Utils/GetInitialSettings'
 import { GetEndDate } from './Utils/GetEndDate'
 import { GetStoredData } from './Utils/GetStoredData'
-import { useFilteredSortedDataByArray } from 'hooks/useFilteredSortedDataByArray'
 import { io } from 'socket.io-client'
 import { baseURL } from 'api/config'
-import { useMessage } from 'hooks/message/useMessage'
 
 export const EngineerPage = memo(() => {
   const [{ incStatuses }, { getIncidentStatuses }] = useIncidents()

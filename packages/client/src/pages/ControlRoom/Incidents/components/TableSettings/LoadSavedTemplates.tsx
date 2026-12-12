@@ -1,10 +1,8 @@
 import { ListItemText, MenuItem, Modal } from '@mui/material'
-import { MuiDiv } from 'components/MUI'
-import { useAuth } from 'hooks/auth/useAuth'
-import { useTableINC } from 'hooks/tableINC/useTableINC'
+import { MuiDiv, DeleteButton, SaveButton } from 'components/index.components'
+import { useAuth, useTableINC } from 'hooks/index.hooks'
 import { ISavedTemplates } from 'store/slices/tableINC/interfaces'
 import { ILoadSavedTemplates } from '../../interfaces'
-import { DeleteButton, SaveButton } from 'components/Buttons'
 import { createRef, useState } from 'react'
 import { AnswerModal } from './AnswerModal'
 

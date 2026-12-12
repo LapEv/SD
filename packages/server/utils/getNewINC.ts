@@ -1,4 +1,4 @@
-import { AppConst } from '../data/const'
+import { AppConst } from 'data/const'
 
 export const getNewINC = (numberINC: number) => {
   const newINC = numberINC + 1

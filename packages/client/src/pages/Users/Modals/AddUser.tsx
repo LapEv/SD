@@ -6,19 +6,21 @@ import {
   useFormState,
   Controller,
 } from 'react-hook-form'
-import { TextField } from 'components/TextFields'
+import {
+  TextField,
+  ButtonsModalSection,
+  emptyOptionsDD,
+  Item,
+  BoxModal,
+  MuiDiv,
+  Options,
+  DataList,
+  DropDown,
+} from 'components/index.components'
 import { ChooseModalProps, AddValuesProps } from './interfaces'
 import { MapProfileInputFieldsAdmin } from '../data'
-import { ButtonsModalSection } from 'components/Buttons'
-import { useStructure } from 'hooks/structure/useStructure'
-import { DropDown, emptyOptionsDD } from 'components/DropDown'
-import { useRoles } from 'hooks/roles/useRoles'
-import { Item } from 'components/CheckBoxGroup'
-import { useAuth } from 'hooks/auth/useAuth'
-import { DataList } from 'components/CheckBoxGroup/interface'
-import { Options } from 'components/DropDown/interface'
+import { useRoles, useStructure, useAuth } from 'hooks/index.hooks'
 import { Department } from 'store/slices/structure/interfaces'
-import { BoxModal, MuiDiv } from 'components/MUI'
 
 export const AddUser = memo(
   React.forwardRef<unknown, ChooseModalProps>(

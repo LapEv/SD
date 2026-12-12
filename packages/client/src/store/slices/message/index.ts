@@ -1,21 +1,4 @@
 import { createSlice } from '@reduxjs/toolkit'
-import {
-  changeNameRole,
-  changeNameRolesGroup,
-  changeRolesGroup,
-  deleteRoles,
-  deleteRolesGroup,
-  newRole,
-  newRolesGroup,
-} from 'api/roles'
-import {
-  changeNameDepartment,
-  changeNameDivision,
-  deleteDepartment,
-  deleteDivision,
-  newDepartment,
-  newDivision,
-} from 'api/structure'
 import { MessageState } from './interfaces'
 import {
   ChangeAvatar,
@@ -29,16 +12,6 @@ import {
   newUser,
   deleteAvatar,
   changeUserAppOptions,
-} from 'api/user'
-import {
-  changeAddress,
-  changeRegion,
-  deleteAddress,
-  deleteRegion,
-  newAddress,
-  newRegion,
-} from 'api/address'
-import {
   newClassifierEquipment,
   newClassifierModel,
   newTypicalMalfunction,
@@ -49,16 +22,6 @@ import {
   changeClassifierModel,
   changeTypicalMalfunction,
   changeModelsInTypicalMalfunction,
-} from 'api/classifier'
-import {
-  changeOLA,
-  changeSLA,
-  deleteOLA,
-  deleteSLA,
-  newOLA,
-  newSLA,
-} from 'api/sla'
-import {
   changeClient,
   changeClientGroup,
   deleteClient,
@@ -66,15 +29,19 @@ import {
   deleteClientGroup,
   newClient,
   newClientGroup,
-} from 'api/clients'
-import {
+  newContact,
   changeContract,
   deleteContract,
   newContract,
   newContractName,
-} from 'api/contracts'
-import { changeObject, deleteObjects, newObject } from 'api/objects'
-import {
+  changeNameDepartment,
+  changeNameDivision,
+  deleteDepartment,
+  deleteDivision,
+  newDepartment,
+  newDivision,
+  changeStatusDoneSVR,
+  uploadFiles,
   changeIncidentStatuses,
   deleteIncidentStatuses,
   newINC,
@@ -90,11 +57,32 @@ import {
   changeResponsibleSVR,
   changeStatusSVR,
   changeINC,
-} from 'api/incidents'
-import { uploadFiles } from 'api/files'
-import { changePasswordSystem, generatePassword, setSystem } from 'api/system'
-import { changeStatusDoneSVR } from 'api/engineer'
-import { newContact } from 'api/contacts'
+  changeAddress,
+  changeRegion,
+  deleteAddress,
+  deleteRegion,
+  newAddress,
+  newRegion,
+  changeObject,
+  deleteObjects,
+  newObject,
+  changeNameRole,
+  changeNameRolesGroup,
+  changeRolesGroup,
+  deleteRoles,
+  deleteRolesGroup,
+  newRole,
+  newRolesGroup,
+  changeOLA,
+  changeSLA,
+  deleteOLA,
+  deleteSLA,
+  newOLA,
+  newSLA,
+  changePasswordSystem,
+  generatePassword,
+  setSystem,
+} from 'api/index.api'
 
 const initialState: MessageState = {
   text: '',

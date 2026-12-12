@@ -1,9 +1,12 @@
 import React, { useState, SyntheticEvent, memo, ChangeEvent } from 'react'
 import { Typography } from '@mui/material'
-import { ButtonsSection } from 'components/Buttons'
-import { TextField } from 'components/TextFields'
+import {
+  ButtonsSection,
+  TextField,
+  BoxModal,
+  MuiDiv,
+} from 'components/index.components'
 import { IModalChangeName } from './interface'
-import { BoxModal, MuiDiv } from 'components/MUI'
 
 export const ModalChangeName = memo(
   React.forwardRef<unknown, IModalChangeName>(

@@ -10,8 +10,7 @@ import {
 } from '@mui/material'
 import MenuIcon from '@mui/icons-material/Menu'
 import { DropDownMenuProps } from './interfaces'
-import { PopoverTypography } from 'components/Popover/PopoverTypography'
-import { MuiDiv } from 'components/MUI'
+import { PopoverTypography, MuiDiv } from 'components/index.components'
 
 export const DropDownMenu = memo(
   ({

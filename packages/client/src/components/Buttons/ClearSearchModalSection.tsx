@@ -1,5 +1,4 @@
-import { SearchIconElement } from 'components/Icons'
-import { ClearButton } from './ClearButton'
+import { SearchIconElement, ClearButton } from 'components/index.components'
 import { IClearSearchModalSection } from './interfaces'
 
 export const ClearSearchModalSection = ({

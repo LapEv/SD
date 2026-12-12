@@ -2,19 +2,23 @@ import React, { memo } from 'react'
 import { AddValuesProps, ChooseModalProps } from './interfaces'
 import { useState, useEffect } from 'react'
 import { Typography } from '@mui/material'
-import { ButtonsModalSection } from 'components/Buttons'
-import { DropDown, emptyOptionsDD } from 'components/DropDown'
-import { Options } from 'components/DropDown/interface'
+import {
+  ButtonsModalSection,
+  DropDown,
+  emptyOptionsDD,
+  Options,
+  TextField,
+  BoxModal,
+  MuiDiv,
+} from 'components/index.components'
 import {
   useForm,
   useFieldArray,
   Controller,
   useFormState,
 } from 'react-hook-form'
-import { TextField } from 'components/TextFields'
 import { MapNewTypicalMalfunctionsInputFields } from '../data'
-import { useClassifier } from 'hooks/classifier/useClassifier'
-import { BoxModal, MuiDiv } from 'components/MUI'
+import { useClassifier } from 'hooks/index.hooks'
 
 export const ChangeTypicalMalfunction = memo(
   React.forwardRef<unknown, ChooseModalProps>(

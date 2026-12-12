@@ -1,6 +1,5 @@
-import { MuiDiv } from 'components/MUI'
+import { MuiDiv, MultiTextFieldIncident } from 'components/index.components'
 import { IEditDataINC } from '../../interfaces'
-import { MultiTextFieldIncident } from 'components/TextFields'
 
 export const CommentsData = ({ newINC, setNewINC }: IEditDataINC) => {
   return (

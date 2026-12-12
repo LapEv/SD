@@ -1,17 +1,17 @@
 import React, { memo } from 'react'
 import { useState, useEffect, SyntheticEvent } from 'react'
 import { Typography } from '@mui/material'
-import { Item } from 'components/CheckBoxGroup'
 import {
+  Item,
   ButtonsModalSection,
   ClearSearchModalSection,
-} from 'components/Buttons'
-import { useFilteredData } from 'hooks/useFilteredData'
-import { TextField } from 'components/TextFields'
-import { useIncidents } from 'hooks/incidents/useINC'
+  TextField,
+  BoxModal,
+  MuiDiv,
+} from 'components/index.components'
+import { useFilteredData, useIncidents } from 'hooks/index.hooks'
 import { TypesOfWork } from 'store/slices/incidents/interfaces'
 import { ChooseModalProps } from '../interfaces'
-import { BoxModal, MuiDiv } from 'components/MUI'
 
 export const DeleteTypesOfWork = memo(
   React.forwardRef<unknown, ChooseModalProps>(

@@ -2,7 +2,7 @@ import { useState, MouseEvent, memo } from 'react'
 import MuiFab from '@mui/material/Fab'
 import { Popover } from '@mui/material'
 import { FabProps } from './interfaces'
-import { PopoverTypography } from 'components/Popover/PopoverTypography'
+import { PopoverTypography } from 'components/index.components'
 
 export const Fab = memo(({ title, ...props }: FabProps) => {
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null)

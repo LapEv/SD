@@ -11,8 +11,8 @@ import {
   changeRolesGroup,
   changeNameRolesGroup,
   changeNameRole,
-} from 'api/roles'
-import { RootState } from 'store/index'
+} from 'api/index.api'
+import { RootState } from 'store/index.store'
 import { useAppDispatch } from 'store/hooks'
 import { RolesActions } from './rolesActions'
 import { setActiveRolesGroup } from 'storeRoles/index'

@@ -1,11 +1,8 @@
 import { Collapse, ListItemButton, ListItemText } from '@mui/material'
-import { RotateButton } from 'components/Buttons'
+import { RotateButton, SwitchMUI, MuiDiv } from 'components/index.components'
 import { memo, useState } from 'react'
-import { SwitchMUI } from 'components/Switch'
-import { useAuth } from 'hooks/auth/useAuth'
+import { useAuth, useApp } from 'hooks/index.hooks'
 import { ThemeMode } from 'storeAuth/interfaces'
-import { MuiDiv } from 'components/MUI'
-import { useApp } from 'hooks/app/useApp'
 
 export const ProfileAppOptions = memo(() => {
   const [{ user }, { changeUserAppOptions }] = useAuth()

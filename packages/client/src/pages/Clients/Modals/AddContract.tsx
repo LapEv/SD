@@ -12,32 +12,36 @@ import {
   Controller,
   useFormState,
 } from 'react-hook-form'
-import { TextField } from 'components/TextFields'
 import { ChooseModalProps, AddValuesProps } from './interfaces'
 import { MapNewContractInputFields } from '../data'
 import {
   ButtonsModalSection,
   ClearSearchModalSection,
   RotateButton,
-} from 'components/Buttons'
-import { useMessage } from 'hooks/message/useMessage'
-import { useContracts } from 'hooks/contracts/useContracts'
-import { DateField } from 'components/DatePicker'
-import { useClassifier } from 'hooks/classifier/useClassifier'
-import { Options } from 'components/DropDown/interface'
-import { useSLA } from 'hooks/sla/useSLA'
-import { DropDown, DropDownMultiple, emptyOptionsDD } from 'components/DropDown'
-import { useObjects } from 'hooks/objects/useObjects'
-import { useClients } from 'hooks/clients/useClients'
-import { convetStringToDate } from 'utils/convertDate'
-import dayjs, { Dayjs } from 'dayjs'
-import {
+  TextField,
+  DateField,
+  Options,
+  DropDown,
+  DropDownMultiple,
+  emptyOptionsDD,
   DataList,
   ICheckBoxGroupData,
-} from 'components/CheckBoxGroup/interface'
-import { CheckBoxGroups, Item } from 'components/CheckBoxGroup'
-import { BoxModal, MuiDiv } from 'components/MUI'
-import { useFilteredData } from 'hooks/useFilteredData'
+  CheckBoxGroups,
+  Item,
+  BoxModal,
+  MuiDiv,
+} from 'components/index.components'
+import {
+  useClients,
+  useMessage,
+  useContracts,
+  useClassifier,
+  useObjects,
+  useSLA,
+  useFilteredData,
+} from 'hooks/index.hooks'
+import { convetStringToDate } from 'utils/convertDate'
+import dayjs, { Dayjs } from 'dayjs'
 
 export const AddContract = memo(
   React.forwardRef<unknown, ChooseModalProps>(

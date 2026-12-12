@@ -7,7 +7,7 @@ import {
   Classifier,
   SLA,
 } from 'components/SVGIcons'
-import { Routes } from 'utils/routes'
+import { Routes } from 'utils/index.utils'
 import Diversity3Icon from '@mui/icons-material/Diversity3'
 import ListAltIcon from '@mui/icons-material/ListAlt'
 import ConfirmationNumberIcon from '@mui/icons-material/ConfirmationNumber'

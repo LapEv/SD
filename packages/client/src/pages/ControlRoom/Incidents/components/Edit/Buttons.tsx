@@ -1,14 +1,10 @@
-import { MuiDiv, MuiSpan } from 'components/MUI'
 import { IEditButtonsINC } from '../../interfaces'
-import { Button } from 'components/Buttons'
+import { Button, MuiDiv, MuiSpan } from 'components/index.components'
 import { useEffect, useState } from 'react'
 import { checkFieldsError } from './checkFieldsError'
-import { useTableINC } from 'hooks/tableINC/useTableINC'
+import { useTableINC, useIncidents, useAuth, useApp } from 'hooks/index.hooks'
 import { timeIntervalData } from '../../data'
-import { useIncidents } from 'hooks/incidents/useINC'
-import { useAuth } from 'hooks/auth/useAuth'
 import { createLogs } from './createLogs'
-import { useApp } from 'hooks/app/useApp'
 
 export const Buttons = ({
   inc,

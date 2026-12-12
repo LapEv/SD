@@ -1,4 +1,4 @@
-import { MuiDiv } from 'components/MUI'
+import { MuiDiv } from 'components/index.components'
 import { IEngineerTitle } from '../interfaces'
 
 export const Title = ({ incident, status }: IEngineerTitle) => {

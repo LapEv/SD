@@ -2,16 +2,16 @@ import React, { ChangeEvent, SyntheticEvent, memo } from 'react'
 import { ChooseModalProps } from './interfaces'
 import { useState, useEffect } from 'react'
 import { Typography } from '@mui/material'
-import { Item } from 'components/CheckBoxGroup'
 import {
+  Item,
   ButtonsModalSection,
   ClearSearchModalSection,
-} from 'components/Buttons'
-import { TextField } from 'components/TextFields'
-import { useFilteredData } from 'hooks/useFilteredData'
-import { useClassifier } from 'hooks/classifier/useClassifier'
+  TextField,
+  BoxModal,
+  MuiDiv,
+} from 'components/index.components'
+import { useFilteredData, useClassifier } from 'hooks/index.hooks'
 import { TypicalMalfunctions } from 'store/slices/classifier/interfaces'
-import { BoxModal, MuiDiv } from 'components/MUI'
 
 export const DeleteTypicalMalfunction = memo(
   React.forwardRef<unknown, ChooseModalProps>(
