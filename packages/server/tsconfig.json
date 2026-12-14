@@ -28,7 +28,7 @@
       "db": ["./db"],
       "data/*": ["./data/*"],
       "Files/*": ["./Files/*"],
-      "mailer/*": ["mailer/*"],
+      "mailer/*": ["./mailer/*"],
       "models/*": ["./models/*"],
       "middleware/*": ["./middleware/*"],
       "routers/*": ["./routers/*"],
