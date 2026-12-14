@@ -44,6 +44,7 @@ export default defineConfig(({ mode }) => {
     },
     build: {
       rollupOptions: {
+        chunkSizeWarningLimit: 1000,
         jsx: { mode: 'automatic' },
         onwarn(warning, warn) {
           // Suppress "Module level directives cause errors when bundled" warnings

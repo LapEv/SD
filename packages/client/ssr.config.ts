@@ -18,6 +18,7 @@ export default defineConfig(({ mode }) => {
       ),
     },
     build: {
+      chunkSizeWarningLimit: 1000,
       lib: {
         entry: path.resolve(__dirname, 'ssr.tsx'),
         name: 'Client',
