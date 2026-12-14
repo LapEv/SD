@@ -7,8 +7,8 @@ import { ITheme, ThemeMode } from 'themes/themeConfig'
 import { compressedWidth, drawerWidth } from 'layouts/Main/drawerBarData'
 import { Outlet } from 'react-router-dom'
 import { Nav } from './Mobile/Nav'
-import { SideBar } from './Desktop/SideBar'
-import { DrawerHeader } from './Desktop/DrawerHeader'
+import { SideBar } from './Desktop/sideBar'
+import { DrawerHeader } from './Desktop/drawerHeader'
 
 interface IMainContainer {
   boxRef: React.RefObject<HTMLDivElement | null>
