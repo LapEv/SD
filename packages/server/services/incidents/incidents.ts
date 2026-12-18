@@ -54,13 +54,17 @@ import { Op, Order, WhereOptions } from 'sequelize'
 import { checkForCloseINC } from 'tasks/index.tasks'
 import { AppConst } from 'data/const'
 import { IPrepareStatusObj } from 'models/incidents/incidents'
-import { getNewINC, getOrderINC, convertDateToString } from 'utils/index.utils'
+import {
+  getNewINC,
+  getOrderINC,
+  convertDateToString,
+  getIOSocket,
+} from 'utils/index.utils'
 import {
   checkTemplateFromSD,
   mailerChangeStatus,
   mailerRegInc,
-} from 'mailer/index.mailer'
-const socket = require('utils/socket')
+} from 'Mailer/index.mailer'
 
 export class incidentService {
   get Includes() {
@@ -658,7 +662,7 @@ export class incidentService {
       order: this.orderINC,
     })) as IIncindent
 
-    socket.getIO().emit('server_SD', {
+    getIOSocket().emit('server_SD', {
       token: null,
       category: 'incidents',
       action: 'newINCfromMail',
@@ -819,7 +823,7 @@ export class incidentService {
           : inc
 
       const token = _req.header('Authorization')?.replace('Bearer ', '')
-      socket.getIO().emit('server_SD', {
+      getIOSocket().emit('server_SD', {
         token,
         category: 'incidents',
         action: 'newINC',
@@ -992,7 +996,7 @@ export class incidentService {
         limit: Number(limit),
         offset,
       })
-      this.ResetIncludesAddress
+      // this.ResetIncludesAddress
       const count = await IncidentRepos.count({
         where: { [Op.and]: filterData },
       })
@@ -1090,7 +1094,7 @@ export class incidentService {
         order: this.orderINC,
       })) as IIncindent
       const token = _req.header('Authorization')?.replace('Bearer ', '')
-      socket.getIO().emit('server_SD', {
+      getIOSocket().emit('server_SD', {
         token,
         category: 'incidents',
         action: 'changeINC',
@@ -1131,7 +1135,7 @@ export class incidentService {
         order: this.orderINC,
       })) as IIncindent
       const token = _req.header('Authorization')?.replace('Bearer ', '')
-      socket.getIO().emit('server_SD', {
+      getIOSocket().emit('server_SD', {
         token,
         category: 'incidents',
         action: 'changeINCAddFiles',
@@ -1168,7 +1172,7 @@ export class incidentService {
         order: this.orderINC,
       })) as IIncindent
       const token = _req.header('Authorization')?.replace('Bearer ', '')
-      socket.getIO().emit('server_SD', {
+      getIOSocket().emit('server_SD', {
         token,
         category: 'incidents',
         action: 'changeExecutor',
@@ -1201,7 +1205,7 @@ export class incidentService {
         })
       }
       const token = _req.header('Authorization')?.replace('Bearer ', '')
-      socket.getIO().emit('server_SD', {
+      getIOSocket().emit('server_SD', {
         token,
         category: 'incidents',
         action: 'changeResponsible',
@@ -1246,7 +1250,7 @@ export class incidentService {
       })) as IIncindent
 
       const token = _req.header('Authorization')?.replace('Bearer ', '')
-      socket.getIO().emit('server_SD', {
+      getIOSocket().emit('server_SD', {
         token,
         category: 'incidents',
         action: 'changeStatus',

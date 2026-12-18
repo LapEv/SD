@@ -1,6 +1,6 @@
 import { incidentService } from 'services/index.services'
 import { GetTamplateFromMail, GetTamplateFromSD } from './interface'
-import { sendMail } from 'mailer/index.mailer'
+import { sendMail } from 'Mailer/index.mailer'
 import { templates } from './TemplatesClient/templates'
 
 export const checkTemplateFromMail = ({

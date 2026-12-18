@@ -1,15 +1,17 @@
-import { Server, Socket } from 'socket.io'
+import { Server } from 'http'
+import { Socket } from 'socket.io'
+import { io } from 'socket.io-client'
 
-let io: Socket
-module.exports = {
-  init: (server: Server) => {
-    io = require('socket.io')(server)
-    return io
-  },
-  getIO: () => {
-    if (!io) {
-      throw new Error('Socket.io is not initialized')
-    }
-    return io
-  },
+let socketIO: Socket
+
+export const initSocket = (server: Server) => {
+  socketIO = io(server) as unknown as Socket
+  return socketIO
+}
+
+export const getIOSocket = () => {
+  if (!socketIO) {
+    throw new Error('Socket.io is not initialized')
+  }
+  return socketIO
 }

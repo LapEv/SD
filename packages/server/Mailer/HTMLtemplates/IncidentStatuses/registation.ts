@@ -1,5 +1,5 @@
 import { mailConst } from 'data/const'
-import { checkOurMail, MailDataRegInc } from 'mailer/index.mailer'
+import { checkOurMail, MailDataRegInc } from 'Mailer/index.mailer'
 
 export const htmlRegistration = async ({
   incident,
