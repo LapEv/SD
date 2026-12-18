@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "",
   "scripts": {
-    "build": "npm run clean && tsc --p ./tsconfig.prod.json",
+    "build": "npm run clean && tsc --p ./tsconfig.prod.json && tsc-alias -p tsconfig.json",
     "preview": "node ./dist/index.js",
     "dev": "cross-env NODE_ENV=development TZ=Etc/UTC nodemon --exec ts-node -r tsconfig-paths/register index.ts",
     "lint": "eslint .",
@@ -43,6 +43,7 @@
     "sequelize-typescript": "^2.1.6",
     "serialize-javascript": "^7.0.2",
     "socket.io": "^4.8.3",
+    "tsc-alias": "^1.9.12",
     "vite": "3.0.7"
   },
   "devDependencies": {
