@@ -1,11 +1,10 @@
-import { Server } from 'http'
-import { Socket } from 'socket.io'
-import { io } from 'socket.io-client'
+import * as http from 'http'
+import { Socket, Server } from 'socket.io'
 
 let socketIO: Socket
 
-export const initSocket = (server: Server) => {
-  socketIO = io(server) as unknown as Socket
+export const initSocket = (server: http.Server) => {
+  socketIO = new Server(server) as unknown as Socket
   return socketIO
 }
 
