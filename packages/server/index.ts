@@ -2,7 +2,7 @@ import * as dotenv from 'dotenv'
 import cors from 'cors'
 import express, { Express } from 'express'
 import { createServer } from 'vite'
-import { dbConnect, SystemRepos } from 'db'
+import { db, SystemRepos } from './db'
 import { isDev, srcPath } from 'data/app'
 import { ISystem } from 'models/index.models'
 import { getLastINC, initSocket } from 'utils/index.utils'
@@ -16,7 +16,7 @@ import fileUpload from 'express-fileupload'
 // import { checkTemplate } from './Mailer/checkTemplate'
 
 async function init() {
-  await dbConnect()
+  await db()
   dotenv.config({ path: '../../.env' })
   const app: Express = express()
 

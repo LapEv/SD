@@ -472,7 +472,7 @@ export const IncidentLogsRepos = new Repository(IncidentLogs as ModelCtor)
 export const FilesRepos = new Repository(Files as ModelCtor)
 export const SystemRepos = new Repository(System as ModelCtor)
 
-export async function dbConnect() {
+export async function db() {
   try {
     await sequelize.authenticate()
     await sequelize.sync()
