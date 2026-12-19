@@ -67,6 +67,7 @@ export default defineConfig(({ mode }) => {
         ),
         themes: path.resolve(__dirname, './src/themes/'),
       },
+      dedupe: ['react', 'react-dom', '@mui/material', '@mui/x-date-pickers'],
     },
   }
 })
