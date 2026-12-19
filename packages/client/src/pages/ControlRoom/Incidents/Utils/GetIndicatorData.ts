@@ -22,7 +22,7 @@ export const GetIndicatorData = ({
     const percent = 100 - (closeDiff * 100) / diff
     return {
       value: 100,
-      percent: percent > 999 ? 999 : percent,
+      percent: percent > 100 ? 100 : percent,
       indicator:
         percent >= 100
           ? colorIndicator.expired[theme]
