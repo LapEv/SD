@@ -29,9 +29,9 @@
    :heavy_check_mark: Работа со статусами, уведомления о смене статуса, закрытие с вложениями, назачение исполнителей и ответственных сотрудников  
    :heavy_check_mark: Печать заданий.  
    :heavy_check_mark: Получение данных в xlsx.  
-   :heavy_check_mark: Логирование.
-   :heavy_check_mark: Настройки: режим таблицы (компактный и стандартный), границы, уведомления о событиях, сохранение и редактирование шаблонов.
-   :heavy_check_mark: Интеграция с модулями **"Клиент"** и **"Инженерская"**.
+   :heavy_check_mark: Логирование.  
+   :heavy_check_mark: Настройки: режим таблицы (компактный и стандартный), границы, уведомления о событиях, сохранение и редактирование шаблонов.  
+   :heavy_check_mark: Интеграция с модулями **"Клиент"** и **"Инженерская"**.  
    :heavy_check_mark: Адаптация под мобильную версию.
 
 ![Incidents](https://github.com/LapEv/SD/blob/main/img/incs.png)
@@ -45,7 +45,7 @@
 2. **Инженерская**  
    :heavy_check_mark: Фильтрация, сортировка, просмотр инцидентов.  
    :heavy_check_mark: Закрытие инцидентов.  
-   :heavy_check_mark: Сохранение актов выполненных работ.
+   :heavy_check_mark: Сохранение актов выполненных работ.  
    :heavy_check_mark: Адаптация под мобильную версию.
 
 ![Engineer](https://github.com/LapEv/SD/blob/main/img/engineer.png)
@@ -55,7 +55,7 @@
    :heavy_check_mark: Создание, редактирование, удаление клиента, его данных и контактов.  
    :heavy_check_mark: Создание, редактирование, удаление контракта.  
    :heavy_check_mark: Создание, редактирование, удаление объектов и адресов.  
-   :heavy_check_mark: Привязка к конкретному контракту классификатора, объектов и адресов, уровней сервиса.
+   :heavy_check_mark: Привязка к конкретному контракту классификатора, объектов и адресов, уровней сервиса.  
    :heavy_check_mark: Адаптация под мобильную версию.
 
 ![Clients](https://github.com/LapEv/SD/blob/main/img/clients.png)
@@ -64,14 +64,14 @@
 ![ClientsMenu](https://github.com/LapEv/SD/blob/main/img/clientsMenu.png)
 
 4. **Классификатор**  
-   :heavy_check_mark: Создание, редактирование, удаление классификатора с моделями и типовыми неисправностями для последующего применения их к контрактам.
+   :heavy_check_mark: Создание, редактирование, удаление классификатора с моделями и типовыми неисправностями для последующего применения их к контрактам.  
    :heavy_check_mark: Адаптация под мобильную версию.
 
 ![Classifier](https://github.com/LapEv/SD/blob/main/img/classifier.png)
 ![ClassifierMobile](https://github.com/LapEv/SD/blob/main/img/classifierMobile.png)
 
 5. **Уровни сервиса**  
-   :heavy_check_mark: Создание, редактирование, удаление SLA и OLA для последующего применения их к контрактам.
+   :heavy_check_mark: Создание, редактирование, удаление SLA и OLA для последующего применения их к контрактам.  
    :heavy_check_mark: Адаптация под мобильную версию.
 
 ![ServiceLevels](https://github.com/LapEv/SD/blob/main/img/serviceLevels.png)
@@ -80,7 +80,7 @@
 6. **Пользователи**  
    :heavy_check_mark: Создание, редактирование, удаление (увольнение) пользователей.  
    :heavy_check_mark: Создание, редактирование, удаление ролей и их групп.  
-   :heavy_check_mark: Создание, редактирование, удаление отделов, подразделений.
+   :heavy_check_mark: Создание, редактирование, удаление отделов, подразделений.  
    :heavy_check_mark: Адаптация под мобильную версию.
 
 ![Users](https://github.com/LapEv/SD/blob/main/img/users.png)
@@ -88,14 +88,14 @@
 
 7. **Профиль**  
    :heavy_check_mark: Редактирование данных пользователя.  
-   :heavy_check_mark: Выбор темы.
+   :heavy_check_mark: Выбор темы.  
    :heavy_check_mark: Адаптация под мобильную версию.
 
 ![Profile](https://github.com/LapEv/SD/blob/main/img/profile.png)
 ![Profile](https://github.com/LapEv/SD/blob/main/img/profileMobile.png)
 
 8. **Настройки системы**  
-   :heavy_check_mark: Редактирование данных системы.
+   :heavy_check_mark: Редактирование данных системы.  
    :heavy_check_mark: Адаптация под мобильную версию.
 
 ![System](https://github.com/LapEv/SD/blob/main/img/system.png)
