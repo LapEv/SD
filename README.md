@@ -31,7 +31,7 @@
    :heavy_check_mark: Получение данных в xlsx.  
    :heavy_check_mark: Логирование.
    :heavy_check_mark: Настройки: режим таблицы (компактный и стандартный), границы, уведомления о событиях, сохранение и редактирование шаблонов.
-   :heavy_check_mark: Интеграция с модулями **"Клиент"** и **"Инженерская"**
+   :heavy_check_mark: Интеграция с модулями **"Клиент"** и **"Инженерская"**.
    :heavy_check_mark: Адаптация под мобильную версию.
 
 ![Incidents](https://github.com/LapEv/SD/blob/main/img/incs.png)
@@ -67,11 +67,12 @@
    :heavy_check_mark: Создание, редактирование, удаление классификатора с моделями и типовыми неисправностями для последующего применения их к контрактам.
    :heavy_check_mark: Адаптация под мобильную версию.
 
-![Classifier](https://github.com/LapEv/SD/blob/main/img/сlassifier.png)
+![Classifier](https://github.com/LapEv/SD/blob/main/img/classifier.png)
 ![ClassifierMobile](https://github.com/LapEv/SD/blob/main/img/classifierMobile.png)
 
 5. **Уровни сервиса**  
    :heavy_check_mark: Создание, редактирование, удаление SLA и OLA для последующего применения их к контрактам.
+   :heavy_check_mark: Адаптация под мобильную версию.
 
 ![ServiceLevels](https://github.com/LapEv/SD/blob/main/img/serviceLevels.png)
 ![ServiceLevelsMobile](https://github.com/LapEv/SD/blob/main/img/serviceLevelsMobile.png)
@@ -94,11 +95,12 @@
 ![Profile](https://github.com/LapEv/SD/blob/main/img/profileMobile.png)
 
 8. **Настройки системы**  
-   :heavy_check_mark: Редактирование данных системы.  
+   :heavy_check_mark: Редактирование данных системы.
    :heavy_check_mark: Адаптация под мобильную версию.
 
 ![System](https://github.com/LapEv/SD/blob/main/img/system.png)
 ![SystemMobile](https://github.com/LapEv/SD/blob/main/img/systemMobile.png)
+
 ---
 
 ### Как запускать?
