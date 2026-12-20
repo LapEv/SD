@@ -10,8 +10,8 @@
 
 ### Используемые технологии
 
-:heavy_minus_sign: Frontend: `React`, `Typescript`, `Redux`, `Redux Toolkit`, `Material-UI`, `Axios`, `MUI Datatables`, `React Hook Forms`, `React Roter Dom`  
-:heavy_minus_sign: Backend: `Node.js`, `Express`, `JWT`, `NodeMailer`, `Mail parser`  
+:heavy_minus_sign: Frontend: `React`, `Typescript`, `Redux`, `Redux Toolkit`, `Material-UI`, `Axios`, `Socket IO`, `React Hook Forms`, `React Roter Dom`, `React To Print`, `XLSX`  
+:heavy_minus_sign: Backend: `Node.js`, `Express`, `Express FileUpload`, `Express Validator`, `Socket IO`, `FS`, `JWT`, `Imap`, `NodeMailer`, `Mail parser`  
 :heavy_minus_sign: Database: `Postgres`, `Sequelize`  
 :heavy_minus_sign: DevOps: `Docker`, `Nginx`  
 :heavy_minus_sign: Инструменты: `Eslint`, `Prettier`, `Lefthook`
@@ -21,52 +21,84 @@
 ### Что умеет на данный момент?
 
 1. **Работа с инцидентами**  
+   :heavy_check_mark: Фильтрация, сортировка, пагинация, перемещение столбцов, быстрый поиск.  
    :heavy_check_mark: Регистрация, корректировка инцидентов.  
    :heavy_check_mark: Автоматическая регистрация заявок из почты.  
    :heavy_check_mark: Учет времени SLA.  
-   :heavy_check_mark: Работа со статусами, уведомления о смене статуса, закрытие с вложениями.  
-   :heavy_check_mark: Назачение ответственных сотрудников.  
+   :heavy_check_mark: Сохранение, удаление актов выполненных работ.  
+   :heavy_check_mark: Работа со статусами, уведомления о смене статуса, закрытие с вложениями, назачение исполнителей и ответственных сотрудников  
    :heavy_check_mark: Печать заданий.  
-   :heavy_check_mark: Получение отчётов в csv.  
-   :heavy_check_mark: Фильтрация, сортировка.  
-   :heavy_check_mark: Работа с типами работ.  
+   :heavy_check_mark: Получение данных в xlsx.  
    :heavy_check_mark: Логирование.
-   :heavy_minus_sign: Создание, перенаправление заданий на смежные поразделения.  
-   :heavy_minus_sign: Интеграция с модулями **"Склад"** и **"Инженерская"**
+   :heavy_check_mark: Настройки: режим таблицы (компактный и стандартный), границы, уведомления о событиях, сохранение и редактирование шаблонов.
+   :heavy_check_mark: Интеграция с модулями **"Клиент"** и **"Инженерская"**
+   :heavy_check_mark: Адаптация под мобильную версию.
 
-![Incidents](https://github.com/LapEv/SD/blob/main/img/incidents.png)
+![Incidents](https://github.com/LapEv/SD/blob/main/img/incs.png)
+![IncidentsFilter](https://github.com/LapEv/SD/blob/main/img/incsFilter.png)
+![IncidentsMenu](https://github.com/LapEv/SD/blob/main/img/incsMenu.png)
+![IncidentsDarkTheme](https://github.com/LapEv/SD/blob/main/img/incsDarkTheme.png)
+![IncidentsPrint](https://github.com/LapEv/SD/blob/main/img/incsPrint.png)
+![IncidentsNewINC](https://github.com/LapEv/SD/blob/main/img/newINC.png)
+![IncidentsMobile](https://github.com/LapEv/SD/blob/main/img/incsMobile.png)
 
-2. **Клиенты**  
-   :heavy_check_mark: Создание, редактирование, удаление клиента.  
+2. **Инженерская**  
+   :heavy_check_mark: Фильтрация, сортировка, просмотр инцидентов.  
+   :heavy_check_mark: Закрытие инцидентов.  
+   :heavy_check_mark: Сохранение актов выполненных работ.
+   :heavy_check_mark: Адаптация под мобильную версию.
+
+![Engineer](https://github.com/LapEv/SD/blob/main/img/engineer.png)
+![EngineerMobile](https://github.com/LapEv/SD/blob/main/img/engineerMobile.png)
+
+3. **Клиенты**  
+   :heavy_check_mark: Создание, редактирование, удаление клиента, его данных и контактов.  
    :heavy_check_mark: Создание, редактирование, удаление контракта.  
    :heavy_check_mark: Создание, редактирование, удаление объектов и адресов.  
    :heavy_check_mark: Привязка к конкретному контракту классификатора, объектов и адресов, уровней сервиса.
+   :heavy_check_mark: Адаптация под мобильную версию.
 
 ![Clients](https://github.com/LapEv/SD/blob/main/img/clients.png)
+![ClientContracts](https://github.com/LapEv/SD/blob/main/img/clientContracts.png)
+![ClientsMobile](https://github.com/LapEv/SD/blob/main/img/clientsMobile.png)
+![ClientsMenu](https://github.com/LapEv/SD/blob/main/img/clientsMenu.png)
 
-3. **Классификатор**  
+4. **Классификатор**  
    :heavy_check_mark: Создание, редактирование, удаление классификатора с моделями и типовыми неисправностями для последующего применения их к контрактам.
+   :heavy_check_mark: Адаптация под мобильную версию.
 
 ![Classifier](https://github.com/LapEv/SD/blob/main/img/сlassifier.png)
+![ClassifierMobile](https://github.com/LapEv/SD/blob/main/img/classifierMobile.png)
 
-4. **Уровни сервиса**  
+5. **Уровни сервиса**  
    :heavy_check_mark: Создание, редактирование, удаление SLA и OLA для последующего применения их к контрактам.
 
 ![ServiceLevels](https://github.com/LapEv/SD/blob/main/img/serviceLevels.png)
+![ServiceLevelsMobile](https://github.com/LapEv/SD/blob/main/img/serviceLevelsMobile.png)
 
-5. **Пользователи**  
+6. **Пользователи**  
    :heavy_check_mark: Создание, редактирование, удаление (увольнение) пользователей.  
    :heavy_check_mark: Создание, редактирование, удаление ролей и их групп.  
    :heavy_check_mark: Создание, редактирование, удаление отделов, подразделений.
+   :heavy_check_mark: Адаптация под мобильную версию.
 
 ![Users](https://github.com/LapEv/SD/blob/main/img/users.png)
+![UsersMobile](https://github.com/LapEv/SD/blob/main/img/usersMobile.png)
 
-6. **Профиль**  
+7. **Профиль**  
    :heavy_check_mark: Редактирование данных пользователя.  
    :heavy_check_mark: Выбор темы.
+   :heavy_check_mark: Адаптация под мобильную версию.
 
 ![Profile](https://github.com/LapEv/SD/blob/main/img/profile.png)
+![Profile](https://github.com/LapEv/SD/blob/main/img/profileMobile.png)
 
+8. **Настройки системы**  
+   :heavy_check_mark: Редактирование данных системы.  
+   :heavy_check_mark: Адаптация под мобильную версию.
+
+![System](https://github.com/LapEv/SD/blob/main/img/system.png)
+![SystemMobile](https://github.com/LapEv/SD/blob/main/img/systemMobile.png)
 ---
 
 ### Как запускать?
