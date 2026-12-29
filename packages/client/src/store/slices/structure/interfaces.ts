@@ -1,4 +1,4 @@
-import { User } from 'storeAuth/interfaces'
+import { User } from 'store/slices/auth/interfaces'
 
 export interface Division {
   id?: string
@@ -35,7 +35,7 @@ export interface NewDepartment {
 
 export interface StructureState {
   divisions: Division[]
-  departaments: Department[]
+  departments: Department[]
   activeDivision: string
   activeDepartment: string
   isLoadingStructure: boolean

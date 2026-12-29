@@ -1,7 +1,7 @@
 import { useState, memo, useEffect } from 'react'
 import { Box, ListItemText, ListItemButton } from '@mui/material'
 import Collapse from '@mui/material/Collapse'
-import { User } from 'storeAuth/interfaces'
+import { User } from 'store/slices/auth/interfaces'
 import { RotateButton, MuiDiv } from 'components/index.components'
 import { useAuth, useFiles } from 'hooks/index.hooks'
 import { ProfileData } from './'

@@ -1,23 +1,21 @@
 import { useSelector } from 'react-redux'
 import {
   getUserInfo,
-  GetActiveUsers,
-  GetFieldEngineers,
+  getActiveUsers,
+  getFieldEngineers,
   updateProfile,
-  ChangeAvatar,
+  changeAvatar,
   changePassword,
   changeUserAppOptions,
-  CheckUser,
+  checkUser,
   getUserStatus,
   deleteUser,
   updateUser,
-  GetDispatchers,
+  getDispatchers,
   newUser,
   deleteAvatar,
   resetPassword,
-  changeUserAppOptionsNoMessage,
   signin,
-  signup,
 } from 'api/index.api'
 import { RootState } from 'store/index.store'
 import { useAppDispatch } from 'store/hooks'
@@ -31,20 +29,17 @@ import {
   clearUserInfo,
 } from 'store/slices/auth'
 import { AuthActions } from './authActions'
-import { AuthState } from 'storeAuth/interfaces'
+import { useMemo } from 'react'
+import { AuthState } from 'store/slices/auth/interfaces'
 
 export function useAuth(): [AuthState, AuthActions] {
   const auth = useSelector((state: RootState) => state.auth)
   const dispatch = useAppDispatch()
 
-  return [
-    auth,
-    {
+  const actions = useMemo<AuthActions>(
+    () => ({
       signin(authData) {
         dispatch(signin(authData))
-      },
-      signup(signUpData) {
-        dispatch(signup(signUpData))
       },
       newUser(newUserData) {
         dispatch(newUser(newUserData))
@@ -56,7 +51,7 @@ export function useAuth(): [AuthState, AuthActions] {
         dispatch(updateProfile(data))
       },
       changeAvatar(data) {
-        dispatch(ChangeAvatar(data))
+        dispatch(changeAvatar(data))
       },
       changePassword(data) {
         dispatch(changePassword(data))
@@ -67,23 +62,20 @@ export function useAuth(): [AuthState, AuthActions] {
       changeUserAppOptions(options) {
         dispatch(changeUserAppOptions(options))
       },
-      changeUserAppOptionsNoMessage(options) {
-        dispatch(changeUserAppOptionsNoMessage(options))
-      },
       getUserInfo(id) {
         dispatch(getUserInfo(id))
       },
       getFieldEngineers() {
-        dispatch(GetFieldEngineers())
+        dispatch(getFieldEngineers())
       },
       getDispatchers() {
-        dispatch(GetDispatchers())
+        dispatch(getDispatchers())
       },
       getActiveUsers(data) {
-        dispatch(GetActiveUsers(data))
+        dispatch(getActiveUsers(data))
       },
       checkUser() {
-        dispatch(CheckUser())
+        dispatch(checkUser())
       },
       updateUserData(data) {
         dispatch(updateUserData(data))
@@ -118,6 +110,8 @@ export function useAuth(): [AuthState, AuthActions] {
       clearUserInfo() {
         dispatch(clearUserInfo())
       },
-    },
-  ]
+    }),
+    [dispatch],
+  )
+  return [auth, actions]
 }

@@ -11,22 +11,13 @@ import {
 import PrintIcon from '@mui/icons-material/Print'
 import { printTypeData } from '../../data'
 import HorizontalRuleOutlinedIcon from '@mui/icons-material/HorizontalRuleOutlined'
-import { Normal } from './Normal'
-import { Compressed } from './Compressed'
-import { XCompressed } from './XCompressed'
-import * as usePrint from 'react-to-print'
 import { MuiDiv } from 'components/index.components'
+import { PrintType } from './PrintType'
 
 export const Print = memo(() => {
   const [printMenuOpen, setPrintMenuOpen] = useState(false)
   const printMenuTriggerRef = useRef<HTMLButtonElement>(null)
-  const [printType, setPrintType] = useState(printTypeData[0].value)
-  const contentToPrint = useRef<HTMLDivElement>(null)
-
-  const handlePrint = usePrint.useReactToPrint({
-    contentRef: contentToPrint,
-    documentTitle: 'Печать',
-  })
+  const [printType, setPrintType] = useState('')
 
   return (
     <>
@@ -61,13 +52,7 @@ export const Print = memo(() => {
         {printTypeData.map(({ label, value }, index) => (
           <MuiDiv key={`${label}${value}`}>
             <MenuItem
-              onClick={() => (
-                setPrintType(value),
-                setPrintMenuOpen(false),
-                setTimeout(() => {
-                  handlePrint()
-                }, 50)
-              )}>
+              onClick={() => (setPrintType(value), setPrintMenuOpen(false))}>
               <ListItemIcon>
                 <HorizontalRuleOutlinedIcon fontSize="small" />
               </ListItemIcon>
@@ -77,13 +62,9 @@ export const Print = memo(() => {
           </MuiDiv>
         ))}
       </Menu>
-      <MuiDiv className={'containerToPrint'}>
-        <MuiDiv ref={contentToPrint} className={'printType'}>
-          {printType === 'normal' && <Normal />}
-          {printType === 'compressed' && <Compressed />}
-          {printType === 'xcompressed' && <XCompressed />}
-        </MuiDiv>
-      </MuiDiv>
+      {printType && (
+        <PrintType printType={printType} setPrintType={setPrintType} />
+      )}
     </>
   )
 })

@@ -1,5 +1,10 @@
-import { createSlice } from '@reduxjs/toolkit'
-import { ISystem, SystemState } from './interfaces'
+import {
+  createSlice,
+  isFulfilled,
+  isPending,
+  isRejected,
+} from '@reduxjs/toolkit'
+import { SystemState } from './interfaces'
 import { generatePassword, getSystem, setSystem } from 'api/index.api'
 
 const initialState: SystemState = {
@@ -30,50 +35,40 @@ const initialState: SystemState = {
   },
   isLoadingSystem: false,
   generatedPassword: '',
+  error: '',
 }
 
-export const systemSlise = createSlice({
+const systemThunks = [generatePassword, getSystem, setSystem] as const
+
+export const systemSlice = createSlice({
   name: 'system',
   initialState,
   reducers: {},
   extraReducers: builder => {
     builder.addCase(setSystem.fulfilled, (state, { payload }) => {
-      state.isLoadingSystem = false
-      state.error = ''
-      state.system = payload?.data as ISystem
-    })
-    builder.addCase(setSystem.pending, state => {
-      state.isLoadingSystem = true
-    })
-    builder.addCase(setSystem.rejected, (state, { payload }) => {
-      state.isLoadingSystem = false
-      state.error = payload as string
+      state.system = payload.data
     })
     builder.addCase(getSystem.fulfilled, (state, { payload }) => {
-      state.isLoadingSystem = false
-      state.error = ''
-      state.system = payload as ISystem
-    })
-    builder.addCase(getSystem.pending, state => {
-      state.isLoadingSystem = true
-    })
-    builder.addCase(getSystem.rejected, (state, { payload }) => {
-      state.isLoadingSystem = false
-      state.error = payload as string
+      if (payload) {
+        state.system = payload
+      }
     })
     builder.addCase(generatePassword.fulfilled, (state, { payload }) => {
-      state.isLoadingSystem = false
-      state.error = ''
-      state.generatedPassword = payload?.data as string
+      state.generatedPassword = payload.data
     })
-    builder.addCase(generatePassword.pending, state => {
-      state.isLoadingSystem = true
-    })
-    builder.addCase(generatePassword.rejected, (state, { payload }) => {
-      state.isLoadingSystem = false
-      state.error = payload as string
-    })
+    builder
+      .addMatcher(isFulfilled(...systemThunks), state => {
+        state.isLoadingSystem = false
+        state.error = ''
+      })
+      .addMatcher(isPending(...systemThunks), state => {
+        state.isLoadingSystem = true
+      })
+      .addMatcher(isRejected(...systemThunks), (state, { payload }) => {
+        state.isLoadingSystem = false
+        state.error = payload ?? ''
+      })
   },
 })
 
-export const systemReducer = systemSlise.reducer
+export const systemReducer = systemSlice.reducer

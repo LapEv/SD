@@ -1,5 +1,11 @@
-import { createSlice } from '@reduxjs/toolkit'
-import { Department, Division, StructureState } from './interfaces'
+import {
+  createSlice,
+  isFulfilled,
+  isPending,
+  isRejected,
+  PayloadAction,
+} from '@reduxjs/toolkit'
+import { StructureState } from './interfaces'
 import {
   getDepartments,
   getDivisions,
@@ -15,147 +21,72 @@ import {
 
 const initialState: StructureState = {
   divisions: [],
-  departaments: [],
+  departments: [],
   activeDivision: '',
   activeDepartment: '',
   isLoadingStructure: false,
+  error: '',
 }
 
-export const structureSlise = createSlice({
+// newUser/deleteUser возвращают с сервера обновлённый список дивизионов,
+// поэтому обрабатываются вместе с дивизионными тханками.
+const userAffectDivisionsThunks = [newUser, deleteUser] as const
+
+const divisionsListThunks = [
+  getDivisions,
+  newDivision,
+  deleteDivision,
+  changeNameDivision,
+  ...userAffectDivisionsThunks,
+] as const
+
+const departmentsListThunks = [
+  getDepartments,
+  newDepartment,
+  deleteDepartment,
+  changeNameDepartment,
+] as const
+
+const structureThunks = [
+  ...divisionsListThunks,
+  ...departmentsListThunks,
+] as const
+
+export const structureSlice = createSlice({
   name: 'structure',
   initialState,
   reducers: {
-    setActiveDivision(state, action) {
-      state.activeDivision = action.payload
+    setActiveDivision(state, { payload }: PayloadAction<string>) {
+      state.activeDivision = payload
     },
-    setActiveDepartment(state, action) {
-      state.activeDepartment = action.payload
+    setActiveDepartment(state, { payload }: PayloadAction<string>) {
+      state.activeDepartment = payload
     },
   },
-
   extraReducers: builder => {
-    builder.addCase(getDivisions.fulfilled, (state, { payload }) => {
-      state.isLoadingStructure = false
-      state.error = ''
-      state.divisions = payload as Division[]
-    })
-    builder.addCase(getDivisions.pending, state => {
-      state.isLoadingStructure = true
-    })
-    builder.addCase(getDivisions.rejected, (state, { payload }) => {
-      state.isLoadingStructure = false
-      state.error = payload as string
-    })
-    builder.addCase(getDepartments.fulfilled, (state, { payload }) => {
-      state.isLoadingStructure = false
-      state.error = ''
-      state.departaments = payload as Department[]
-    })
-    builder.addCase(getDepartments.pending, state => {
-      state.isLoadingStructure = true
-    })
-    builder.addCase(getDepartments.rejected, (state, { payload }) => {
-      state.isLoadingStructure = false
-      state.error = payload as string
-    })
-    builder.addCase(newDivision.fulfilled, (state, { payload }) => {
-      state.isLoadingStructure = false
-      state.error = ''
-      state.divisions = payload?.data as Division[]
-    })
-    builder.addCase(newDivision.pending, state => {
-      state.isLoadingStructure = true
-    })
-    builder.addCase(newDivision.rejected, (state, { payload }) => {
-      state.isLoadingStructure = false
-      state.error = payload as string
-    })
-    builder.addCase(newDepartment.fulfilled, (state, { payload }) => {
-      state.isLoadingStructure = false
-      state.error = ''
-      state.departaments = payload?.data as Department[]
-    })
-    builder.addCase(newDepartment.pending, state => {
-      state.isLoadingStructure = true
-    })
-    builder.addCase(newDepartment.rejected, (state, { payload }) => {
-      state.isLoadingStructure = false
-      state.error = payload as string
-    })
-    builder.addCase(deleteDivision.fulfilled, (state, { payload }) => {
-      state.isLoadingStructure = false
-      state.error = ''
-      state.divisions = payload?.data as Division[]
-    })
-    builder.addCase(deleteDivision.pending, state => {
-      state.isLoadingStructure = true
-    })
-    builder.addCase(deleteDivision.rejected, (state, { payload }) => {
-      state.isLoadingStructure = false
-      state.error = payload as string
-    })
-    builder.addCase(deleteDepartment.fulfilled, (state, { payload }) => {
-      state.isLoadingStructure = false
-      state.error = ''
-      state.departaments = payload?.data as Department[]
-    })
-    builder.addCase(deleteDepartment.pending, state => {
-      state.isLoadingStructure = true
-    })
-    builder.addCase(deleteDepartment.rejected, (state, { payload }) => {
-      state.isLoadingStructure = false
-      state.error = payload as string
-    })
-    builder.addCase(deleteUser.fulfilled, (state, { payload }) => {
-      state.isLoadingStructure = false
-      state.error = ''
-      state.divisions = payload?.data as Division[]
-    })
-    builder.addCase(deleteUser.pending, state => {
-      state.isLoadingStructure = true
-    })
-    builder.addCase(deleteUser.rejected, (state, { payload }) => {
-      state.isLoadingStructure = false
-      state.error = payload as string
-    })
-    builder.addCase(newUser.fulfilled, (state, { payload }) => {
-      state.isLoadingStructure = false
-      state.error = ''
-      state.divisions = payload?.data as Division[]
-    })
-    builder.addCase(newUser.pending, state => {
-      state.isLoadingStructure = true
-    })
-    builder.addCase(newUser.rejected, (state, { payload }) => {
-      state.isLoadingStructure = false
-      state.error = payload as string
-    })
-    builder.addCase(changeNameDivision.fulfilled, (state, { payload }) => {
-      state.isLoadingStructure = false
-      state.error = ''
-      state.divisions = payload?.data as Division[]
-    })
-    builder.addCase(changeNameDivision.pending, state => {
-      state.isLoadingStructure = true
-    })
-    builder.addCase(changeNameDivision.rejected, (state, { payload }) => {
-      state.isLoadingStructure = false
-      state.error = payload as string
-    })
-    builder.addCase(changeNameDepartment.fulfilled, (state, { payload }) => {
-      state.isLoadingStructure = false
-      state.error = ''
-      state.departaments = payload?.data as Department[]
-    })
-    builder.addCase(changeNameDepartment.pending, state => {
-      state.isLoadingStructure = true
-    })
-    builder.addCase(changeNameDepartment.rejected, (state, { payload }) => {
-      state.isLoadingStructure = false
-      state.error = payload as string
-    })
+    builder
+      .addMatcher(isFulfilled(...divisionsListThunks), (state, { payload }) => {
+        state.divisions = payload.data
+      })
+      .addMatcher(
+        isFulfilled(...departmentsListThunks),
+        (state, { payload }) => {
+          state.departments = payload.data
+        },
+      )
+      .addMatcher(isFulfilled(...structureThunks), state => {
+        state.isLoadingStructure = false
+        state.error = ''
+      })
+      .addMatcher(isPending(...structureThunks), state => {
+        state.isLoadingStructure = true
+      })
+      .addMatcher(isRejected(...structureThunks), (state, { payload }) => {
+        state.isLoadingStructure = false
+        state.error = payload ?? ''
+      })
   },
 })
 
-export const structureReducer = structureSlise.reducer
-export const { setActiveDivision, setActiveDepartment } = structureSlise.actions
+export const structureReducer = structureSlice.reducer
+export const { setActiveDivision, setActiveDepartment } = structureSlice.actions

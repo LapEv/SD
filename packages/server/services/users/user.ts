@@ -48,37 +48,6 @@ export const include = [
 ]
 
 export class userService {
-  setUser = async (_req: Request, res: Response) => {
-    const id = _req.body.id ?? 0
-    const { password, firstName, lastName, middleName } = _req.body
-    const shortName = `${lastName} ${firstName.slice(0, 1)}.${middleName.slice(
-      0,
-      1,
-    )}.`
-    const hashPassword = bcrypt.hashSync(password, 7)
-    const newUser = {
-      ..._req.body,
-      shortName,
-      firstName,
-      lastName,
-      middleName,
-      password: hashPassword,
-      active: true,
-      theme: 'light',
-    }
-
-    try {
-      if (id === 0) {
-        await UsersRepos.create(newUser)
-        res.status(200).json(newUser)
-      } else {
-        await UsersRepos.update(id, { ...newUser })
-        res.status(200).json(newUser)
-      }
-    } catch (err) {
-      res.status(500).json({ error: ['db error', err as Error] })
-    }
-  }
   newUser = async (_req: Request, res: Response) => {
     const id = _req.body.id ?? 0
     const { password, firstName, lastName, middleName } = _req.body
@@ -114,7 +83,7 @@ export class userService {
     }
   }
 
-  login = async (_req: Request, res: Response) => {
+  signin = async (_req: Request, res: Response) => {
     try {
       const { username, password } = _req.body
 

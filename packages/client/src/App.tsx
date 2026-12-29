@@ -202,7 +202,7 @@ const App = memo(() => {
                 }
               />
             </Route>
-            <Route path={Paths.NotFounde} element={<Pages.Error />} />
+            <Route path={Paths.NotFound} element={<Pages.Error />} />
           </Routes>
         </div>
       </FullScreen>

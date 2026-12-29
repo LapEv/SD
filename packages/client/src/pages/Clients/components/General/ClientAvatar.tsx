@@ -8,7 +8,7 @@ import {
   ChangeEvent,
   useRef,
 } from 'react'
-import { FileProps } from 'storeAuth/interfaces'
+import { FileProps } from 'store/slices/auth/interfaces'
 import { fileValidationAvatar } from 'utils/validatorRules'
 import { useMessage, useSystem } from 'hooks/index.hooks'
 import { ITheme, ThemeMode } from 'themes/themeConfig'
@@ -84,14 +84,15 @@ export const ClientAvatar = memo(
 
     const readFile = (files: FileList) => {
       const reader = new FileReader()
+      if (!(files instanceof FileList)) {
+        setSelectedFile({ data: '', info: undefined })
+        return
+      }
       reader.onloadend = () => {
-        if (!files) return
         setSelectedFile({ info: files[0], data: reader.result })
         setbtnDisabled(false)
       }
-      files instanceof FileList
-        ? reader.readAsDataURL(files[0])
-        : setSelectedFile({ data: '', info: undefined })
+      reader.readAsDataURL(files[0])
     }
 
     const saveAvatar = () => {

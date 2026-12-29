@@ -59,6 +59,7 @@ export const AddActsModal = ({ inc, newINC, setNewINC }: IAddActsModal) => {
         endDate: timeInterval === 0 ? 0 : new Date(endDate),
         logs,
         id: _newINC.id,
+        authorId: user.id as string,
       })
       setAddAct({ status: false, id_incFiles: '' })
       checkViewFiles({ id: newINC.id, files })

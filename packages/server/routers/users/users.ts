@@ -9,19 +9,13 @@ export const userRouter = (apiRouter: Router) => {
   const router: Router = Router()
 
   router.post(
-    '/setUser',
-    checkRegDataMiddleware,
-    roleMiddleware(['ADMIN', 'SUPERADMIN']),
-    service.setUser,
-  )
-  router.post(
     '/newUser',
     checkRegDataMiddleware,
     roleMiddleware(['ADMIN', 'SUPERADMIN']),
     service.newUser,
   )
 
-  router.post('/login', service.login)
+  router.post('/signin', service.signin)
   router.post('/updateProfile', authMiddleware, service.updateProfile)
 
   router.post('/changePassword', authMiddleware, service.changePassword)

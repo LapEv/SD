@@ -1,10 +1,10 @@
 import { Box, Typography } from '@mui/material'
 import { MuiDiv } from 'components/index.components'
-import { useIncidents } from 'hooks/index.hooks'
+import { useFilterINCData } from 'hooks/index.hooks'
 import { memo } from 'react'
 
 export const Compressed = memo(() => {
-  const [{ filtered }] = useIncidents()
+  const filteredINCs = useFilterINCData()
 
   const container = {
     width: '100%',
@@ -96,8 +96,8 @@ export const Compressed = memo(() => {
     display: '-webkit-box',
     lineHeight: '12px',
     maxHeight: '24px',
-    webkitLineClamp: 2,
-    webkitBoxOrient: 'vertical',
+    WebkitLineClamp: 2,
+    WebkitBoxOrient: 'vertical',
     textAlign: 'left',
     color: '#000000',
     whiteSpace: 'pre-wrap',
@@ -105,8 +105,8 @@ export const Compressed = memo(() => {
 
   return (
     <MuiDiv className="printContainer">
-      <style>{`@media print {@page {size: landscape}`}</style>
-      {filtered.map(
+      <style>{`@media print { @page { size: landscape } }`}</style>
+      {filteredINCs.map(
         (
           {
             incident,
@@ -177,7 +177,7 @@ export const Compressed = memo(() => {
                       Крайний срок: {timeSLA}
                     </Typography>
                     <Box sx={cellRight}>
-                      <Box sx={label}>'Ответственный:</Box>
+                      <Box sx={label}>Ответственный:</Box>
                       <Box sx={data}>{responsible}</Box>
                     </Box>
                     <Box sx={cellRight}>
@@ -185,7 +185,7 @@ export const Compressed = memo(() => {
                       <Box sx={data}>{executor}</Box>
                     </Box>
                     <Box sx={cellRight}>
-                      <Box sx={label}>Классифиактор:</Box>
+                      <Box sx={label}>Классификатор:</Box>
                       <Box sx={data}>{equipment}</Box>
                     </Box>
                     <Box sx={cellRight}>

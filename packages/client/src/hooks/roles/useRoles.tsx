@@ -15,16 +15,16 @@ import {
 import { RootState } from 'store/index.store'
 import { useAppDispatch } from 'store/hooks'
 import { RolesActions } from './rolesActions'
-import { setActiveRolesGroup } from 'storeRoles/index'
-import { RolesState } from 'storeRoles/interfaces'
+import { RolesState } from 'store/slices/roles/interfaces'
+import { setActiveRolesGroup } from 'store/slices/roles'
+import { useMemo } from 'react'
 
 export function useRoles(): [RolesState, RolesActions] {
   const roles = useSelector((state: RootState) => state.roles)
   const dispatch = useAppDispatch()
 
-  return [
-    roles,
-    {
+  const actions = useMemo<RolesActions>(
+    () => ({
       getRoles() {
         dispatch(getRoles())
       },
@@ -61,6 +61,8 @@ export function useRoles(): [RolesState, RolesActions] {
       changeNameRole(data) {
         dispatch(changeNameRole(data))
       },
-    },
-  ]
+    }),
+    [dispatch],
+  )
+  return [roles, actions]
 }

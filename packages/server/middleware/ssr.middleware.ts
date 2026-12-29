@@ -4,7 +4,38 @@ import * as fs from 'fs'
 import * as path from 'path'
 import { distPath, isDev, srcPath, ssrClientPath } from 'data/app'
 import createEmotionServer from '@emotion/server/create-instance'
-import createCache, { EmotionCache } from '@emotion/cache'
+import createCache, { type EmotionCache } from '@emotion/cache'
+import type { Action, Store as ReduxStore } from 'redux'
+
+export type ClientStore = ReduxStore<Record<string, unknown>, Action>
+
+type RenderFn = (
+  url: string,
+  cache: EmotionCache,
+  store: ClientStore,
+) => Promise<string>
+type CreateStoreFn = () => ClientStore
+
+interface SsrModule {
+  render: RenderFn
+  createStore: CreateStoreFn
+}
+
+let ssrModule: SsrModule | null = null
+let prodTemplate: string | null = null
+
+async function loadSsrModule(vite: ViteDevServer | null): Promise<SsrModule> {
+  if (!isDev && ssrModule) return ssrModule
+
+  const loaded = isDev
+    ? ((await vite!.ssrLoadModule(
+        path.resolve(srcPath, 'ssr.tsx'),
+      )) as SsrModule)
+    : ((await import(ssrClientPath)) as SsrModule)
+
+  if (!isDev) ssrModule = loaded
+  return loaded
+}
 
 async function ssrMiddleware(req: Request, res: Response, next: NextFunction) {
   if (req.url.startsWith('/api')) {
@@ -12,57 +43,53 @@ async function ssrMiddleware(req: Request, res: Response, next: NextFunction) {
     return
   }
 
-  const vite = req.app.locals.settings.vite as ViteDevServer
+  const vite = req.app.locals.settings.vite as ViteDevServer | undefined
   const url = req.originalUrl
 
   try {
     let template: string
-
-    if (!isDev) {
-      template = fs.readFileSync(path.resolve(distPath, 'index.html'), 'utf-8')
+    if (isDev) {
+      template = await vite!.transformIndexHtml(
+        url,
+        fs.readFileSync(path.resolve(srcPath, 'index.html'), 'utf-8'),
+      )
     } else {
-      template = fs.readFileSync(path.resolve(srcPath, 'index.html'), 'utf-8')
-      template = await vite!.transformIndexHtml(url, template)
+      if (!prodTemplate) {
+        prodTemplate = fs.readFileSync(
+          path.resolve(distPath, 'index.html'),
+          'utf-8',
+        )
+      }
+      template = prodTemplate
     }
 
-    let render: (url: string, cache: EmotionCache) => Promise<string>
-    let store: { getState: () => unknown }
+    const { render, createStore } = await loadSsrModule(vite ?? null)
 
-    if (!isDev) {
-      render = (await import(ssrClientPath)).render
-      store = (await import(ssrClientPath)).store
-    } else {
-      render = (await vite!.ssrLoadModule(path.resolve(srcPath, 'ssr.tsx')))
-        .render
-      store = (await vite!.ssrLoadModule(path.resolve(srcPath, 'ssr.tsx')))
-        .store
-    }
+    const store = createStore()
 
-    const appStore = `<script>window.__PRELOADED_STATE__ = ${JSON.stringify(
-      store.getState(),
-    )}</script>`
-
-    const cacheKey = 'custom'
+    const cacheKey = 'customsd'
     const cache = createCache({ key: cacheKey })
     const { extractCritical } = createEmotionServer(cache)
 
-    const appHtml = await render(url, cache)
-
+    const appHtml = await render(url, cache, store)
     const { html, css, ids } = extractCritical(appHtml)
 
+    const stateJson = JSON.stringify(store.getState())
+      .replace(/</g, '\\u003c')
+      .replace(/\u2028/g, '\\u2028')
+      .replace(/\u2029/g, '\\u2029')
+    const appStore = `<script>window.__PRELOADED_STATE__ = ${stateJson}</script>`
+
     const finalHtml = template
-      .replace(`<!--ssr-outlet-->`, html)
-      .replace(`<!--ssr-store-->`, appStore)
+      .replace('<!--ssr-outlet-->', html)
       .replace(
         '</head>',
-        `<style data-emotion="${cacheKey} ${ids.join(' ')}">${css}</style></head>`,
+        `${appStore}<style data-emotion="${cacheKey} ${ids.join(' ')}">${css}</style></head>`,
       )
 
     res.status(200).set({ 'Content-Type': 'text/html' }).end(finalHtml)
   } catch (e) {
-    if (isDev) {
-      vite!.ssrFixStacktrace(e as Error)
-    }
+    if (isDev) vite?.ssrFixStacktrace(e as Error)
     next(e)
   }
 }

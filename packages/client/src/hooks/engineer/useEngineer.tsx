@@ -20,14 +20,14 @@ import {
   getINCsByFieldEngineer,
   getINCbyID,
 } from 'api/index.api'
+import { useMemo } from 'react'
 
 export function useEngineer(): [INCEngineerState, INCActions] {
   const engineer = useSelector((state: RootState) => state.engineer)
   const dispatch = useAppDispatch()
 
-  return [
-    engineer,
-    {
+  const actions = useMemo<INCActions>(
+    () => ({
       changeFilterStatus(data) {
         dispatch(changeFilterStatus(data))
       },
@@ -65,6 +65,8 @@ export function useEngineer(): [INCEngineerState, INCActions] {
       clearINC(data) {
         dispatch(clearINC(data))
       },
-    },
-  ]
+    }),
+    [dispatch],
+  )
+  return [engineer, actions]
 }

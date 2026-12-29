@@ -60,7 +60,15 @@ export const Status = memo(
       if (oldStatus.stateNumber === newStatus.stateNumber) return
       const currentDate = new Date().toISOString()
       const log = {
-        User: { id: user.id!, shortName: user.shortName! },
+        User: {
+          id: user.id as string,
+          shortName: user.shortName as string,
+          firstName: user.firstName as string,
+          lastName: user.lastName as string,
+          username: user.username as string,
+          middleName: user.middleName as string,
+          active: true as boolean,
+        },
         log: {
           id_incLog: id,
           time: currentDate,
@@ -92,13 +100,14 @@ export const Status = memo(
           incident,
           id_incStatus: newStatus.id,
           status: newStatus.statusINC,
-          id_incUser: user.id!,
+          id_incUser: user.id as string,
           userAccepted: user.shortName,
           timeRegistration: currentDate,
           log,
           executor,
           id_incExecutor,
           timeSLA,
+          authorId: user.id as string,
         })
       }
       if (oldStatus.statusINC === 'Зарегистрирован') {
@@ -142,6 +151,7 @@ export const Status = memo(
           log,
           executor,
           id_incExecutor,
+          authorId: user.id as string,
         })
       }
       if (oldStatus.statusINC === 'В работе') {
@@ -256,6 +266,7 @@ export const Status = memo(
             log,
             executor,
             id_incExecutor,
+            authorId: user.id as string,
           })
         }
       }
@@ -325,7 +336,15 @@ export const Status = memo(
       }
       const currentDate = new Date().toISOString()
       const log = {
-        User: { id: user.id!, shortName: user.shortName! },
+        User: {
+          id: user.id as string,
+          shortName: user.shortName as string,
+          firstName: user.firstName as string,
+          lastName: user.lastName as string,
+          username: user.username as string,
+          middleName: user.middleName as string,
+          active: true as boolean,
+        },
         log: {
           id_incLog: id,
           time: currentDate,
@@ -353,6 +372,7 @@ export const Status = memo(
           executor,
           id_incExecutor,
           timeSLA,
+          authorId: user.id as string,
         })
         checkViewFiles({ id, files })
         setStatus(data)
@@ -380,6 +400,7 @@ export const Status = memo(
         executor,
         id_incExecutor,
         timeSLA,
+        authorId: user.id as string,
       })
       setStatus(data)
       setModal({
@@ -404,7 +425,15 @@ export const Status = memo(
       }
       const currentDate = new Date().toISOString()
       const log = {
-        User: { id: user.id!, shortName: user.shortName! },
+        User: {
+          id: user.id as string,
+          shortName: user.shortName as string,
+          firstName: user.firstName as string,
+          lastName: user.lastName as string,
+          username: user.username as string,
+          middleName: user.middleName as string,
+          active: true as boolean,
+        },
         log: {
           id_incLog: id,
           time: currentDate,
@@ -424,14 +453,15 @@ export const Status = memo(
         executor,
         id_incExecutor,
         typeCompletedWork: '',
-        id_typeCompletedWork: null,
-        timeDone: null,
-        timeCloseCheck: null,
-        id_incDone: null,
+        id_typeCompletedWork: '',
+        timeDone: '',
+        timeCloseCheck: '',
+        id_incDone: '',
         userDone: '',
-        id_incClosingCheck: null,
+        id_incClosingCheck: '',
         userClosingCheck: '',
         timeSLA,
+        authorId: user.id as string,
       })
       setModal({
         status: false,
@@ -455,7 +485,15 @@ export const Status = memo(
       }
       const currentDate = new Date().toISOString()
       const log = {
-        User: { id: user.id!, shortName: user.shortName! },
+        User: {
+          id: user.id as string,
+          shortName: user.shortName as string,
+          firstName: user.firstName as string,
+          lastName: user.lastName as string,
+          username: user.username as string,
+          middleName: user.middleName as string,
+          active: true as boolean,
+        },
         log: {
           id_incLog: id,
           time: currentDate,
@@ -478,8 +516,8 @@ export const Status = memo(
         log,
         executor,
         id_incExecutor,
-        timeDone: null,
-        id_incDone: null,
+        timeDone: '',
+        id_incDone: '',
         userDone: '',
         timeSLA,
         typeCompletedWork: cancelTypeCompletedWork?.typeCompletedWork,
@@ -493,6 +531,7 @@ export const Status = memo(
         userClosing: user.shortName,
         responsible,
         id_incResponsible: user.id!,
+        authorId: user.id as string,
       })
 
       setModal({

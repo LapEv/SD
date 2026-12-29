@@ -1,50 +1,47 @@
 import { Checkbox, TableBody, TableCell, TableRow } from '@mui/material'
-import { useIncidents, useTableINC, useFilterINCData } from 'hooks/index.hooks'
+import { useTableINC, useFilterINCData } from 'hooks/index.hooks'
 import { useEffect, useMemo } from 'react'
 import { getComparator } from 'utils/index.utils'
 import { Cells } from './components/Cells'
 import { columnData } from './data'
 
 export const INCBody = () => {
-  const [{ incidents }, { setFilteredLength, setFiltered }] = useIncidents()
   const [
-    {
-      order,
-      orderBy,
-      page,
-      rowsPerPage,
-      dense,
-      selected,
-      columnOptions,
-      filterListOptions,
-      searchValue,
-    },
-    { setSelected },
+    { order, orderBy, page, rowsPerPage, dense, selected, columnOptions },
+    { setSelected, setPage },
   ] = useTableINC()
-  const filteredINCs = useFilterINCData(
-    incidents,
-    filterListOptions,
-    searchValue,
-  )
+  const filteredINCs = useFilterINCData()
 
   const selectClick = (id: string) => {
     const selectedIndex = selected.indexOf(id)
-    selectedIndex > -1
-      ? setSelected(selected.filter(item => item !== id))
-      : setSelected([id, ...selected])
+    if (selectedIndex > -1) {
+      setSelected(selected.filter(item => item !== id))
+    } else {
+      setSelected([id, ...selected])
+    }
   }
 
+  const maxPage = Math.max(0, Math.ceil(filteredINCs.length / rowsPerPage) - 1)
+  const safePage = Math.min(page, maxPage)
+
   const emptyRows =
-    page > 0 ? Math.max(0, (1 + page) * rowsPerPage - filteredINCs.length) : 0
+    safePage > 0
+      ? Math.max(0, (1 + safePage) * rowsPerPage - filteredINCs.length)
+      : 0
 
   const visibleRows = useMemo(
     () =>
       [...filteredINCs]
         .sort(getComparator(order, orderBy))
-        .slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage),
-    [order, orderBy, page, rowsPerPage, filteredINCs],
+        .slice(safePage * rowsPerPage, safePage * rowsPerPage + rowsPerPage),
+    [order, orderBy, safePage, rowsPerPage, filteredINCs],
   )
 
+  useEffect(() => {
+    if (page > maxPage) {
+      setPage(maxPage)
+    }
+  }, [filteredINCs, page, rowsPerPage, setPage])
   const prepareDataColumn = useMemo(
     () =>
       columnData
@@ -59,15 +56,9 @@ export const INCBody = () => {
               }
             : value
         })
-        .filter(item => item)
         .sort((a, b) => (a?.number as number) - (b?.number as number)),
     [columnOptions, columnData],
   )
-
-  useEffect(() => {
-    setFilteredLength(filteredINCs.length)
-    setFiltered(filteredINCs)
-  }, [filterListOptions])
 
   return (
     <TableBody>

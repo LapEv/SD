@@ -1,5 +1,11 @@
-import { createSlice } from '@reduxjs/toolkit'
-import { SLA, OLA, SLAState } from './interfaces'
+import {
+  createSlice,
+  isFulfilled,
+  isPending,
+  isRejected,
+  PayloadAction,
+} from '@reduxjs/toolkit'
+import { SLAState } from './interfaces'
 import {
   getSLA,
   getOLA,
@@ -15,120 +21,57 @@ const initialState: SLAState = {
   sla: [],
   ola: [],
   activeSLA: '',
-  activeList: '',
+  activeSection: '',
   isLoadingSLA: false,
+  error: '',
 }
 
-export const slaSlise = createSlice({
+const slaThunks = [
+  getSLA,
+  getOLA,
+  newSLA,
+  newOLA,
+  deleteSLA,
+  deleteOLA,
+  changeSLA,
+  changeOLA,
+] as const
+
+const slaListThunks = [getSLA, newSLA, deleteSLA, changeSLA] as const
+const olaListThunks = [getOLA, newOLA, deleteOLA, changeOLA] as const
+
+export const slaSlice = createSlice({
   name: 'sla',
   initialState,
   reducers: {
-    setActiveSLA(state, action) {
-      state.activeSLA = action.payload
+    setActiveSLA(state, { payload }: PayloadAction<string>) {
+      state.activeSLA = payload
     },
-    setActiveList(state, action) {
-      state.activeList = action.payload
+    setActiveSection(state, { payload }: PayloadAction<string>) {
+      state.activeSection = payload
     },
   },
   extraReducers: builder => {
-    builder.addCase(getSLA.fulfilled, (state, { payload }) => {
-      state.isLoadingSLA = false
-      state.error = ''
-      state.sla = payload as SLA[]
-    })
-    builder.addCase(getSLA.pending, state => {
-      state.isLoadingSLA = true
-    })
-    builder.addCase(getSLA.rejected, (state, { payload }) => {
-      state.isLoadingSLA = false
-      state.error = payload as string
-    })
-    builder.addCase(newSLA.fulfilled, (state, { payload }) => {
-      state.isLoadingSLA = false
-      state.error = ''
-      state.sla = payload?.data as SLA[]
-    })
-    builder.addCase(newSLA.pending, state => {
-      state.isLoadingSLA = true
-    })
-    builder.addCase(newSLA.rejected, (state, { payload }) => {
-      state.isLoadingSLA = false
-      state.error = payload as string
-    })
-    builder.addCase(deleteSLA.fulfilled, (state, { payload }) => {
-      state.isLoadingSLA = false
-      state.error = ''
-      state.sla = payload?.data as SLA[]
-    })
-    builder.addCase(deleteSLA.pending, state => {
-      state.isLoadingSLA = true
-    })
-    builder.addCase(deleteSLA.rejected, (state, { payload }) => {
-      state.isLoadingSLA = false
-      state.error = payload as string
-    })
-    builder.addCase(changeSLA.fulfilled, (state, { payload }) => {
-      state.isLoadingSLA = false
-      state.error = ''
-      state.sla = payload?.data as SLA[]
-    })
-    builder.addCase(changeSLA.pending, state => {
-      state.isLoadingSLA = true
-    })
-    builder.addCase(changeSLA.rejected, (state, { payload }) => {
-      state.isLoadingSLA = false
-      state.error = payload as string
-    })
-    builder.addCase(getOLA.fulfilled, (state, { payload }) => {
-      state.isLoadingSLA = false
-      state.error = ''
-      state.ola = payload as OLA[]
-    })
-    builder.addCase(getOLA.pending, state => {
-      state.isLoadingSLA = true
-    })
-    builder.addCase(getOLA.rejected, (state, { payload }) => {
-      state.isLoadingSLA = false
-      state.error = payload as string
-    })
-    builder.addCase(newOLA.fulfilled, (state, { payload }) => {
-      state.isLoadingSLA = false
-      state.error = ''
-      state.ola = payload?.data as OLA[]
-    })
-    builder.addCase(newOLA.pending, state => {
-      state.isLoadingSLA = true
-    })
-    builder.addCase(newOLA.rejected, (state, { payload }) => {
-      state.isLoadingSLA = false
-      state.error = payload as string
-    })
-    builder.addCase(deleteOLA.fulfilled, (state, { payload }) => {
-      state.isLoadingSLA = false
-      state.error = ''
-      state.ola = payload?.data as OLA[]
-    })
-    builder.addCase(deleteOLA.pending, state => {
-      state.isLoadingSLA = true
-    })
-    builder.addCase(deleteOLA.rejected, (state, { payload }) => {
-      state.isLoadingSLA = false
-      state.error = payload as string
-    })
-    builder.addCase(changeOLA.fulfilled, (state, { payload }) => {
-      state.isLoadingSLA = false
-      state.error = ''
-      state.ola = payload?.data as OLA[]
-    })
-    builder.addCase(changeOLA.pending, state => {
-      state.isLoadingSLA = true
-    })
-    builder.addCase(changeOLA.rejected, (state, { payload }) => {
-      state.isLoadingSLA = false
-      state.error = payload as string
-    })
+    builder
+      .addMatcher(isFulfilled(...slaListThunks), (state, { payload }) => {
+        state.sla = payload.data
+      })
+      .addMatcher(isFulfilled(...olaListThunks), (state, { payload }) => {
+        state.ola = payload.data
+      })
+      .addMatcher(isFulfilled(...slaThunks), state => {
+        state.isLoadingSLA = false
+        state.error = ''
+      })
+      .addMatcher(isPending(...slaThunks), state => {
+        state.isLoadingSLA = true
+      })
+      .addMatcher(isRejected(...slaThunks), (state, { payload }) => {
+        state.isLoadingSLA = false
+        state.error = payload ?? ''
+      })
   },
 })
 
-export const slaReducer = slaSlise.reducer
-export const { setActiveSLA, setActiveList } = slaSlise.actions
+export const slaReducer = slaSlice.reducer
+export const { setActiveSLA, setActiveSection } = slaSlice.actions

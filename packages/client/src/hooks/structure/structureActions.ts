@@ -11,7 +11,7 @@ export interface StructureActions {
   newDivision: (data: NewDivision) => void
   newDepartment: (data: NewDepartment) => void
   deleteDivision: (divisions: string[]) => void
-  deleteDepartment: (departaments: string[]) => void
+  deleteDepartment: (departments: string[]) => void
   setActiveDivision: (division: string) => void
   setActiveDepartment: (departament: string) => void
   changeNameDivision: (data: ChangeNameDivision) => void

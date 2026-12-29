@@ -16,7 +16,7 @@ import { Department } from 'store/slices/structure/interfaces'
 export const DeleteDepartment = memo(
   React.forwardRef<unknown, ChooseModalProps>(
     ({ handleModal, title }: ChooseModalProps, ref) => {
-      const [{ departaments }, { deleteDepartment, getDepartments }] =
+      const [{ departments }, { deleteDepartment, getDepartments }] =
         useStructure()
       const [selectedDepartments, setSelectedDepartments] = useState<string[]>(
         [],
@@ -57,11 +57,11 @@ export const DeleteDepartment = memo(
       }, [])
 
       useEffect(() => {
-        const newData = departaments.map(item => {
+        const newData = departments.map(item => {
           return { ...item, division: item?.Division?.divisionName }
         })
         setData(newData)
-      }, [departaments])
+      }, [departments])
 
       return (
         <BoxModal

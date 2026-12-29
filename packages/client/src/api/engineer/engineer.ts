@@ -1,7 +1,7 @@
 import { createAsyncThunk } from '@reduxjs/toolkit'
 import { authhost, ApiEndPoints } from 'api/config'
-import { ValidationError } from 'api/interfaces'
-import axios from 'axios'
+import { handleApiError, handleApiSuccess, SuccessPayload } from 'api/handleApi'
+import { WithMessage } from 'api/interfaces'
 import {
   AnswerGetEngineerINC,
   ChangeINCEngineerAddFiles,
@@ -11,7 +11,11 @@ import {
 } from 'store/slices/engineer/interface'
 import { AnswerGetINC, INC } from 'store/slices/incidents/interfaces'
 
-export const getINCsByFieldEngineer = createAsyncThunk(
+export const getINCsByFieldEngineer = createAsyncThunk<
+  AnswerGetEngineerINC,
+  GetEngineerData,
+  { rejectValue: string }
+>(
   'engineer/getINCsByFieldEngineer',
   async ({ id, endDate }: GetEngineerData, thunkAPI) => {
     try {
@@ -21,43 +25,39 @@ export const getINCsByFieldEngineer = createAsyncThunk(
       )
       return data
     } catch (error) {
-      if (axios.isAxiosError<ValidationError, Record<string, unknown>>(error)) {
-        return thunkAPI.rejectWithValue(
-          `Не удалось получить данные по инцидентам: \n${
-            error.response?.data.message ?? error.response?.data
-          }`,
-        )
-      } else {
-        console.error(error)
-      }
-    }
-  },
-)
-
-export const getINCbyID = createAsyncThunk(
-  'engineer/getINCbyID',
-  async ({ id }: GetEngineerINCbyID, thunkAPI) => {
-    try {
-      const { data } = await authhost.get<INC>(
-        ApiEndPoints.Engineer.getINCbyID,
-        { params: { id } },
+      return handleApiError(
+        error,
+        'Не удалось получить данные по инцидентам: ',
+        thunkAPI.rejectWithValue,
       )
-      return data
-    } catch (error) {
-      if (axios.isAxiosError<ValidationError, Record<string, unknown>>(error)) {
-        return thunkAPI.rejectWithValue(
-          `Не удалось получить данные по инцидентам: \n${
-            error.response?.data.message ?? error.response?.data
-          }`,
-        )
-      } else {
-        console.error(error)
-      }
     }
   },
 )
 
-export const changeINCAddEngineerFiles = createAsyncThunk(
+export const getINCbyID = createAsyncThunk<
+  INC,
+  GetEngineerINCbyID,
+  { rejectValue: string }
+>('engineer/getINCbyID', async ({ id }: GetEngineerINCbyID, thunkAPI) => {
+  try {
+    const { data } = await authhost.get<INC>(ApiEndPoints.Engineer.getINCbyID, {
+      params: { id },
+    })
+    return data
+  } catch (error) {
+    return handleApiError(
+      error,
+      'Не удалось получить данные по выбранному инциденту: ',
+      thunkAPI.rejectWithValue,
+    )
+  }
+})
+
+export const changeINCAddEngineerFiles = createAsyncThunk<
+  WithMessage<AnswerGetINC>,
+  ChangeINCEngineerAddFiles,
+  { rejectValue: string }
+>(
   'engineer/changeINCAddEngineerFiles',
   async (dataINC: ChangeINCEngineerAddFiles, thunkAPI) => {
     try {
@@ -67,46 +67,36 @@ export const changeINCAddEngineerFiles = createAsyncThunk(
       )
       return {
         data,
-        message: {
-          text: 'Акты добавлены!',
-          type: 'success',
-        },
+        ...handleApiSuccess('Акты добавлены'),
       }
     } catch (error) {
-      if (axios.isAxiosError<ValidationError, Record<string, unknown>>(error)) {
-        return thunkAPI.rejectWithValue(
-          `Не удалось добавить акты: \n${
-            error.response?.data.message ?? error.response?.data
-          }`,
-        )
-      } else {
-        console.error(error)
-      }
+      return handleApiError(
+        error,
+        'Не удалось добавить акты: ',
+        thunkAPI.rejectWithValue,
+      )
     }
   },
 )
 
-export const changeStatusDoneSVR = createAsyncThunk(
-  'engineer/changeStatusDoneSVR',
-  async (_data: ChangeStatusDone, thunkAPI) => {
-    try {
-      await authhost.post(ApiEndPoints.Engineer.changeStatusDone, _data)
-      return {
-        message: {
-          text: `${_data.incident}: Назначен статус "Выполнено"`,
-          type: 'success',
-        },
-      }
-    } catch (error) {
-      if (axios.isAxiosError<ValidationError, Record<string, unknown>>(error)) {
-        return thunkAPI.rejectWithValue(
-          `Не удалось изменить статус: \n${
-            error.response?.data.message ?? error.response?.data
-          }`,
-        )
-      } else {
-        console.error(error)
-      }
+export const changeStatusDoneSVR = createAsyncThunk<
+  SuccessPayload,
+  ChangeStatusDone,
+  { rejectValue: string }
+>('engineer/changeStatusDoneSVR', async (_data: ChangeStatusDone, thunkAPI) => {
+  try {
+    await authhost.post(ApiEndPoints.Engineer.changeStatusDone, _data)
+    return {
+      message: {
+        text: `${_data.incident}: Назначен статус "Выполнено"`,
+        type: 'success',
+      },
     }
-  },
-)
+  } catch (error) {
+    return handleApiError(
+      error,
+      'Не удалось изменить статус: ',
+      thunkAPI.rejectWithValue,
+    )
+  }
+})

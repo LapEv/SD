@@ -6,65 +6,63 @@ import {
   ChangeINCStatuses,
   ChangeINCStateStatuses,
 } from 'store/slices/incidents/interfaces'
-import axios from 'axios'
-import { ValidationError } from 'api/interfaces'
+import { handleApiError, handleApiSuccess } from 'api/handleApi'
+import { WithMessage, WithoutMessage } from 'api/interfaces'
 
-export const getIncidentStatuses = createAsyncThunk(
-  'incidents/getIncidentStatuses',
-  async (_, thunkAPI) => {
-    try {
-      const { data } = await authhost.get<INCStatuses[]>(
-        ApiEndPoints.INC.getIncidentStatuses,
-      )
-      return data
-    } catch (error) {
-      if (axios.isAxiosError<ValidationError, Record<string, unknown>>(error)) {
-        return thunkAPI.rejectWithValue(
-          `Не удалось получить данные по статусам инцидентов: \n${
-            error.response?.data.message ?? error.response?.data
-          }`,
-        )
-      } else {
-        console.error(error)
-      }
-    }
-  },
-)
+export const getIncidentStatuses = createAsyncThunk<
+  WithoutMessage<INCStatuses[]>,
+  void,
+  { rejectValue: string }
+>('incidents/getIncidentStatuses', async (_, thunkAPI) => {
+  try {
+    const { data } = await authhost.get<INCStatuses[]>(
+      ApiEndPoints.INC.getIncidentStatuses,
+    )
+    return { data }
+  } catch (error) {
+    return handleApiError(
+      error,
+      'Не удалось получить данные по статусам инцидентов: ',
+      thunkAPI.rejectWithValue,
+    )
+  }
+})
 
-export const newIncidentStatuses = createAsyncThunk(
+export const newIncidentStatuses = createAsyncThunk<
+  WithMessage<INCStatuses[]>,
+  AddINCStatuses,
+  { rejectValue: string }
+>(
   'incidents/newIncidentStatuses',
   async ({ statusINC, stateNumber }: AddINCStatuses, thunkAPI) => {
     try {
-      const { data } = await authhost.post(
+      const { data } = await authhost.post<INCStatuses[]>(
         ApiEndPoints.INC.newIncidentStatuses,
         { statusINC, stateNumber },
       )
       return {
         data,
-        message: {
-          text: 'Новый статус инцидента добавлен',
-          type: 'success',
-        },
+        ...handleApiSuccess('Новый статус инцидента добавлен'),
       }
     } catch (error) {
-      if (axios.isAxiosError<ValidationError, Record<string, unknown>>(error)) {
-        return thunkAPI.rejectWithValue(
-          `Не удалось создать новый статус инцидента: \n${
-            error.response?.data.message ?? error.response?.data
-          }`,
-        )
-      } else {
-        console.error(error)
-      }
+      return handleApiError(
+        error,
+        'Не удалось создать новый статус инцидента: ',
+        thunkAPI.rejectWithValue,
+      )
     }
   },
 )
 
-export const deleteIncidentStatuses = createAsyncThunk(
+export const deleteIncidentStatuses = createAsyncThunk<
+  WithMessage<INCStatuses[]>,
+  string[],
+  { rejectValue: string }
+>(
   'incidents/deleteIncidentStatuses',
   async (selectedINCStatuses: string[], thunkAPI) => {
     try {
-      const { data } = await authhost.post(
+      const { data } = await authhost.post<INCStatuses[]>(
         ApiEndPoints.INC.deleteIncidentStatuses,
         {
           selectedINCStatuses,
@@ -72,30 +70,27 @@ export const deleteIncidentStatuses = createAsyncThunk(
       )
       return {
         data,
-        message: {
-          text: 'Статус инцидента удалены',
-          type: 'success',
-        },
+        ...handleApiSuccess('Статусы инцидента удалены'),
       }
     } catch (error) {
-      if (axios.isAxiosError<ValidationError, Record<string, unknown>>(error)) {
-        return thunkAPI.rejectWithValue(
-          `Не удалось удалить статус инцидента: \n${
-            error.response?.data.message ?? error.response?.data
-          }`,
-        )
-      } else {
-        console.error(error)
-      }
+      return handleApiError(
+        error,
+        'Не удалось удалить статус инцидента: ',
+        thunkAPI.rejectWithValue,
+      )
     }
   },
 )
 
-export const changeIncidentStatuses = createAsyncThunk(
+export const changeIncidentStatuses = createAsyncThunk<
+  WithMessage<INCStatuses[]>,
+  ChangeINCStatuses,
+  { rejectValue: string }
+>(
   'incidents/changeIncidentStatuses',
   async ({ statusINC, id }: ChangeINCStatuses, thunkAPI) => {
     try {
-      const { data } = await authhost.post(
+      const { data } = await authhost.post<INCStatuses[]>(
         ApiEndPoints.INC.changeIncidentStatuses,
         {
           statusINC,
@@ -104,50 +99,40 @@ export const changeIncidentStatuses = createAsyncThunk(
       )
       return {
         data,
-        message: {
-          text: 'Статус инцидента изменен!',
-          type: 'success',
-        },
+        ...handleApiSuccess('Статус инцидента изменен'),
       }
     } catch (error) {
-      if (axios.isAxiosError<ValidationError, Record<string, unknown>>(error)) {
-        return thunkAPI.rejectWithValue(
-          `Не удалось изменить статус инцидента: \n${
-            error.response?.data.message ?? error.response?.data
-          }`,
-        )
-      } else {
-        console.error(error)
-      }
+      return handleApiError(
+        error,
+        'Не удалось изменить статус инцидента: ',
+        thunkAPI.rejectWithValue,
+      )
     }
   },
 )
 
-export const changeStateIncidentStatuses = createAsyncThunk(
+export const changeStateIncidentStatuses = createAsyncThunk<
+  WithMessage<INCStatuses[]>,
+  ChangeINCStateStatuses[],
+  { rejectValue: string }
+>(
   'incidents/changeStateIncidentStatuses',
   async (dataINCStatuses: ChangeINCStateStatuses[], thunkAPI) => {
     try {
-      const { data } = await authhost.post(
+      const { data } = await authhost.post<INCStatuses[]>(
         ApiEndPoints.INC.changeStateIncidentStatuses,
         dataINCStatuses,
       )
       return {
         data,
-        message: {
-          text: 'Порядок статусов инцидента изменен!',
-          type: 'success',
-        },
+        ...handleApiSuccess('Порядок статусов инцидента изменен'),
       }
     } catch (error) {
-      if (axios.isAxiosError<ValidationError, Record<string, unknown>>(error)) {
-        return thunkAPI.rejectWithValue(
-          `Не удалось изменить порядок статусов инцидента: \n${
-            error.response?.data.message ?? error.response?.data
-          }`,
-        )
-      } else {
-        console.error(error)
-      }
+      return handleApiError(
+        error,
+        'Не удалось изменить порядок статусов инцидента: ',
+        thunkAPI.rejectWithValue,
+      )
     }
   },
 )

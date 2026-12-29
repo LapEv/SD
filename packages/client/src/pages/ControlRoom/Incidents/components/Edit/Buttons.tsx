@@ -75,7 +75,12 @@ export const Buttons = ({
       userClosingCheck: newINC.userClosingCheck ?? '',
       id_incClosingCheck: newINC.id_incClosingCheck,
     }
-    changeINC({ editINC, endDate: new Date(endDate), logs })
+    changeINC({
+      editINC,
+      endDate: new Date(endDate),
+      logs,
+      authorId: user.id as string,
+    })
     handleModal(false)
   }
 

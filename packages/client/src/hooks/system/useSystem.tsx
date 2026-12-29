@@ -9,14 +9,14 @@ import {
   getSystem,
   setSystem,
 } from 'api/index.api'
+import { useMemo } from 'react'
 
 export function useSystem(): [SystemState, SystemActions] {
   const system = useSelector((state: RootState) => state.system)
   const dispatch = useAppDispatch()
 
-  return [
-    system,
-    {
+  const actions = useMemo<SystemActions>(
+    () => ({
       setSystem(data) {
         dispatch(setSystem(data))
       },
@@ -29,6 +29,8 @@ export function useSystem(): [SystemState, SystemActions] {
       generatePassword(length) {
         dispatch(generatePassword(length))
       },
-    },
-  ]
+    }),
+    [dispatch],
+  )
+  return [system, actions]
 }

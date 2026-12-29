@@ -64,6 +64,7 @@ export const CloseEngineerINCModal = ({
         id_incStatus: statusDone?.id,
         status: statusDone?.statusINC,
         log,
+        authorId: user.id as string,
       })
       setOpenCloseINCModal(false)
 
@@ -83,6 +84,7 @@ export const CloseEngineerINCModal = ({
       id_incStatus: statusDone?.id,
       status: statusDone?.statusINC,
       log,
+      authorId: user.id as string,
     })
     setOpenCloseINCModal(false)
   }

@@ -24,7 +24,7 @@ import {
 import { useEffect, useState } from 'react'
 import { deepEqual } from 'utils/index.utils'
 import { DeleteUserModal } from './Modals/DeleteUserModal'
-import { User } from 'storeAuth/interfaces'
+import { User } from 'store/slices/auth/interfaces'
 import { ITheme, ThemeMode } from 'themes/themeConfig'
 
 export const ProfileData = memo((_user: User) => {

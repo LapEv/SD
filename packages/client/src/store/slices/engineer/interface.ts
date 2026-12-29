@@ -9,7 +9,7 @@ export type INCEngineerState = {
   error?: string
   timeInterval: number
   toCloud: boolean
-  oldINC?: INC
+  oldINCById: Record<string, INC>
 }
 
 export interface AnswerGetEngineerINC {
@@ -59,6 +59,7 @@ export interface ChangeStatusDone {
   spaceParts?: string[]
   files?: FileList[]
   Files?: FileList[]
+  authorId: string
 }
 
 export interface IINCLogs {

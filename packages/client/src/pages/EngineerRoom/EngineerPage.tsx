@@ -32,7 +32,7 @@ export const EngineerPage = memo(() => {
       changeFilterStatus,
     },
   ] = useEngineer()
-  const [{ user }, { changeUserAppOptionsNoMessage }] = useAuth()
+  const [{ user }, { changeUserAppOptions }] = useAuth()
   const [, { setMessage }] = useMessage()
   const filtered = useFilteredSortedDataByArray<INC>(
     incs,
@@ -54,9 +54,8 @@ export const EngineerPage = memo(() => {
     getIncidentStatuses()
 
     const socket = io(baseURL, { transports: ['websocket'] })
-    socket.on('server_SD', ({ token, category, action, data }) => {
-      const localToken = localStorage.getItem('token')
-      if (localToken === token) return
+    socket.on('server_SD', ({ authorId, category, action, data }) => {
+      if (authorId === user.id) return
       if (category === 'incidents' && data.id_incExecutor === user.id) {
         if (action === 'changeStatus') {
           if (data.status === 'В работе') {
@@ -138,7 +137,11 @@ export const EngineerPage = memo(() => {
         ...user.appOptions,
         engineerOptions: storedData,
       }
-      changeUserAppOptionsNoMessage({ id: user.id as string, appOptions })
+      changeUserAppOptions({
+        id: user.id as string,
+        appOptions,
+        message: false,
+      })
       setToCloud(false)
     }
   }, [toCloud])

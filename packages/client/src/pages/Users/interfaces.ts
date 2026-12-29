@@ -1,4 +1,4 @@
-import { User } from 'storeAuth/interfaces'
+import { User } from 'store/slices/auth/interfaces'
 export interface ProfileValues extends User {
   list: {
     name: string

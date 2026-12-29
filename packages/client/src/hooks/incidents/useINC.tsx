@@ -30,22 +30,20 @@ import {
 } from 'api/index.api'
 import {
   setLoadingINC,
-  setFilteredLength,
-  setFiltered,
   changeExecutor,
   changeResponsible,
   changeStatus,
   newINCSocket,
   changeINCSocket,
 } from 'store/slices/incidents'
+import { useMemo } from 'react'
 
 export function useIncidents(): [INCState, INCActions] {
   const incidents = useSelector((state: RootState) => state.incidents)
   const dispatch = useAppDispatch()
 
-  return [
-    incidents,
-    {
+  const actions = useMemo<INCActions>(
+    () => ({
       getINC() {
         dispatch(getINC())
       },
@@ -136,15 +134,11 @@ export function useIncidents(): [INCState, INCActions] {
       setLoadingINC(data) {
         dispatch(setLoadingINC(data))
       },
-      setFilteredLength(data) {
-        dispatch(setFilteredLength(data))
-      },
-      setFiltered(data) {
-        dispatch(setFiltered(data))
-      },
       checkForCloseINC() {
         dispatch(checkForCloseINC())
       },
-    },
-  ]
+    }),
+    [dispatch],
+  )
+  return [incidents, actions]
 }

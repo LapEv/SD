@@ -31,7 +31,7 @@ export interface RolesGroupObject {
   role: string
 }
 
-export interface СhangeRolesGroup {
+export interface ChangeRolesGroup {
   selectedRoles: string[]
   activeRolesGroup: string
 }

@@ -1,7 +1,6 @@
 export enum Routes {
   Index = '/',
   Login = 'login',
-  SignUp = 'signup',
   Profile = 'profile',
   ControlRoom = 'controlroom',
   EngineerRoom = 'engineerRoom',
@@ -16,5 +15,5 @@ export enum Routes {
   AddClientIncident = 'addClientIncident',
   CheckIncident = 'checkIncident',
   toTechSupport = 'toTechSupport',
-  NotFounde = '*',
+  NotFound = '*',
 }

@@ -1,4 +1,4 @@
-import { Login } from 'storeAuth/interfaces'
+import { Login } from 'store/slices/auth/interfaces'
 
 export interface LoginValues extends Login {
   list: {

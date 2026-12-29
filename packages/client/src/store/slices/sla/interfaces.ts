@@ -12,7 +12,7 @@ export interface SLA {
   TypesOfWork: TypesOfWork
 }
 
-export interface AddSLA {
+export interface NewSLA {
   sla: string
   days: number
   time: string
@@ -33,7 +33,7 @@ export interface OLA {
   TypesOfWork: TypesOfWork
 }
 
-export interface AddOLA {
+export interface NewOLA {
   ola: string
   days: number
   time: string
@@ -56,7 +56,7 @@ export type SLAState = {
   sla: SLA[]
   ola: OLA[]
   activeSLA: string
-  activeList: string
+  activeSection: string
   isLoadingSLA: boolean
   error?: string
 }

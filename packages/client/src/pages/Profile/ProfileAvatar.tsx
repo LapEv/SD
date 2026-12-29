@@ -9,7 +9,7 @@ import {
   ChangeEvent,
   useRef,
 } from 'react'
-import { FileProps } from 'storeAuth/interfaces'
+import { FileProps } from 'store/slices/auth/interfaces'
 import { fileValidationAvatar } from 'utils/validatorRules'
 import { useMessage, useSystem } from 'hooks/index.hooks'
 import { ITheme, ThemeMode } from 'themes/themeConfig'
@@ -27,7 +27,7 @@ export const ProfileAvatar = memo(
       data: '',
       info: undefined,
     })
-    const [btnDisabled, setBtnDisabled] = useState<boolean>(true)
+    const [btnDisabled, setbtnDisabled] = useState<boolean>(true)
     const [, setDragOver] = useState<boolean>(false)
     const [, { setMessage }] = useMessage()
     const [{ system }] = useSystem()
@@ -84,14 +84,15 @@ export const ProfileAvatar = memo(
 
     const readFile = (files: FileList) => {
       const reader = new FileReader()
-      reader.onloadend = () => {
-        if (!files) return
-        setSelectedFile({ info: files[0], data: reader.result })
-        setBtnDisabled(false)
+      if (!(files instanceof FileList)) {
+        setSelectedFile({ data: '', info: undefined })
+        return
       }
-      files instanceof FileList
-        ? reader.readAsDataURL(files[0])
-        : setSelectedFile({ data: '', info: undefined })
+      reader.onloadend = () => {
+        setSelectedFile({ info: files[0], data: reader.result })
+        setbtnDisabled(false)
+      }
+      reader.readAsDataURL(files[0])
     }
 
     const saveAvatar = () => {
@@ -102,12 +103,12 @@ export const ProfileAvatar = memo(
       })
       setAvatar(JSON.stringify(selectedFile))
       setSelectedFile({ data: '', info: undefined })
-      setBtnDisabled(true)
+      setbtnDisabled(true)
     }
 
     const clearAvatar = () => {
       setSelectedFile({ data: '', info: undefined })
-      setBtnDisabled(true)
+      setbtnDisabled(true)
       if (inputFileRef.current) {
         inputFileRef.current.value = ''
         inputFileRef.current.type = 'text'

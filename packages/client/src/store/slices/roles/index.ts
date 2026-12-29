@@ -1,5 +1,11 @@
-import { createSlice } from '@reduxjs/toolkit'
-import { Roles, RolesGroup, RolesState } from './interfaces'
+import {
+  createSlice,
+  isFulfilled,
+  isPending,
+  isRejected,
+  PayloadAction,
+} from '@reduxjs/toolkit'
+import { RolesState } from './interfaces'
 import {
   deleteRoles,
   deleteRolesGroup,
@@ -18,140 +24,71 @@ const initialState: RolesState = {
   rolesGroup: [],
   activeRolesGroup: '',
   isLoadingRoles: false,
+  error: '',
 }
 
-export const rolesSlise = createSlice({
-  name: 'role',
+const rolesListThunks = [
+  deleteRoles,
+  getRoles,
+  newRole,
+  changeNameRole,
+] as const
+
+const roleGroupListThunks = [
+  deleteRolesGroup,
+  getRolesGroup,
+  newRolesGroup,
+  changeRolesGroup,
+  changeNameRolesGroup,
+  getRolesGroupNotRoles,
+] as const
+
+const rolesThunks = [...rolesListThunks, ...roleGroupListThunks] as const
+
+export const rolesSlice = createSlice({
+  name: 'roles',
   initialState,
   reducers: {
-    setActiveRolesGroup(state, action) {
-      state.activeRolesGroup = action.payload
+    setActiveRolesGroup(state, { payload }: PayloadAction<string>) {
+      state.activeRolesGroup = payload
     },
   },
 
   extraReducers: builder => {
-    builder.addCase(getRoles.fulfilled, (state, { payload }) => {
-      state.isLoadingRoles = false
-      state.error = ''
-      state.roles = payload as Roles[]
-    })
-    builder.addCase(getRoles.pending, state => {
-      state.isLoadingRoles = true
-    })
-    builder.addCase(getRoles.rejected, (state, { payload }) => {
-      state.isLoadingRoles = false
-      state.error = payload as string
-    })
-    builder.addCase(getRolesGroup.fulfilled, (state, { payload }) => {
-      state.isLoadingRoles = false
-      state.error = ''
-      state.rolesGroup = payload as RolesGroup[]
-    })
-    builder.addCase(getRolesGroup.pending, state => {
-      state.isLoadingRoles = true
-    })
-    builder.addCase(getRolesGroup.rejected, (state, { payload }) => {
-      state.isLoadingRoles = false
-      state.error = payload as string
-    })
-    builder.addCase(getRolesGroupNotRoles.fulfilled, (state, { payload }) => {
-      state.isLoadingRoles = false
-      state.error = ''
-      state.rolesGroup = payload as RolesGroup[]
-    })
-    builder.addCase(getRolesGroupNotRoles.pending, state => {
-      state.isLoadingRoles = true
-    })
-    builder.addCase(getRolesGroupNotRoles.rejected, (state, { payload }) => {
-      state.isLoadingRoles = false
-      state.error = payload as string
-    })
-    builder.addCase(newRole.fulfilled, (state, { payload }) => {
-      state.isLoadingRoles = false
-      state.error = ''
-      state.roles = payload?.data as Roles[]
-    })
-    builder.addCase(newRole.pending, state => {
-      state.isLoadingRoles = true
-    })
-    builder.addCase(newRole.rejected, (state, { payload }) => {
-      state.isLoadingRoles = false
-      state.error = payload as string
-    })
     builder.addCase(newRolesGroup.fulfilled, (state, { payload }) => {
-      state.isLoadingRoles = false
-      state.error = ''
-      state.rolesGroup = payload?.data as RolesGroup[]
-    })
-    builder.addCase(newRolesGroup.pending, state => {
-      state.isLoadingRoles = true
-    })
-    builder.addCase(newRolesGroup.rejected, (state, { payload }) => {
-      state.isLoadingRoles = false
-      state.error = payload as string
-    })
-    builder.addCase(deleteRoles.fulfilled, (state, { payload }) => {
-      state.isLoadingRoles = false
-      state.error = ''
-      state.roles = payload?.data as Roles[]
-    })
-    builder.addCase(deleteRoles.pending, state => {
-      state.isLoadingRoles = true
-    })
-    builder.addCase(deleteRoles.rejected, (state, { payload }) => {
-      state.isLoadingRoles = false
-      state.error = payload as string
+      state.rolesGroup = payload.data
     })
     builder.addCase(deleteRolesGroup.fulfilled, (state, { payload }) => {
-      state.isLoadingRoles = false
-      state.error = ''
-      state.rolesGroup = payload?.data as RolesGroup[]
-    })
-    builder.addCase(deleteRolesGroup.pending, state => {
-      state.isLoadingRoles = true
-    })
-    builder.addCase(deleteRolesGroup.rejected, (state, { payload }) => {
-      state.isLoadingRoles = false
-      state.error = payload as string
+      state.rolesGroup = payload.data
     })
     builder.addCase(changeRolesGroup.fulfilled, (state, { payload }) => {
-      state.isLoadingRoles = false
-      state.error = ''
-      state.rolesGroup = payload?.data as RolesGroup[]
-    })
-    builder.addCase(changeRolesGroup.pending, state => {
-      state.isLoadingRoles = true
-    })
-    builder.addCase(changeRolesGroup.rejected, (state, { payload }) => {
-      state.isLoadingRoles = false
-      state.error = payload as string
+      state.rolesGroup = payload.data
     })
     builder.addCase(changeNameRolesGroup.fulfilled, (state, { payload }) => {
-      state.isLoadingRoles = false
-      state.error = ''
-      state.rolesGroup = payload?.data as RolesGroup[]
+      state.rolesGroup = payload.data
     })
-    builder.addCase(changeNameRolesGroup.pending, state => {
-      state.isLoadingRoles = true
-    })
-    builder.addCase(changeNameRolesGroup.rejected, (state, { payload }) => {
-      state.isLoadingRoles = false
-      state.error = payload as string
-    })
-    builder.addCase(changeNameRole.fulfilled, (state, { payload }) => {
-      state.isLoadingRoles = false
-      state.error = ''
-      state.roles = payload?.data as Roles[]
-    })
-    builder.addCase(changeNameRole.pending, state => {
-      state.isLoadingRoles = true
-    })
-    builder.addCase(changeNameRole.rejected, (state, { payload }) => {
-      state.isLoadingRoles = false
-      state.error = payload as string
-    })
+    builder
+      .addMatcher(isFulfilled(...rolesListThunks), (state, { payload }) => {
+        state.roles = payload.data
+        state.error = ''
+      })
+      .addMatcher(isFulfilled(...roleGroupListThunks), (state, { payload }) => {
+        state.rolesGroup = payload.data
+        state.error = ''
+      })
+      .addMatcher(isFulfilled(...rolesThunks), state => {
+        state.isLoadingRoles = false
+        state.error = ''
+      })
+      .addMatcher(isPending(...rolesThunks), state => {
+        state.isLoadingRoles = true
+      })
+      .addMatcher(isRejected(...rolesThunks), (state, { payload }) => {
+        state.isLoadingRoles = false
+        state.error = payload ?? ''
+      })
   },
 })
 
-export const rolesReducer = rolesSlise.reducer
-export const { setActiveRolesGroup } = rolesSlise.actions
+export const rolesReducer = rolesSlice.reducer
+export const { setActiveRolesGroup } = rolesSlice.actions

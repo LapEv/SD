@@ -1,12 +1,12 @@
 import { renderToString } from 'react-dom/server'
 import { Provider } from 'react-redux'
-import { store } from './src/store/index.store'
 import ThemeWrapper from './src/themes/ThemeWrapper'
-import { StaticRouter } from 'react-router-dom'
+import { StaticRouter } from 'react-router' // в v7 серверные API переехали из react-router-dom
 import { CacheProvider } from '@emotion/react'
-import { EmotionCache } from '@emotion/cache'
+import type { EmotionCache } from '@emotion/cache'
+import { createStore, type Store } from './src/store/index.store'
 
-export function render(url: string, cache: EmotionCache) {
+export function render(url: string, cache: EmotionCache, store: Store) {
   return renderToString(
     <Provider store={store}>
       <StaticRouter location={url}>
@@ -18,4 +18,4 @@ export function render(url: string, cache: EmotionCache) {
   )
 }
 
-export { store }
+export { createStore }

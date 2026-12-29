@@ -1,10 +1,10 @@
 import { Box, Typography } from '@mui/material'
-import { useIncidents } from 'hooks/index.hooks'
+import { useFilterINCData } from 'hooks/index.hooks'
 import { memo } from 'react'
 import { ThemeColor } from 'themes/themeConfig'
 
 export const Normal = memo(() => {
-  const [{ filtered }] = useIncidents()
+  const filteredINCs = useFilterINCData()
 
   const container = {
     width: '100%',
@@ -97,8 +97,8 @@ export const Normal = memo(() => {
     display: '-webkit-box',
     lineHeight: '20px',
     maxHeight: '40px',
-    webkitLineClamp: 2,
-    webkitBoxOrient: 'vertical',
+    WebkitLineClamp: 2,
+    WebkitBoxOrient: 'vertical',
     textAlign: 'left',
     whiteSpace: 'pre-wrap',
     color: '#000000',
@@ -106,8 +106,8 @@ export const Normal = memo(() => {
 
   return (
     <Box sx={{ width: '100%', height: 'auto', p: 2, pt: 0 }}>
-      <style>{`@media print {@page {size: portrait}`}</style>
-      {filtered.map(
+      <style>{`@media print {@page {size: portrait} }`}</style>
+      {filteredINCs.map(
         (
           {
             incident,
@@ -173,7 +173,7 @@ export const Normal = memo(() => {
                       Крайний срок: {timeSLA}
                     </Typography>
                     <Box sx={cellRight}>
-                      <Box sx={label}>'Ответственный:</Box>
+                      <Box sx={label}>Ответственный:</Box>
                       <Box sx={data}>{responsible}</Box>
                     </Box>
                     <Box sx={cellRight}>
@@ -181,7 +181,7 @@ export const Normal = memo(() => {
                       <Box sx={data}>{executor}</Box>
                     </Box>
                     <Box sx={cellRight}>
-                      <Box sx={label}>Классифиактор:</Box>
+                      <Box sx={label}>Классификатор:</Box>
                       <Box sx={data}>{equipment}</Box>
                     </Box>
                     <Box sx={cellRight}>

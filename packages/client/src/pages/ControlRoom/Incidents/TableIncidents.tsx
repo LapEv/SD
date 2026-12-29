@@ -51,7 +51,7 @@ export const TableIncidents = memo(() => {
         ...user.appOptions,
         dispatcherOptions: storedData,
       }
-      changeUserAppOptions({ id: user.id as string, appOptions })
+      changeUserAppOptions({ id: user.id as string, appOptions, message: true })
       setToCloud(false)
     }
   }, [toCloud])
@@ -73,9 +73,8 @@ export const TableIncidents = memo(() => {
     }
 
     const socket = io(baseURL, { transports: ['websocket'] })
-    socket.on('server_SD', ({ token, category, action, data }) => {
-      const localToken = localStorage.getItem('token')
-      if (localToken === token) return
+    socket.on('server_SD', ({ authorId, category, action, data }) => {
+      if (authorId === user.id) return
 
       if (category === 'incidents') {
         const { notificationsINC } = getInitialSettings(

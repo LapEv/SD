@@ -5,115 +5,99 @@ import {
   Department,
   NewDepartment,
 } from 'store/slices/structure/interfaces'
-import axios from 'axios'
-import { ValidationError } from 'api/interfaces'
+import { handleApiError, handleApiSuccess } from 'api/handleApi'
+import { WithMessage, WithoutMessage } from 'api/interfaces'
 
-export const getDepartments = createAsyncThunk(
-  'structure/getRolesGroup',
-  async (_, thunkAPI) => {
-    try {
-      const { data } = await authhost.get<Department[]>(
-        ApiEndPoints.Structure.getDepartments,
-      )
-      return data
-    } catch (error) {
-      if (axios.isAxiosError<ValidationError, Record<string, unknown>>(error)) {
-        return thunkAPI.rejectWithValue(
-          `Не удалось получить данные по департаментам: \n${
-            error.response?.data.message ?? error.response?.data
-          }`,
-        )
-      } else {
-        console.error(error)
-      }
+export const getDepartments = createAsyncThunk<
+  WithoutMessage<Department[]>,
+  void,
+  { rejectValue: string }
+>('structure/getDepartments', async (_, thunkAPI) => {
+  try {
+    const { data } = await authhost.get<Department[]>(
+      ApiEndPoints.Structure.getDepartments,
+    )
+    return { data }
+  } catch (error) {
+    return handleApiError(
+      error,
+      'Не удалось получить данные по отделам: ',
+      thunkAPI.rejectWithValue,
+    )
+  }
+})
+
+export const newDepartment = createAsyncThunk<
+  WithMessage<Department[]>,
+  NewDepartment,
+  { rejectValue: string }
+>('structure/newDepartment', async (arg: NewDepartment, thunkAPI) => {
+  try {
+    const { data } = await authhost.post<Department[]>(
+      ApiEndPoints.Structure.newDepartment,
+      arg,
+    )
+    return {
+      data,
+      ...handleApiSuccess('Новый отдел добавлен'),
     }
-  },
-)
+  } catch (error) {
+    return handleApiError(
+      error,
+      'Не удалось создать новый отдел: ',
+      thunkAPI.rejectWithValue,
+    )
+  }
+})
 
-export const newDepartment = createAsyncThunk(
-  'structure/newDepartment',
-  async (
-    { department, departmentName, division, id_division }: NewDepartment,
-    thunkAPI,
-  ) => {
-    try {
-      const { data } = await authhost.post(
-        ApiEndPoints.Structure.newDepartment,
-        { department, departmentName, division, id_division },
-      )
-      return {
-        data,
-        message: { text: 'Новый отдел добавлен!', type: 'success' },
-      }
-    } catch (error) {
-      if (axios.isAxiosError<ValidationError, Record<string, unknown>>(error)) {
-        return thunkAPI.rejectWithValue(
-          `Не удалось создать новый отдел: \n${
-            error.response?.data.message ?? error.response?.data
-          }`,
-        )
-      } else {
-        console.error(error)
-      }
-    }
-  },
-)
-
-export const deleteDepartment = createAsyncThunk(
+export const deleteDepartment = createAsyncThunk<
+  WithMessage<Department[]>,
+  string[],
+  { rejectValue: string }
+>(
   'structure/deleteDepartment',
   async (selectedDepartments: string[], thunkAPI) => {
     try {
-      const { data } = await authhost.post(
+      const { data } = await authhost.post<Department[]>(
         ApiEndPoints.Structure.updateDepartment,
         { selectedDepartments },
       )
       return {
         data,
-        message: { text: 'Отделы перемещены в архив', type: 'success' },
+        ...handleApiSuccess('Отделы перемещены в архив'),
       }
     } catch (error) {
-      if (axios.isAxiosError<ValidationError, Record<string, unknown>>(error)) {
-        return thunkAPI.rejectWithValue(
-          `Не удалось удалить отдел: \n${
-            error.response?.data.message ?? error.response?.data
-          }`,
-        )
-      } else {
-        console.error(error)
-      }
+      return handleApiError(
+        error,
+        'Не удалось удалить отдел: ',
+        thunkAPI.rejectWithValue,
+      )
     }
   },
 )
 
-export const changeNameDepartment = createAsyncThunk(
+export const changeNameDepartment = createAsyncThunk<
+  WithMessage<Department[]>,
+  ChangeNameDepartment,
+  { rejectValue: string }
+>(
   'structure/changeNameDepartment',
-  async (
-    { id, department, departmentName }: ChangeNameDepartment,
-    thunkAPI,
-  ) => {
+  async (arg: ChangeNameDepartment, thunkAPI) => {
     try {
-      const { data } = await authhost.post(
+      const { data } = await authhost.post<Department[]>(
         ApiEndPoints.Structure.changeNameDepartment,
-        {
-          id,
-          department,
-          departmentName,
-        },
+        arg,
       )
       return {
         data,
-        message: { text: 'Название отдела изменено!', type: 'success' },
+        ...handleApiSuccess('Название отдела изменено'),
       }
     } catch (error) {
-      if (axios.isAxiosError<ValidationError, Record<string, unknown>>(error)) {
-        return thunkAPI.rejectWithValue(
-          `Не удалось изменить название отдела: \n${
-            error.response?.data.message ?? error.response?.data
-          }`,
-        )
-      } else {
-        console.error(error)
-      }
+      return handleApiError(
+        error,
+        'Не удалось изменить название отдела: ',
+        thunkAPI.rejectWithValue,
+      )
     }
   },
 )

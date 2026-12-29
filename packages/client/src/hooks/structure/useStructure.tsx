@@ -14,14 +14,14 @@ import {
 import { setActiveDepartment, setActiveDivision } from 'store/slices/structure'
 import { RootState } from 'store/index.store'
 import { StructureState } from 'store/slices/structure/interfaces'
+import { useMemo } from 'react'
 
 export function useStructure(): [StructureState, StructureActions] {
   const structure = useSelector((state: RootState) => state.structure)
   const dispatch = useAppDispatch()
 
-  return [
-    structure,
-    {
+  const actions = useMemo<StructureActions>(
+    () => ({
       getDivisions() {
         dispatch(getDivisions())
       },
@@ -52,6 +52,8 @@ export function useStructure(): [StructureState, StructureActions] {
       changeNameDepartment(data) {
         dispatch(changeNameDepartment(data))
       },
-    },
-  ]
+    }),
+    [dispatch],
+  )
+  return [structure, actions]
 }

@@ -2,8 +2,8 @@ import { INC } from 'store/slices/incidents/interfaces'
 import { labelsForExcel } from '../../data'
 import { convertTSToCurrentTZ } from 'utils/index.utils'
 
-export const prepareDataINCs = (filtered: INC[]) => {
-  const data = filtered.map(
+export const prepareDataINCs = (filteredINCs: INC[]) => {
+  const data = filteredINCs.map(
     ({
       id,
       incident,

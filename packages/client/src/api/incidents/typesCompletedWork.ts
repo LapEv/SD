@@ -5,65 +5,63 @@ import {
   AddTypesCompletedWork,
   ChangeTypesCompletedWork,
 } from 'store/slices/incidents/interfaces'
-import axios from 'axios'
-import { ValidationError } from 'api/interfaces'
+import { WithMessage, WithoutMessage } from 'api/interfaces'
+import { handleApiError, handleApiSuccess } from 'api/handleApi'
 
-export const getTypesCompletedWork = createAsyncThunk(
-  'incidents/getTypesCompletedWork',
-  async (_, thunkAPI) => {
-    try {
-      const { data } = await authhost.get<TypesCompletedWork[]>(
-        ApiEndPoints.INC.getTypesCompletedWork,
-      )
-      return data
-    } catch (error) {
-      if (axios.isAxiosError<ValidationError, Record<string, unknown>>(error)) {
-        return thunkAPI.rejectWithValue(
-          `Не удалось получить данные по типам выполненных работ: \n${
-            error.response?.data.message ?? error.response?.data
-          }`,
-        )
-      } else {
-        console.error(error)
-      }
-    }
-  },
-)
+export const getTypesCompletedWork = createAsyncThunk<
+  WithoutMessage<TypesCompletedWork[]>,
+  void,
+  { rejectValue: string }
+>('incidents/getTypesCompletedWork', async (_, thunkAPI) => {
+  try {
+    const { data } = await authhost.get<TypesCompletedWork[]>(
+      ApiEndPoints.INC.getTypesCompletedWork,
+    )
+    return { data }
+  } catch (error) {
+    return handleApiError(
+      error,
+      'Не удалось получить данные по типам выполненных работ: ',
+      thunkAPI.rejectWithValue,
+    )
+  }
+})
 
-export const newTypeCompletedWork = createAsyncThunk(
+export const newTypeCompletedWork = createAsyncThunk<
+  WithMessage<TypesCompletedWork[]>,
+  AddTypesCompletedWork,
+  { rejectValue: string }
+>(
   'incidents/newTypeCompletedWork',
   async (typeCompletedWork: AddTypesCompletedWork, thunkAPI) => {
     try {
-      const { data } = await authhost.post(
+      const { data } = await authhost.post<TypesCompletedWork[]>(
         ApiEndPoints.INC.newTypeCompletedWork,
         typeCompletedWork,
       )
       return {
         data,
-        message: {
-          text: 'Новый тип выполненных работ добавлен',
-          type: 'success',
-        },
+        ...handleApiSuccess('Новый тип выполненных работ добавлен'),
       }
     } catch (error) {
-      if (axios.isAxiosError<ValidationError, Record<string, unknown>>(error)) {
-        return thunkAPI.rejectWithValue(
-          `Не удалось создать новый тип выполненных работ: \n${
-            error.response?.data.message ?? error.response?.data
-          }`,
-        )
-      } else {
-        console.error(error)
-      }
+      return handleApiError(
+        error,
+        'Не удалось создать новый тип выполненных работ: ',
+        thunkAPI.rejectWithValue,
+      )
     }
   },
 )
 
-export const deleteTypesCompletedWork = createAsyncThunk(
+export const deleteTypesCompletedWork = createAsyncThunk<
+  WithMessage<TypesCompletedWork[]>,
+  string[],
+  { rejectValue: string }
+>(
   'incidents/deleteTypesCompletedWork',
   async (selectedTypeCompletedWork: string[], thunkAPI) => {
     try {
-      const { data } = await authhost.post(
+      const { data } = await authhost.post<TypesCompletedWork[]>(
         ApiEndPoints.INC.deleteTypesCompletedWork,
         {
           selectedTypeCompletedWork,
@@ -71,30 +69,27 @@ export const deleteTypesCompletedWork = createAsyncThunk(
       )
       return {
         data,
-        message: {
-          text: 'Типы выполненных работ удалены',
-          type: 'success',
-        },
+        ...handleApiSuccess('Типы выполненных работ удалены'),
       }
     } catch (error) {
-      if (axios.isAxiosError<ValidationError, Record<string, unknown>>(error)) {
-        return thunkAPI.rejectWithValue(
-          `Не удалось удалить типы выполненных работ: \n${
-            error.response?.data.message ?? error.response?.data
-          }`,
-        )
-      } else {
-        console.error(error)
-      }
+      return handleApiError(
+        error,
+        'Не удалось удалить типы выполненных работ: ',
+        thunkAPI.rejectWithValue,
+      )
     }
   },
 )
 
-export const changeTypesCompletedWork = createAsyncThunk(
+export const changeTypesCompletedWork = createAsyncThunk<
+  WithMessage<TypesCompletedWork[]>,
+  ChangeTypesCompletedWork,
+  { rejectValue: string }
+>(
   'incidents/changeTypesCompletedWork',
   async ({ typeCompletedWork, id }: ChangeTypesCompletedWork, thunkAPI) => {
     try {
-      const { data } = await authhost.post(
+      const { data } = await authhost.post<TypesCompletedWork[]>(
         ApiEndPoints.INC.changeTypesCompletedWork,
         {
           typeCompletedWork,
@@ -103,21 +98,14 @@ export const changeTypesCompletedWork = createAsyncThunk(
       )
       return {
         data,
-        message: {
-          text: 'Тип выполненных работ изменен!',
-          type: 'success',
-        },
+        ...handleApiSuccess('Тип выполненных работ изменен'),
       }
     } catch (error) {
-      if (axios.isAxiosError<ValidationError, Record<string, unknown>>(error)) {
-        return thunkAPI.rejectWithValue(
-          `Не удалось изменить тип выполненных работ: \n${
-            error.response?.data.message ?? error.response?.data
-          }`,
-        )
-      } else {
-        console.error(error)
-      }
+      return handleApiError(
+        error,
+        'Не удалось изменить тип выполненных работ: ',
+        thunkAPI.rejectWithValue,
+      )
     }
   },
 )

@@ -4,14 +4,14 @@ import { useAppDispatch } from 'store/hooks'
 import { AppState } from 'store/slices/app/interfaces'
 import { setDataWidth, setDevice, setbtnDisabled } from 'store/slices/app'
 import { AppActions } from './appActions'
+import { useMemo } from 'react'
 
 export function useApp(): [AppState, AppActions] {
   const app = useSelector((state: RootState) => state.app)
   const dispatch = useAppDispatch()
 
-  return [
-    app,
-    {
+  const actions = useMemo<AppActions>(
+    () => ({
       setDataWidth(dataWidth) {
         dispatch(setDataWidth(dataWidth))
       },
@@ -21,6 +21,8 @@ export function useApp(): [AppState, AppActions] {
       setbtnDisabled(data) {
         dispatch(setbtnDisabled(data))
       },
-    },
-  ]
+    }),
+    [dispatch],
+  )
+  return [app, actions]
 }

@@ -22,7 +22,7 @@ import { MapNewDepartmentNameInputFields } from '../data'
 export const ChangeNameDepartment = memo(
   React.forwardRef<unknown, ChooseModalProps>(
     ({ handleModal, title }: ChooseModalProps, ref) => {
-      const [{ departaments }, { getDepartments, changeNameDepartment }] =
+      const [{ departments }, { getDepartments, changeNameDepartment }] =
         useStructure()
       const [group, setGroup] = useState<Options[]>([])
       const [selectedGroup, setSelectedGroup] =
@@ -66,7 +66,7 @@ export const ChangeNameDepartment = memo(
 
       useEffect(() => {
         setGroup(
-          departaments.map(({ id, department, departmentName }) => {
+          departments.map(({ id, department, departmentName }) => {
             return {
               ['label']: departmentName,
               ['id']: id as string,
@@ -74,7 +74,7 @@ export const ChangeNameDepartment = memo(
             }
           }),
         )
-      }, [departaments])
+      }, [departments])
 
       return (
         <BoxModal

@@ -1,5 +1,10 @@
 import { ChangeEvent, FocusEvent } from 'react'
-import { AvatarProps, FileProps, User, UserProfile } from 'storeAuth/interfaces'
+import {
+  AvatarProps,
+  FileProps,
+  User,
+  UserProfile,
+} from 'store/slices/auth/interfaces'
 
 type stringOrNull = string | null
 export interface ProfileValidateFieldsProps {

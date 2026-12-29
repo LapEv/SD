@@ -26,14 +26,14 @@ import {
   setActiveEquipment,
   setActiveModel,
 } from 'store/slices/classifier'
+import { useMemo } from 'react'
 
 export function useClassifier(): [ClassifierState, ClassifierActions] {
   const classifier = useSelector((state: RootState) => state.classifier)
   const dispatch = useAppDispatch()
 
-  return [
-    classifier,
-    {
+  const actions = useMemo<ClassifierActions>(
+    () => ({
       getClassifierEquipments() {
         dispatch(getClassifierEquipments())
       },
@@ -99,6 +99,8 @@ export function useClassifier(): [ClassifierState, ClassifierActions] {
       resetModels() {
         dispatch(resetModels())
       },
-    },
-  ]
+    }),
+    [dispatch],
+  )
+  return [classifier, actions]
 }

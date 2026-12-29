@@ -17,7 +17,7 @@ import {
 import { ChooseModalProps, AddValuesProps } from './interfaces'
 import { MapRoleInputFields } from '../data'
 import { useRoles } from 'hooks/index.hooks'
-import { NewRole } from 'storeRoles/interfaces'
+import { NewRole } from 'store/slices/roles/interfaces'
 
 export const AddRole = memo(
   React.forwardRef<unknown, ChooseModalProps>(

@@ -21,7 +21,7 @@ const initialState: AppState = {
   btnDisabled: true,
 }
 
-export const appSlise = createSlice({
+export const appSlice = createSlice({
   name: 'app',
   initialState,
   reducers: {
@@ -48,6 +48,6 @@ export const appSlise = createSlice({
   },
 })
 
-export const appReducer = appSlise.reducer
+export const appReducer = appSlice.reducer
 export const { setDataWidth, getUTCDateTS, setDevice, setbtnDisabled } =
-  appSlise.actions
+  appSlice.actions

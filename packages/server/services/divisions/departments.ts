@@ -65,13 +65,13 @@ export class departmentService {
       await DepartmentsRepos.update(selectedDepartments, {
         active: false,
       })
-      const departaments = await DepartmentsRepos.findAll({
+      const departments = await DepartmentsRepos.findAll({
         where: { active: true },
         order,
         include,
         attributes,
       })
-      res.status(200).json(departaments[1])
+      res.status(200).json(departments[1])
     } catch (err) {
       res.status(500).json({ error: ['db error', err as Error] })
     }
@@ -99,12 +99,12 @@ export class departmentService {
       await DepartmentsRepos.destroy({
         where: { id: selectedDepartments },
       })
-      const departaments = await DepartmentsRepos.findAll({
+      const departments = await DepartmentsRepos.findAll({
         order,
         include,
         attributes,
       })
-      res.status(200).json(departaments)
+      res.status(200).json(departments)
     } catch (err) {
       res.status(500).json({ error: ['db error', err as Error] })
     }
@@ -116,13 +116,13 @@ export class departmentService {
       await DepartmentsRepos.update(selectedDepartments, {
         active: false,
       })
-      const departaments = await DepartmentsRepos.findAll({
+      const departments = await DepartmentsRepos.findAll({
         where: { active: true },
         order,
         include,
         attributes,
       })
-      res.status(200).json(departaments)
+      res.status(200).json(departments)
     } catch (err) {
       res.status(500).json({ error: ['db error', err as Error] })
     }
@@ -134,13 +134,13 @@ export class departmentService {
         department,
         departmentName,
       })
-      const departaments = await DepartmentsRepos.findAll({
+      const departments = await DepartmentsRepos.findAll({
         where: { active: true },
         order,
         include,
         attributes,
       })
-      res.status(200).json(departaments)
+      res.status(200).json(departments)
     } catch (err) {
       res.status(500).json({ error: ['db error', err as Error] })
     }

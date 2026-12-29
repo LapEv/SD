@@ -1,9 +1,9 @@
 import { TablePagination, Typography } from '@mui/material'
 import { MuiDiv } from 'components/index.components'
-import { useIncidents, useTableINC } from 'hooks/index.hooks'
+import { useFilterINCData, useTableINC } from 'hooks/index.hooks'
 
 export const INCFooter = () => {
-  const [{ filteredLength }] = useIncidents()
+  const filteredINCs = useFilterINCData()
   const [{ page, rowsPerPage, selected }, { setPage, setRowsPerPage }] =
     useTableINC()
 
@@ -28,7 +28,7 @@ export const INCFooter = () => {
       <TablePagination
         rowsPerPageOptions={[5, 10, 25, 50]}
         component="div"
-        count={filteredLength}
+        count={filteredINCs.length}
         rowsPerPage={rowsPerPage}
         page={page}
         onPageChange={handleChangePage}

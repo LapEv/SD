@@ -1,117 +1,102 @@
 import { createAsyncThunk } from '@reduxjs/toolkit'
 import { authhost, ApiEndPoints } from 'api/config'
+import { handleApiError, handleApiSuccess } from 'api/handleApi'
+import { WithMessage, WithoutMessage } from 'api/interfaces'
 import {
   ClassifierEquipment,
   ChangeClassifierEquipment,
 } from 'store/slices/classifier/interfaces'
-import axios from 'axios'
-import { ValidationError } from 'api/interfaces'
 
-export const getClassifierEquipments = createAsyncThunk(
-  'classifier/getClassifierEquipments',
-  async (_, thunkAPI) => {
-    try {
-      const { data } = await authhost.get<ClassifierEquipment[]>(
-        ApiEndPoints.Classifier.getClassifierEquipments,
-      )
-      return data
-    } catch (error) {
-      if (axios.isAxiosError<ValidationError, Record<string, unknown>>(error)) {
-        return thunkAPI.rejectWithValue(
-          `Не удалось получить данные по класиффикатору оборудования: \n${
-            error.response?.data.message ?? error.response?.data
-          }`,
-        )
-      } else {
-        console.error(error)
-      }
-    }
-  },
-)
+export const getClassifierEquipments = createAsyncThunk<
+  WithoutMessage<ClassifierEquipment[]>,
+  ClassifierEquipment,
+  { rejectValue: string }
+>('classifier/getClassifierEquipments', async (_, thunkAPI) => {
+  try {
+    const { data } = await authhost.get<ClassifierEquipment[]>(
+      ApiEndPoints.Classifier.getClassifierEquipments,
+    )
+    return { data }
+  } catch (error) {
+    return handleApiError(
+      error,
+      'Не удалось получить данные по класификатору оборудования: ',
+      thunkAPI.rejectWithValue,
+    )
+  }
+})
 
-export const newClassifierEquipment = createAsyncThunk(
+export const newClassifierEquipment = createAsyncThunk<
+  WithMessage<ClassifierEquipment[]>,
+  ClassifierEquipment,
+  { rejectValue: string }
+>(
   'classifier/newClassifierEquipment',
   async (equipment: ClassifierEquipment, thunkAPI) => {
     try {
-      const { data } = await authhost.post(
+      const { data } = await authhost.post<ClassifierEquipment[]>(
         ApiEndPoints.Classifier.newClassifierEquipment,
         equipment,
       )
       return {
         data,
-        message: {
-          text: 'Новый классификатор оборудования добавлен',
-          type: 'success',
-        },
+        ...handleApiSuccess('Новый классификатор оборудования добавлен'),
       }
     } catch (error) {
-      if (axios.isAxiosError<ValidationError, Record<string, unknown>>(error)) {
-        return thunkAPI.rejectWithValue(
-          `Не удалось создать новый классификатор оборудования: \n${
-            error.response?.data.message ?? error.response?.data
-          }`,
-        )
-      } else {
-        console.error(error)
-      }
+      return handleApiError(
+        error,
+        'Не удалось создать новый классификатор оборудования: ',
+        thunkAPI.rejectWithValue,
+      )
     }
   },
 )
 
-export const deleteClassifierEquipment = createAsyncThunk(
+export const deleteClassifierEquipment = createAsyncThunk<
+  WithMessage<ClassifierEquipment[]>,
+  string[],
+  { rejectValue: string }
+>(
   'classifier/deleteClassifierEquipment',
   async (selectedClassifierEquipments: string[], thunkAPI) => {
     try {
-      const { data } = await authhost.post(
+      const { data } = await authhost.post<ClassifierEquipment[]>(
         ApiEndPoints.Classifier.deleteClassifierEquipment,
         { selectedClassifierEquipments },
       )
       return {
         data,
-        message: {
-          text: 'Классификатор оборудования удалены',
-          type: 'success',
-        },
+        ...handleApiSuccess('Классификатор оборудования удален'),
       }
     } catch (error) {
-      if (axios.isAxiosError<ValidationError, Record<string, unknown>>(error)) {
-        return thunkAPI.rejectWithValue(
-          `Не удалось удалить классификатор оборудования: \n${
-            error.response?.data.message ?? error.response?.data
-          }`,
-        )
-      } else {
-        console.error(error)
-      }
+      return handleApiError(
+        error,
+        'Не удалось удалить классификатор оборудования: ',
+        thunkAPI.rejectWithValue,
+      )
     }
   },
 )
 
-export const changeClassifierEquipment = createAsyncThunk(
+export const changeClassifierEquipment = createAsyncThunk<
+  WithMessage<ClassifierEquipment[]>,
+  ChangeClassifierEquipment,
+  { rejectValue: string }
+>(
   'classifier/changeClassifierEquipment',
   async ({ equipment, id }: ChangeClassifierEquipment, thunkAPI) => {
     try {
-      const { data } = await authhost.post(
+      const { data } = await authhost.post<ClassifierEquipment[]>(
         ApiEndPoints.Classifier.changeClassifierEquipment,
         { equipment, id },
       )
-      return {
-        data,
-        message: {
-          text: 'Классификатор оборудования изменен!',
-          type: 'success',
-        },
-      }
+      return { data, ...handleApiSuccess('Классификатор оборудования изменён') }
     } catch (error) {
-      if (axios.isAxiosError<ValidationError, Record<string, unknown>>(error)) {
-        return thunkAPI.rejectWithValue(
-          `Не удалось изменить классификатор оборудования: \n${
-            error.response?.data.message ?? error.response?.data
-          }`,
-        )
-      } else {
-        console.error(error)
-      }
+      return handleApiError(
+        error,
+        'Не удалось изменить классификатор оборудования: ',
+        thunkAPI.rejectWithValue,
+      )
     }
   },
 )

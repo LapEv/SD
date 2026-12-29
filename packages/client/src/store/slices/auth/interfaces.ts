@@ -1,4 +1,4 @@
-import { RolesGroup } from 'storeRoles/interfaces'
+import { RolesGroup } from 'store/slices/roles/interfaces'
 import { FilesData } from '../files/interfaces'
 import { IDispatcherOptions, ISavedTemplates } from '../tableINC/interfaces'
 import { IEngineerOptions } from 'pages/EngineerRoom/interfaces'
@@ -97,7 +97,7 @@ export interface Users {
   }[]
 }
 
-export interface SignUp {
+export interface SetUser {
   username: string
   firstName: string
   lastName: string
@@ -143,6 +143,7 @@ export interface ResetPasswordProps {
 export interface ChangeAppProps {
   id: string
   appOptions: AppOptions
+  message: boolean
 }
 export interface AvatarProps {
   selectedFile: FileProps

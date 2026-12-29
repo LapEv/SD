@@ -11,7 +11,7 @@ import {
   MuiDiv,
 } from 'components/index.components'
 import { useAuth, useFilteredData } from 'hooks/index.hooks'
-import { User } from 'storeAuth/interfaces'
+import { User } from 'store/slices/auth/interfaces'
 
 export const DeleteUser = memo(
   React.forwardRef<unknown, ChooseModalProps>(

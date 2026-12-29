@@ -2,7 +2,7 @@ import { Divider, Toolbar } from '@mui/material'
 import { ViewColumns } from './ViewColumns/ViewColumns'
 import { TableSettings } from './TableSettings/TableSettings'
 import { TableFilter } from './Filter/TableFilter'
-import { ExportExcel } from './ExportExcel/ExportExcel'
+import { ExportExcelButton } from './ExportExcel/ExportExcelButton'
 import { QuickSearch } from './QuickSearch/QuickSearch'
 import { Print } from './Print/Print'
 import { NewIncidentBar } from './NewIncident/NewIncidentBar'
@@ -21,23 +21,31 @@ export const CustomToolbar = () => {
     setModal({ active: true, image })
   }
 
+  const Tools = () => {
+    return (
+      <>
+        <Divider orientation="vertical" variant="middle" flexItem />
+        <QuickFilter />
+        <TableFilter />
+        <ViewColumns />
+        <Divider orientation="vertical" variant="middle" flexItem />
+        <ExportExcelButton />
+        <Print />
+        <Divider orientation="vertical" variant="middle" flexItem />
+        <NewIncidentBar />
+        <Divider orientation="vertical" variant="middle" flexItem />
+        <TableSettings />
+      </>
+    )
+  }
+
   if (device === 'mobile') {
     return (
       <Toolbar className="tableHeadToolbarMobile">
         <MuiDiv className="boxForToolbarMobile">
           <MuiDiv sx={{ width: 65 }}></MuiDiv>
           <MuiDiv className="toolbarBoxMobile1">
-            <Divider orientation="vertical" variant="middle" flexItem />
-            <QuickFilter />
-            <TableFilter />
-            <ViewColumns />
-            <Divider orientation="vertical" variant="middle" flexItem />
-            <ExportExcel />
-            <Print />
-            <Divider orientation="vertical" variant="middle" flexItem />
-            <NewIncidentBar />
-            <Divider orientation="vertical" variant="middle" flexItem />
-            <TableSettings />
+            <Tools />
             {superAdmin && (
               <>
                 <Divider orientation="vertical" variant="middle" flexItem />
@@ -67,17 +75,7 @@ export const CustomToolbar = () => {
       <FilterElements />
       <Divider orientation="vertical" variant="middle" flexItem />
       <QuickSearch />
-      <Divider orientation="vertical" variant="middle" flexItem />
-      <QuickFilter />
-      <TableFilter />
-      <ViewColumns />
-      <Divider orientation="vertical" variant="middle" flexItem />
-      <ExportExcel />
-      <Print />
-      <Divider orientation="vertical" variant="middle" flexItem />
-      <NewIncidentBar />
-      <Divider orientation="vertical" variant="middle" flexItem />
-      <TableSettings />
+      <Tools />
       {superAdmin && (
         <>
           <Divider orientation="vertical" variant="middle" flexItem />

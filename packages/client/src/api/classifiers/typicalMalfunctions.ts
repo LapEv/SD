@@ -2,34 +2,36 @@ import { createAsyncThunk } from '@reduxjs/toolkit'
 import {
   TypicalMalfunctions,
   ChangeTypicalMalfunction,
+  ClassifierEquipment,
 } from 'store/slices/classifier/interfaces'
-import axios from 'axios'
-import { ValidationError } from 'api/interfaces'
 import { ApiEndPoints, authhost } from 'api/config'
+import { handleApiError, handleApiSuccess } from 'api/handleApi'
+import { WithMessage, WithoutMessage } from 'api/interfaces'
 
-export const getTypicalMalfunctions = createAsyncThunk(
-  'classifier/getTypicalMalfunctions',
-  async (_, thunkAPI) => {
-    try {
-      const { data } = await authhost.get<TypicalMalfunctions[]>(
-        ApiEndPoints.Classifier.getTypicalMalfunctions,
-      )
-      return data
-    } catch (error) {
-      if (axios.isAxiosError<ValidationError, Record<string, unknown>>(error)) {
-        return thunkAPI.rejectWithValue(
-          `Не удалось получить данные по списку типовых неисправностей: \n${
-            error.response?.data.message ?? error.response?.data
-          }`,
-        )
-      } else {
-        console.error(error)
-      }
-    }
-  },
-)
+export const getTypicalMalfunctions = createAsyncThunk<
+  WithoutMessage<TypicalMalfunctions[]>,
+  void,
+  { rejectValue: string }
+>('classifier/getTypicalMalfunctions', async (_, thunkAPI) => {
+  try {
+    const { data } = await authhost.get<TypicalMalfunctions[]>(
+      ApiEndPoints.Classifier.getTypicalMalfunctions,
+    )
+    return { data }
+  } catch (error) {
+    return handleApiError(
+      error,
+      'Не удалось получить данные по списку типовых неисправностей: ',
+      thunkAPI.rejectWithValue,
+    )
+  }
+})
 
-export const getTypicalMalfunctionsById = createAsyncThunk(
+export const getTypicalMalfunctionsById = createAsyncThunk<
+  WithoutMessage<TypicalMalfunctions[]>,
+  string,
+  { rejectValue: string }
+>(
   'classifier/getTypicalMalfunctionsById',
   async (id_equipment: string, thunkAPI) => {
     try {
@@ -37,22 +39,22 @@ export const getTypicalMalfunctionsById = createAsyncThunk(
         ApiEndPoints.Classifier.getTypicalMalfunctionsById,
         { id_equipment },
       )
-      return data
+      return { data }
     } catch (error) {
-      if (axios.isAxiosError<ValidationError, Record<string, unknown>>(error)) {
-        return thunkAPI.rejectWithValue(
-          `Не удалось получить данные по списку типовых неисправностей: \n${
-            error.response?.data.message ?? error.response?.data
-          }`,
-        )
-      } else {
-        console.error(error)
-      }
+      return handleApiError(
+        error,
+        'Не удалось получить данные по списку типовых неисправностей: ',
+        thunkAPI.rejectWithValue,
+      )
     }
   },
 )
 
-export const newTypicalMalfunction = createAsyncThunk(
+export const newTypicalMalfunction = createAsyncThunk<
+  WithMessage<ClassifierEquipment[]>,
+  TypicalMalfunctions,
+  { rejectValue: string }
+>(
   'classifier/newTypicalMalfunction',
   async (newTypicalMalfunction: TypicalMalfunctions, thunkAPI) => {
     try {
@@ -62,26 +64,23 @@ export const newTypicalMalfunction = createAsyncThunk(
       )
       return {
         data,
-        message: {
-          text: 'Новая типовая неисправность добавлена',
-          type: 'success',
-        },
+        ...handleApiSuccess('Новая типовая неисправность добавлена'),
       }
     } catch (error) {
-      if (axios.isAxiosError<ValidationError, Record<string, unknown>>(error)) {
-        return thunkAPI.rejectWithValue(
-          `Не удалось создать новую типовую неисправность: \n${
-            error.response?.data.message ?? error.response?.data
-          }`,
-        )
-      } else {
-        console.error(error)
-      }
+      return handleApiError(
+        error,
+        'Не удалось создать новую типовую неисправность: ',
+        thunkAPI.rejectWithValue,
+      )
     }
   },
 )
 
-export const deleteTypicalMalfunction = createAsyncThunk(
+export const deleteTypicalMalfunction = createAsyncThunk<
+  WithMessage<ClassifierEquipment[]>,
+  string[],
+  { rejectValue: string }
+>(
   'classifier/deleteTypicalMalfunction',
   async (selectedtypicalMalfunctions: string[], thunkAPI) => {
     try {
@@ -91,26 +90,23 @@ export const deleteTypicalMalfunction = createAsyncThunk(
       )
       return {
         data,
-        message: {
-          text: 'Типовая  неисправность удалена',
-          type: 'success',
-        },
+        ...handleApiSuccess('Типовая неисправность удалена'),
       }
     } catch (error) {
-      if (axios.isAxiosError<ValidationError, Record<string, unknown>>(error)) {
-        return thunkAPI.rejectWithValue(
-          `Не удалось удалить типоваю неисправность: \n${
-            error.response?.data.message ?? error.response?.data
-          }`,
-        )
-      } else {
-        console.error(error)
-      }
+      return handleApiError(
+        error,
+        'Не удалось удалить типовую неисправность: ',
+        thunkAPI.rejectWithValue,
+      )
     }
   },
 )
 
-export const changeTypicalMalfunction = createAsyncThunk(
+export const changeTypicalMalfunction = createAsyncThunk<
+  WithMessage<ClassifierEquipment[]>,
+  ChangeTypicalMalfunction,
+  { rejectValue: string }
+>(
   'classifier/changeTypicalMalfunction',
   async ({ typicalMalfunction, id }: ChangeTypicalMalfunction, thunkAPI) => {
     try {
@@ -118,23 +114,13 @@ export const changeTypicalMalfunction = createAsyncThunk(
         ApiEndPoints.Classifier.changeTypicalMalfunction,
         { typicalMalfunction, id },
       )
-      return {
-        data,
-        message: {
-          text: 'Типовая неисправность изменена!',
-          type: 'success',
-        },
-      }
+      return { data, ...handleApiSuccess('Типовая неисправность изменена!') }
     } catch (error) {
-      if (axios.isAxiosError<ValidationError, Record<string, unknown>>(error)) {
-        return thunkAPI.rejectWithValue(
-          `Не удалось изменить типовую неисправность: \n${
-            error.response?.data.message ?? error.response?.data
-          }`,
-        )
-      } else {
-        console.error(error)
-      }
+      return handleApiError(
+        error,
+        'Не удалось изменить типовую неисправность: ',
+        thunkAPI.rejectWithValue,
+      )
     }
   },
 )

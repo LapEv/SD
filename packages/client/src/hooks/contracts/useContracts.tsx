@@ -12,14 +12,14 @@ import {
 } from 'api/index.api'
 import { ContractsState } from 'store/slices/contracts/interfaces'
 import { resetContracts, setActiveContract } from 'store/slices/contracts'
+import { useMemo } from 'react'
 
 export function useContracts(): [ContractsState, ContractsActions] {
   const contracts = useSelector((state: RootState) => state.contracts)
   const dispatch = useAppDispatch()
 
-  return [
-    contracts,
-    {
+  const actions = useMemo<ContractsActions>(
+    () => ({
       getContracts() {
         dispatch(getContracts())
       },
@@ -44,6 +44,8 @@ export function useContracts(): [ContractsState, ContractsActions] {
       resetContracts() {
         dispatch(resetContracts())
       },
-    },
-  ]
+    }),
+    [dispatch],
+  )
+  return [contracts, actions]
 }

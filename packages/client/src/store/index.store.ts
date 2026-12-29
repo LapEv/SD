@@ -1,9 +1,13 @@
 import { configureStore } from '@reduxjs/toolkit'
 import { rootReducer } from './slices'
 
-export const store = configureStore({
-  reducer: rootReducer,
-})
+export type RootState = ReturnType<typeof rootReducer>
 
-export type RootState = ReturnType<typeof store.getState>
-export type AppDispatch = typeof store.dispatch
+export const createStore = (preloadedState?: Partial<RootState>) =>
+  configureStore({
+    reducer: rootReducer,
+    preloadedState: preloadedState as RootState,
+  })
+
+export type Store = ReturnType<typeof createStore>
+export type AppDispatch = ReturnType<typeof createStore>['dispatch']

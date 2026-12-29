@@ -5,118 +5,101 @@ import {
   ChangeClient,
   AvatarClientProps,
 } from 'store/slices/clients/interfaces'
-import axios from 'axios'
-import { ValidationError } from 'api/interfaces'
+import { handleApiError, handleApiSuccess } from 'api/handleApi'
+import { WithMessage, WithoutMessage } from 'api/interfaces'
 
-export const getClients = createAsyncThunk(
-  'client/getClients',
-  async (_, thunkAPI) => {
-    try {
-      const { data } = await authhost.get<Clients[]>(
-        ApiEndPoints.Clients.getClients,
-      )
-      return data
-    } catch (error) {
-      if (axios.isAxiosError<ValidationError, Record<string, unknown>>(error)) {
-        return thunkAPI.rejectWithValue(
-          `Не удалось получить данные по клиентам: \n${
-            error.response?.data.message ?? error.response?.data
-          }`,
-        )
-      } else {
-        console.error(error)
-      }
+export const getClients = createAsyncThunk<
+  WithoutMessage<Clients[]>,
+  void,
+  { rejectValue: string }
+>('client/getClients', async (_, thunkAPI) => {
+  try {
+    const { data } = await authhost.get<Clients[]>(
+      ApiEndPoints.Clients.getClients,
+    )
+    return { data }
+  } catch (error) {
+    return handleApiError(
+      error,
+      'Не удалось получить данные по клиентам: ',
+      thunkAPI.rejectWithValue,
+    )
+  }
+})
+
+export const newClient = createAsyncThunk<
+  WithMessage<Clients[]>,
+  Clients,
+  { rejectValue: string }
+>('client/newClient', async (client: Clients, thunkAPI) => {
+  try {
+    const { data } = await authhost.post<Clients[]>(
+      ApiEndPoints.Clients.newClient,
+      client,
+    )
+    return {
+      data,
+      ...handleApiSuccess('Новый клиент добавлен'),
     }
-  },
-)
+  } catch (error) {
+    return handleApiError(
+      error,
+      'Не удалось создать нового клиента: ',
+      thunkAPI.rejectWithValue,
+    )
+  }
+})
 
-export const newClient = createAsyncThunk(
-  'client/newClient',
-  async (client: Clients, thunkAPI) => {
-    try {
-      const { data } = await authhost.post(
-        ApiEndPoints.Clients.newClient,
-        client,
-      )
-      return {
-        data,
-        message: {
-          text: 'Новый клиент добавлен',
-          type: 'success',
-        },
-      }
-    } catch (error) {
-      if (axios.isAxiosError<ValidationError, Record<string, unknown>>(error)) {
-        return thunkAPI.rejectWithValue(
-          `Не удалось создать нового клиента: \n${
-            error.response?.data.message ?? error.response?.data
-          }`,
-        )
-      } else {
-        console.error(error)
-      }
-    }
-  },
-)
-
-export const deleteClient = createAsyncThunk(
-  'client/deleteClient',
-  async (selectedClients: string[], thunkAPI) => {
-    try {
-      const { data } = await authhost.post(ApiEndPoints.Clients.deleteClient, {
+export const deleteClient = createAsyncThunk<
+  WithMessage<Clients[]>,
+  string[],
+  { rejectValue: string }
+>('client/deleteClient', async (selectedClients: string[], thunkAPI) => {
+  try {
+    const { data } = await authhost.post<Clients[]>(
+      ApiEndPoints.Clients.deleteClient,
+      {
         selectedClients,
-      })
-      return {
-        data,
-        message: {
-          text: 'Клиенты удалены',
-          type: 'success',
-        },
-      }
-    } catch (error) {
-      if (axios.isAxiosError<ValidationError, Record<string, unknown>>(error)) {
-        return thunkAPI.rejectWithValue(
-          `Не удалось удалить клиентов: \n${
-            error.response?.data.message ?? error.response?.data
-          }`,
-        )
-      } else {
-        console.error(error)
-      }
+      },
+    )
+    return {
+      data,
+      ...handleApiSuccess('Клиенты удалены!'),
     }
-  },
-)
+  } catch (error) {
+    return handleApiError(
+      error,
+      'Не удалось удалить клиентов: ',
+      thunkAPI.rejectWithValue,
+    )
+  }
+})
 
-export const changeClient = createAsyncThunk(
-  'client/changeClient',
-  async (_data: ChangeClient, thunkAPI) => {
-    try {
-      const { data } = await authhost.post(
-        ApiEndPoints.Clients.changeClient,
-        _data,
-      )
-      return {
-        data,
-        message: {
-          text: 'Клиент изменен!',
-          type: 'success',
-        },
-      }
-    } catch (error) {
-      if (axios.isAxiosError<ValidationError, Record<string, unknown>>(error)) {
-        return thunkAPI.rejectWithValue(
-          `Не удалось изменить клиента: \n${
-            error.response?.data.message ?? error.response?.data
-          }`,
-        )
-      } else {
-        console.error(error)
-      }
-    }
-  },
-)
+export const changeClient = createAsyncThunk<
+  WithMessage<Clients[]>,
+  ChangeClient,
+  { rejectValue: string }
+>('client/changeClient', async (_data: ChangeClient, thunkAPI) => {
+  try {
+    const { data } = await authhost.post<Clients[]>(
+      ApiEndPoints.Clients.changeClient,
+      _data,
+    )
+    return { data, ...handleApiSuccess('Клиент изменен!') }
+  } catch (error) {
+    return handleApiError(
+      error,
+      'Не удалось изменить клиента: ',
+      thunkAPI.rejectWithValue,
+    )
+  }
+})
 
-export const changeClientAvatar = createAsyncThunk(
+export const changeClientAvatar = createAsyncThunk<
+  WithMessage<Clients[]>,
+  AvatarClientProps,
+  { rejectValue: string }
+>(
   'client/changeClientAvatar',
   async (
     { id_avatarClientFiles, selectedFile, id }: AvatarClientProps,
@@ -128,56 +111,40 @@ export const changeClientAvatar = createAsyncThunk(
       formData.append('id', id)
       formData.append('fileName', selectedFile?.info?.name as string)
       formData.append('id_avatarClientFiles', id_avatarClientFiles)
-      const { data } = await authFileHost.post(
+      const { data } = await authFileHost.post<Clients[]>(
         ApiEndPoints.Files.uploadClientAvatars,
         formData,
       )
       return {
         data,
-        message: {
-          text: 'Новая аватарка клиента успешно сохранена!',
-          type: 'success',
-        },
+        ...handleApiSuccess('Новая аватарка клиента успешно сохранена'),
       }
     } catch (error) {
-      if (axios.isAxiosError<ValidationError, Record<string, unknown>>(error)) {
-        return thunkAPI.rejectWithValue(
-          `Не удалось обновить аватар клиента: \n${
-            error.response?.data.message ?? error.response?.data
-          }`,
-        )
-      } else {
-        console.error(error)
-      }
+      return handleApiError(
+        error,
+        'Не удалось обновить аватар клиента: ',
+        thunkAPI.rejectWithValue,
+      )
     }
   },
 )
 
-export const deleteClientAvatar = createAsyncThunk(
-  'client/deleteClientAvatar',
-  async (id: string, thunkAPI) => {
-    try {
-      const { data } = await authFileHost.post(
-        ApiEndPoints.Files.deleteClientAvatar,
-        { id },
-      )
-      return {
-        data,
-        message: {
-          text: 'Аватарка удалена!',
-          type: 'success',
-        },
-      }
-    } catch (error) {
-      if (axios.isAxiosError<ValidationError, Record<string, unknown>>(error)) {
-        return thunkAPI.rejectWithValue(
-          `Не удалось обновить аватар пользователя: \n${
-            error.response?.data.message ?? error.response?.data
-          }`,
-        )
-      } else {
-        console.error(error)
-      }
-    }
-  },
-)
+export const deleteClientAvatar = createAsyncThunk<
+  WithMessage<Clients[]>,
+  string,
+  { rejectValue: string }
+>('client/deleteClientAvatar', async (id: string, thunkAPI) => {
+  try {
+    const { data } = await authhost.post<Clients[]>(
+      ApiEndPoints.Files.deleteClientAvatar,
+      { id },
+    )
+    return { data, ...handleApiSuccess('Аватарка удалена!') }
+  } catch (error) {
+    return handleApiError(
+      error,
+      'Не удалось удалить аватар пользователя: ',
+      thunkAPI.rejectWithValue,
+    )
+  }
+})

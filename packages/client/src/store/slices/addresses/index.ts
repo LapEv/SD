@@ -1,5 +1,10 @@
-import { createSlice } from '@reduxjs/toolkit'
-import { Addresses, Regions, AddressesState } from './interfaces'
+import {
+  createSlice,
+  isFulfilled,
+  isPending,
+  isRejected,
+} from '@reduxjs/toolkit'
+import { AddressesState } from './interfaces'
 import {
   getAddresses,
   newAddress,
@@ -17,131 +22,62 @@ const initialState: AddressesState = {
   regions: [],
   newIDaddress: '',
   isLoadingAddress: false,
+  error: '',
 }
 
-export const addressesSlise = createSlice({
-  name: 'role',
+const addressesThunks = [
+  getAddresses,
+  newAddress,
+  deleteAddress,
+  changeAddress,
+] as const
+
+const regionsThunks = [
+  getRegions,
+  newRegion,
+  deleteRegion,
+  changeRegion,
+] as const
+
+const allAddressesThunks = [
+  ...addressesThunks,
+  ...regionsThunks,
+  newAddressForObject,
+] as const
+
+export const addressesSlice = createSlice({
+  name: 'addresses',
   initialState,
   reducers: {
-    addAddress(state, action) {
-      state.addresses.push(action.payload)
-    },
     clearNewIDAddress(state) {
       state.newIDaddress = ''
     },
   },
   extraReducers: builder => {
-    builder.addCase(getAddresses.fulfilled, (state, { payload }) => {
-      state.isLoadingAddress = false
-      state.error = ''
-      state.addresses = payload as Addresses[]
-    })
-    builder.addCase(getAddresses.pending, state => {
-      state.isLoadingAddress = true
-    })
-    builder.addCase(getAddresses.rejected, (state, { payload }) => {
-      state.isLoadingAddress = false
-      state.error = payload as string
-    })
-    builder.addCase(newAddress.fulfilled, (state, { payload }) => {
-      state.isLoadingAddress = false
-      state.error = ''
-      state.addresses = payload?.data as Addresses[]
-    })
-    builder.addCase(newAddress.pending, state => {
-      state.isLoadingAddress = true
-    })
-    builder.addCase(newAddress.rejected, (state, { payload }) => {
-      state.isLoadingAddress = false
-      state.error = payload as string
-    })
     builder.addCase(newAddressForObject.fulfilled, (state, { payload }) => {
-      state.isLoadingAddress = false
-      state.error = ''
-      state.addresses = [...state.addresses, payload?.data] as Addresses[]
-      state.newIDaddress = payload?.data.id
+      state.addresses = [...state.addresses, payload.data]
+      state.newIDaddress = payload.data.id
     })
-    builder.addCase(newAddressForObject.pending, state => {
-      state.isLoadingAddress = true
-    })
-    builder.addCase(newAddressForObject.rejected, (state, { payload }) => {
-      state.isLoadingAddress = false
-      state.error = payload as string
-    })
-    builder.addCase(deleteAddress.fulfilled, (state, { payload }) => {
-      state.isLoadingAddress = false
-      state.error = ''
-      state.addresses = payload?.data as Addresses[]
-    })
-    builder.addCase(deleteAddress.pending, state => {
-      state.isLoadingAddress = true
-    })
-    builder.addCase(deleteAddress.rejected, (state, { payload }) => {
-      state.isLoadingAddress = false
-      state.error = payload as string
-    })
-    builder.addCase(changeAddress.fulfilled, (state, { payload }) => {
-      state.isLoadingAddress = false
-      state.error = ''
-      state.addresses = payload?.data as Addresses[]
-    })
-    builder.addCase(changeAddress.pending, state => {
-      state.isLoadingAddress = true
-    })
-    builder.addCase(changeAddress.rejected, (state, { payload }) => {
-      state.isLoadingAddress = false
-      state.error = payload as string
-    })
-    builder.addCase(getRegions.fulfilled, (state, { payload }) => {
-      state.isLoadingAddress = false
-      state.error = ''
-      state.regions = payload as Regions[]
-    })
-    builder.addCase(getRegions.pending, state => {
-      state.isLoadingAddress = true
-    })
-    builder.addCase(getRegions.rejected, (state, { payload }) => {
-      state.isLoadingAddress = false
-      state.error = payload as string
-    })
-    builder.addCase(newRegion.fulfilled, (state, { payload }) => {
-      state.isLoadingAddress = false
-      state.error = ''
-      state.regions = payload?.data as Regions[]
-    })
-    builder.addCase(newRegion.pending, state => {
-      state.isLoadingAddress = true
-    })
-    builder.addCase(newRegion.rejected, (state, { payload }) => {
-      state.isLoadingAddress = false
-      state.error = payload as string
-    })
-    builder.addCase(deleteRegion.fulfilled, (state, { payload }) => {
-      state.isLoadingAddress = false
-      state.error = ''
-      state.regions = payload?.data as Regions[]
-    })
-    builder.addCase(deleteRegion.pending, state => {
-      state.isLoadingAddress = true
-    })
-    builder.addCase(deleteRegion.rejected, (state, { payload }) => {
-      state.isLoadingAddress = false
-      state.error = payload as string
-    })
-    builder.addCase(changeRegion.fulfilled, (state, { payload }) => {
-      state.isLoadingAddress = false
-      state.error = ''
-      state.regions = payload?.data as Regions[]
-    })
-    builder.addCase(changeRegion.pending, state => {
-      state.isLoadingAddress = true
-    })
-    builder.addCase(changeRegion.rejected, (state, { payload }) => {
-      state.isLoadingAddress = false
-      state.error = payload as string
-    })
+    builder
+      .addMatcher(isFulfilled(...addressesThunks), (state, { payload }) => {
+        state.addresses = payload.data
+      })
+      .addMatcher(isFulfilled(...regionsThunks), (state, { payload }) => {
+        state.regions = payload.data
+      })
+      .addMatcher(isFulfilled(...allAddressesThunks), state => {
+        state.isLoadingAddress = false
+        state.error = ''
+      })
+      .addMatcher(isPending(...allAddressesThunks), state => {
+        state.isLoadingAddress = true
+      })
+      .addMatcher(isRejected(...allAddressesThunks), (state, { payload }) => {
+        state.isLoadingAddress = false
+        state.error = payload ?? ''
+      })
   },
 })
 
-export const addressesReducer = addressesSlise.reducer
-export const { addAddress, clearNewIDAddress } = addressesSlise.actions
+export const addressesReducer = addressesSlice.reducer
+export const { clearNewIDAddress } = addressesSlice.actions

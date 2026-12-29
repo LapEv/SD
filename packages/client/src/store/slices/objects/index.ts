@@ -1,5 +1,11 @@
-import { createSlice } from '@reduxjs/toolkit'
-import { Objects, ObjectsState } from './interfaces'
+import {
+  createSlice,
+  isFulfilled,
+  isPending,
+  isRejected,
+  PayloadAction,
+} from '@reduxjs/toolkit'
+import { ObjectsState } from './interfaces'
 import {
   changeObject,
   deleteObjects,
@@ -11,67 +17,40 @@ const initialState: ObjectsState = {
   objects: [],
   activeObject: '',
   isLoadingObjects: false,
+  error: '',
 }
 
-export const objectsSlise = createSlice({
+const objectsThunks = [
+  changeObject,
+  deleteObjects,
+  getObjects,
+  newObject,
+] as const
+
+export const objectsSlice = createSlice({
   name: 'objects',
   initialState,
   reducers: {
-    setActiveObject(state, action) {
-      state.activeObject = action.payload
+    setActiveObject(state, { payload }: PayloadAction<string>) {
+      state.activeObject = payload
     },
   },
   extraReducers: builder => {
-    builder.addCase(getObjects.fulfilled, (state, { payload }) => {
-      state.isLoadingObjects = false
-      state.error = ''
-      state.objects = payload as Objects[]
-    })
-    builder.addCase(getObjects.pending, state => {
-      state.isLoadingObjects = true
-    })
-    builder.addCase(getObjects.rejected, (state, { payload }) => {
-      state.isLoadingObjects = false
-      state.error = payload as string
-    })
-    builder.addCase(newObject.fulfilled, (state, { payload }) => {
-      state.isLoadingObjects = false
-      state.error = ''
-      state.objects = payload?.data as Objects[]
-    })
-    builder.addCase(newObject.pending, state => {
-      state.isLoadingObjects = true
-    })
-    builder.addCase(newObject.rejected, (state, { payload }) => {
-      state.isLoadingObjects = false
-      state.error = payload as string
-    })
-    builder.addCase(deleteObjects.fulfilled, (state, { payload }) => {
-      state.isLoadingObjects = false
-      state.error = ''
-      state.objects = payload?.data as Objects[]
-    })
-    builder.addCase(deleteObjects.pending, state => {
-      state.isLoadingObjects = true
-    })
-    builder.addCase(deleteObjects.rejected, (state, { payload }) => {
-      state.isLoadingObjects = false
-      state.error = payload as string
-    })
-    builder.addCase(changeObject.fulfilled, (state, { payload }) => {
-      state.isLoadingObjects = false
-      state.error = ''
-      state.objects = payload?.data as Objects[]
-    })
-    builder.addCase(changeObject.pending, state => {
-      state.isLoadingObjects = true
-    })
-    builder.addCase(changeObject.rejected, (state, { payload }) => {
-      state.isLoadingObjects = false
-      state.error = payload as string
-    })
+    builder
+      .addMatcher(isFulfilled(...objectsThunks), (state, { payload }) => {
+        state.objects = payload.data
+        state.isLoadingObjects = false
+        state.error = ''
+      })
+      .addMatcher(isPending(...objectsThunks), state => {
+        state.isLoadingObjects = true
+      })
+      .addMatcher(isRejected(...objectsThunks), (state, { payload }) => {
+        state.isLoadingObjects = false
+        state.error = payload ?? ''
+      })
   },
 })
 
-export const objectsReducer = objectsSlise.reducer
-export const { setActiveObject } = objectsSlise.actions
+export const objectsReducer = objectsSlice.reducer
+export const { setActiveObject } = objectsSlice.actions

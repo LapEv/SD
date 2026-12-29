@@ -11,7 +11,7 @@ import {
   MuiDiv,
 } from 'components/index.components'
 import { useRoles, useFilteredData } from 'hooks/index.hooks'
-import { Roles } from 'storeRoles/interfaces'
+import { Roles } from 'store/slices/roles/interfaces'
 
 export const DeleteRole = memo(
   React.forwardRef<unknown, ChooseModalProps>(

@@ -14,15 +14,15 @@ import {
   changeAddress,
   changeRegion,
 } from 'api/index.api'
-import { addAddress, clearNewIDAddress } from 'store/slices/addresses'
+import { clearNewIDAddress } from 'store/slices/addresses'
+import { useMemo } from 'react'
 
 export function useAddresses(): [AddressesState, AddressesActions] {
   const addresses = useSelector((state: RootState) => state.addresses)
   const dispatch = useAppDispatch()
 
-  return [
-    addresses,
-    {
+  const actions = useMemo<AddressesActions>(
+    () => ({
       getAddresses() {
         dispatch(getAddresses())
       },
@@ -50,12 +50,11 @@ export function useAddresses(): [AddressesState, AddressesActions] {
       changeRegion(newRegion, id) {
         dispatch(changeRegion({ newRegion, id }))
       },
-      addAddress(address) {
-        dispatch(addAddress(address))
-      },
       clearNewIDAddress() {
         dispatch(clearNewIDAddress())
       },
-    },
-  ]
+    }),
+    [dispatch],
+  )
+  return [addresses, actions]
 }

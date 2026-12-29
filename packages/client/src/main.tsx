@@ -1,36 +1,28 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { Provider } from 'react-redux'
-import { store } from 'store/index.store'
+import { createStore } from 'store/index.store'
 import ThemeWrapper from 'themes/ThemeWrapper'
 import './index.css'
 import { BrowserRouter } from 'react-router-dom'
 import { CacheProvider } from '@emotion/react'
 import createCache from '@emotion/cache'
+import { setStoreDispatch } from 'store/storeRef'
+import { registerAuthInterceptor } from 'api/authInterceptor'
 
-// const startServiceWorker = () => {
-//   if ('serviceWorker' in navigator) {
-//     window.addEventListener('load', () => {
-//       navigator.serviceWorker
-//         .register('../sw.js')
-//         .then(registration => {
-//           console.log(
-//             'ServiceWorker registration successful with scope: ',
-//             registration.scope,
-//           )
-//         })
-//         .catch((error: string) => {
-//           console.error('ServiceWorker registration failed: ', error)
-//         })
-//     })
-//   }
-// }
+const cache = createCache({ key: 'customsd' })
 
-// if (process.env.NODE_ENV === 'production') {
-//   startServiceWorker()
-// }
+const preloaded = (
+  window as unknown as {
+    __PRELOADED_STATE__?: Parameters<typeof createStore>[0]
+  }
+).__PRELOADED_STATE__
+delete (window as unknown as { __PRELOADED_STATE__?: unknown })
+  .__PRELOADED_STATE__
 
-const cache = createCache({ key: 'custom' })
+const store = createStore(preloaded)
+setStoreDispatch(store.dispatch)
+registerAuthInterceptor()
 
 export const App = () => (
   <React.StrictMode>
@@ -43,4 +35,5 @@ export const App = () => (
     </CacheProvider>
   </React.StrictMode>
 )
+
 ReactDOM.hydrateRoot(document.getElementById('root') as HTMLElement, <App />)

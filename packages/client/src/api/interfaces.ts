@@ -7,3 +7,12 @@ export interface IToken {
   token: string
   id: string
 }
+
+export interface WithMessage<T> {
+  data: T
+  message: { text: string; type: string }
+}
+
+export interface WithoutMessage<T> {
+  data: T
+}

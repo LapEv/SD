@@ -1,5 +1,5 @@
 export interface Addresses {
-  id?: string
+  id: string
   address: string
   coordinates: string
   id_region: string
@@ -33,12 +33,12 @@ export type AddressesState = {
   error?: string
 }
 
-export interface СhangeAddress {
+export interface ChangeAddress {
   newAddress: Addresses
   id: string
 }
 
-export interface СhangeRegion {
+export interface ChangeRegion {
   newRegion: Regions
   id: string
 }

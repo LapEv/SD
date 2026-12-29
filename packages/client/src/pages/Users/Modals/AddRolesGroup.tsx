@@ -16,7 +16,7 @@ import {
 } from 'components/index.components'
 import { ChooseModalProps, AddValuesProps } from './interfaces'
 import { MapRolesGroupInputFields } from '../data'
-import { NewRolesGroup, Roles } from 'storeRoles/interfaces'
+import { NewRolesGroup, Roles } from 'store/slices/roles/interfaces'
 import { useFilteredData, useRoles } from 'hooks/index.hooks'
 
 export const AddRolesGroup = memo(

@@ -10,14 +10,14 @@ import {
 } from 'api/index.api'
 import { setActiveObject } from 'store/slices/objects'
 import { ObjectsState } from 'store/slices/objects/interfaces'
+import { useMemo } from 'react'
 
 export function useObjects(): [ObjectsState, ObjectsActions] {
   const objects = useSelector((state: RootState) => state.objects)
   const dispatch = useAppDispatch()
 
-  return [
-    objects,
-    {
+  const actions = useMemo<ObjectsActions>(
+    () => ({
       getObjects() {
         dispatch(getObjects())
       },
@@ -33,6 +33,8 @@ export function useObjects(): [ObjectsState, ObjectsActions] {
       setActiveObject(id) {
         dispatch(setActiveObject(id))
       },
-    },
-  ]
+    }),
+    [dispatch],
+  )
+  return [objects, actions]
 }

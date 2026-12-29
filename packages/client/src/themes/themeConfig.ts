@@ -1,7 +1,7 @@
 import { Theme, ThemeOptions } from '@mui/material/styles'
 import { red } from '@mui/material/colors'
 import { PaletteMode } from '@mui/material'
-import { IColorTheme } from 'storeAuth/interfaces'
+import { IColorTheme } from 'store/slices/auth/interfaces'
 import { TableINCState } from 'store/slices/tableINC/interfaces'
 
 export const ThemeMode = {

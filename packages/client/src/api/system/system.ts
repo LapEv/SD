@@ -1,114 +1,92 @@
 import { createAsyncThunk } from '@reduxjs/toolkit'
 import { authhost, ApiEndPoints } from 'api/config'
-import axios from 'axios'
 import { ChangePasswordProps, ISystem } from 'store/slices/system/interfaces'
-import { ValidationError } from 'api/interfaces'
+import { handleApiError, handleApiSuccess, SuccessPayload } from 'api/handleApi'
+import { WithMessage } from 'api/interfaces'
 
-export const getSystem = createAsyncThunk(
-  'system/getSystem',
-  async (_, thunkAPI) => {
-    try {
-      const { data } = await authhost.get<ISystem[]>(
-        ApiEndPoints.System.getSystem,
-      )
-      return data[0]
-    } catch (error) {
-      if (axios.isAxiosError<ValidationError, Record<string, unknown>>(error)) {
-        return thunkAPI.rejectWithValue(
-          `Не удалось получить параметры системы: \n${
-            error.response?.data.message ?? error.response?.data
-          }`,
-        )
-      } else {
-        console.error(error)
-      }
+export const getSystem = createAsyncThunk<
+  ISystem,
+  void,
+  { rejectValue: string }
+>('system/getSystem', async (_, thunkAPI) => {
+  try {
+    const { data } = await authhost.get<ISystem[]>(
+      ApiEndPoints.System.getSystem,
+    )
+    return data[0] ?? null
+  } catch (error) {
+    return handleApiError(
+      error,
+      'Не удалось получить параметры системы: ',
+      thunkAPI.rejectWithValue,
+    )
+  }
+})
+
+export const setSystem = createAsyncThunk<
+  WithMessage<ISystem>,
+  ISystem,
+  { rejectValue: string }
+>('system/setSystem', async (system: ISystem, thunkAPI) => {
+  try {
+    const { data } = await authhost.post<ISystem>(
+      ApiEndPoints.System.setSystem,
+      system,
+    )
+    return {
+      data,
+      ...handleApiSuccess('Параметры системы изменены'),
     }
-  },
-)
+  } catch (error) {
+    return handleApiError(
+      error,
+      'Не удалось сохранить параметры системы: ',
+      thunkAPI.rejectWithValue,
+    )
+  }
+})
 
-export const setSystem = createAsyncThunk(
-  'system/setSystem',
-  async (system: ISystem, thunkAPI) => {
-    try {
-      const { data } = await authhost.post<ISystem>(
-        ApiEndPoints.System.setSystem,
-        system,
-      )
-      return {
-        data,
-        message: {
-          text: 'Параметры системы изменены!',
-          type: 'success',
-        },
-      }
-    } catch (error) {
-      if (axios.isAxiosError<ValidationError, Record<string, unknown>>(error)) {
-        return thunkAPI.rejectWithValue(
-          `Не удалось добавить новые параметры системы: \n${
-            error.response?.data.message ?? error.response?.data
-          }`,
-        )
-      } else {
-        console.error(error)
-      }
-    }
-  },
-)
-
-export const changePasswordSystem = createAsyncThunk(
+export const changePasswordSystem = createAsyncThunk<
+  SuccessPayload,
+  ChangePasswordProps,
+  { rejectValue: string }
+>(
   'system/changePasswordSystem',
   async (value: ChangePasswordProps, thunkAPI) => {
     try {
-      const { data } = await authhost.post(
-        ApiEndPoints.System.changePasswordSystem,
-        value,
-      )
+      await authhost.post(ApiEndPoints.System.changePasswordSystem, value)
       return {
-        data,
-        message: {
-          text: 'Пароль успешно изменен!',
-          type: 'success',
-        },
+        ...handleApiSuccess('Пароль успешно изменен'),
       }
     } catch (error) {
-      if (axios.isAxiosError<ValidationError, Record<string, unknown>>(error)) {
-        return thunkAPI.rejectWithValue(
-          `Не удалось изменить пароль: \n${
-            error.response?.data.message ?? error.response?.data
-          }`,
-        )
-      } else {
-        console.error(error)
-      }
+      return handleApiError(
+        error,
+        'Не удалось изменить пароль: ',
+        thunkAPI.rejectWithValue,
+      )
     }
   },
 )
 
-export const generatePassword = createAsyncThunk(
-  'system/generatePassword',
-  async (length: number, thunkAPI) => {
-    try {
-      const { data } = await authhost.post(
-        ApiEndPoints.System.generatePassword,
-        { length },
-      )
-      return {
-        data,
-        message: {
-          text: 'Пароль успешно сгенерирован!',
-          type: 'success',
-        },
-      }
-    } catch (error) {
-      if (axios.isAxiosError<ValidationError, Record<string, unknown>>(error)) {
-        return thunkAPI.rejectWithValue(
-          `Не удалось сгенерировать пароль: \n${
-            error.response?.data.message ?? error.response?.data
-          }`,
-        )
-      } else {
-        console.error(error)
-      }
+export const generatePassword = createAsyncThunk<
+  WithMessage<string>,
+  number,
+  { rejectValue: string }
+>('system/generatePassword', async (length: number, thunkAPI) => {
+  try {
+    const { data } = await authhost.post<string>(
+      ApiEndPoints.System.generatePassword,
+      { length },
+    )
+    return {
+      data,
+      ...handleApiSuccess('Пароль успешно сгенерирован'),
     }
-  },
-)
+  } catch (error) {
+    return handleApiError(
+      error,
+      'Не удалось сгенерировать пароль: ',
+      thunkAPI.rejectWithValue,
+    )
+  }
+})

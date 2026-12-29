@@ -1,4 +1,4 @@
-import { UserForINC } from 'storeAuth/interfaces'
+import { UserForINC } from 'store/slices/auth/interfaces'
 import { Clients } from '../clients/interfaces'
 import { ContractsForINC } from '../contracts/interfaces'
 import { ObjectsForINC } from '../objects/interfaces'
@@ -71,7 +71,7 @@ export interface INC {
   Files?: FilesData[] | undefined
   files: FilesData[] | undefined
   legalName: string
-  overdue: string
+  overdue: boolean
   commentCloseCheck: string
   commentClose: string
   rating: string
@@ -190,7 +190,7 @@ export interface AnswerGetINC {
     model: string[]
     executor: string[]
     responsible: string[]
-    overdue: string[]
+    overdue: boolean[]
     sla: string[]
   }
 }
@@ -225,7 +225,7 @@ export interface AnswerGetINCs {
       model: string[]
       executor: string[]
       responsible: string[]
-      overdue: string[]
+      overdue: boolean[]
       sla: string[]
     }
   }
@@ -247,7 +247,7 @@ export interface AnswerINCsData {
       model: string[]
       executor: string[]
       responsible: string[]
-      overdue: string[]
+      overdue: boolean[]
       sla: string[]
     }
   }
@@ -276,14 +276,12 @@ export interface AnswerTypesCompletedWork {
 
 export type INCState = {
   incidents: INC[]
-  filtered: INC[]
-  filteredLength: number
   incStatuses: INCStatuses[]
   typesOfWork: TypesOfWork[]
   typesCompletedWork: TypesCompletedWork[]
   isLoadingINC: boolean
   error?: string
-  oldINC?: INC
+  oldINCById: Record<string, INC>
 }
 
 export interface ChangeINCStatuses {
@@ -301,8 +299,18 @@ export interface ChangeTypesCompletedWork {
   id?: string
 }
 
-export interface GetINCsByParams {}
-
+export interface GetINCsByParams {
+  limit: number
+  nameSort: string
+  direction: string
+  page: number
+  filterOptions?: (
+    | {
+        [x: string]: string
+      }[]
+    | undefined
+  )[]
+}
 export type Order = 'asc' | 'desc'
 
 export interface ChangeExecutor {
@@ -329,7 +337,7 @@ export interface ChangeStatus {
   id_incStatus: string
   incident?: string
   status: string
-  // userID: string
+  authorId: string
   timeSLA?: string
   id_incUser?: string
   userAccepted?: string
@@ -337,15 +345,15 @@ export interface ChangeStatus {
   responsible?: string
   timeRegistration?: string
   timeInWork?: string
-  log?: IINCLogs
+  log: IINCLogs
   typeCompletedWork?: string
-  id_typeCompletedWork?: string | null
+  id_typeCompletedWork?: string
   commentCloseCheck?: string
-  timeDone?: string | null
-  id_incDone?: string | null
+  timeDone?: string
+  id_incDone?: string
   userDone?: string
-  timeCloseCheck?: string | null
-  id_incClosingCheck?: string | null
+  timeCloseCheck?: string
+  id_incClosingCheck?: string
   userClosingCheck?: string
   act?: string[]
   spaceParts?: string[]
@@ -363,18 +371,25 @@ export interface ChangeINC {
   editINC: INCEdit
   endDate: Date
   logs: ChangeLogsEditINC[]
+  authorId: string
 }
 
 export interface ChangeINCAddFiles {
   endDate: Date | number
   logs: ChangeLogsEditINC[]
   id: string
+  authorId: string
 }
 
 export interface IINCLogs {
   User: {
     id: string
+    username: string
+    firstName: string
+    lastName: string
+    middleName: string
     shortName: string
+    active: boolean
   }
   log: {
     id_incLog: string

@@ -15,7 +15,9 @@ import { appReducer } from './app'
 import { systemReducer } from './system'
 import { engineerReducer } from './engineer'
 
-export const rootReducer = {
+import { combineReducers, type Reducer } from 'redux'
+
+const combined = combineReducers({
   auth: authReducer,
   roles: rolesReducer,
   structure: structureReducer,
@@ -32,4 +34,6 @@ export const rootReducer = {
   app: appReducer,
   system: systemReducer,
   engineer: engineerReducer,
-}
+})
+export type RootState = ReturnType<typeof combined>
+export const rootReducer: Reducer<RootState> = combined

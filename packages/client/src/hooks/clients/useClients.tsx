@@ -23,14 +23,14 @@ import {
   setClientAvatar,
 } from 'store/slices/clients'
 import { changeContact, newContact } from 'api/clients/contacts'
+import { useMemo } from 'react'
 
 export function useClients(): [ClientsState, ClientsActions] {
   const clients = useSelector((state: RootState) => state.clients)
   const dispatch = useAppDispatch()
 
-  return [
-    clients,
-    {
+  const actions = useMemo<ClientsActions>(
+    () => ({
       getClientGroups() {
         dispatch(getClientGroups())
       },
@@ -82,6 +82,8 @@ export function useClients(): [ClientsState, ClientsActions] {
       deleteClientAvatar(id) {
         dispatch(deleteClientAvatar(id))
       },
-    },
-  ]
+    }),
+    [dispatch],
+  )
+  return [clients, actions]
 }

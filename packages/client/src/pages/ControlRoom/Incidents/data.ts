@@ -5,7 +5,7 @@ import {
   NoRequiredValidation,
   phoneValidationNewINC,
 } from 'utils/validatorRules'
-import { INC_HeadCell, IOperator, methodsReuqest, Settings } from './interfaces'
+import { INC_HeadCell, IOperator, Settings } from './interfaces'
 import { IColumnOptions } from 'store/slices/tableINC/interfaces'
 
 // export const colorIndicator = {
@@ -1282,57 +1282,6 @@ export const emptyStatus = {
   },
   commentCloseCheck: '',
   spaceParts: [],
-}
-
-export const emptyINC = {
-  id: '',
-  edit: '',
-  indicator: '',
-  numberINC: 0,
-  incident: '',
-  clientINC: '',
-  status: '',
-  client: '',
-  contract: '',
-  sla: '',
-  typeOfWork: '',
-  object: '',
-  address: '',
-  coordinates: '',
-  region: '',
-  userAccepted: '',
-  equipment: '',
-  model: '',
-  typicalMalfunction: '',
-  timeRegistration: '',
-  timeInWork: '',
-  timeSLA: '',
-  timeDone: '',
-  timeCloseCheck: '',
-  timeClose: '',
-  executor: '',
-  responsible: '',
-  applicant: '',
-  applicantContacts: '',
-  userDone: '',
-  userClosingCheck: '',
-  userClosing: '',
-  description: '',
-  comment: '',
-  report: '',
-  spaceParts: [''],
-  act: [''],
-  active: false,
-  typeCompletedWork: '',
-  legalName: '',
-  overdue: '',
-  commentCloseCheck: '',
-  commentClose: '',
-  rating: '',
-  parentalIncident: '',
-  relatedIncident: '',
-  methodsReuqest: methodsReuqest.manually,
-  files: [],
 }
 
 export const logs = {

@@ -24,14 +24,14 @@ import {
   setModal,
   setToCloud,
 } from 'store/slices/tableINC'
+import { useMemo } from 'react'
 
 export function useTableINC(): [TableINCState, TableINCActions] {
   const tableINC = useSelector((state: RootState) => state.tableINC)
   const dispatch = useAppDispatch()
 
-  return [
-    tableINC,
-    {
+  const actions = useMemo<TableINCActions>(
+    () => ({
       setSettings(data) {
         dispatch(setSettings(data))
       },
@@ -89,6 +89,8 @@ export function useTableINC(): [TableINCState, TableINCActions] {
       setToCloud(data) {
         dispatch(setToCloud(data))
       },
-    },
-  ]
+    }),
+    [dispatch],
+  )
+  return [tableINC, actions]
 }

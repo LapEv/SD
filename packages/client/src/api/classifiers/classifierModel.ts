@@ -1,36 +1,39 @@
 import { createAsyncThunk } from '@reduxjs/toolkit'
 import { authhost, ApiEndPoints } from 'api/config'
+import { handleApiError, handleApiSuccess } from 'api/handleApi'
+import { WithMessage, WithoutMessage } from 'api/interfaces'
 import {
   ClassifierModels,
   ChangeClassifierModel,
   ChangeModelsInTypicalMalfunction,
+  ClassifierEquipment,
+  TypicalMalfunctions,
 } from 'store/slices/classifier/interfaces'
-import axios from 'axios'
-import { ValidationError } from 'api/interfaces'
 
-export const getClassifierModels = createAsyncThunk(
-  'classifier/getClassifierModels',
-  async (_, thunkAPI) => {
-    try {
-      const { data } = await authhost.get<ClassifierModels[]>(
-        ApiEndPoints.Classifier.getClassifierModels,
-      )
-      return data
-    } catch (error) {
-      if (axios.isAxiosError<ValidationError, Record<string, unknown>>(error)) {
-        return thunkAPI.rejectWithValue(
-          `Не удалось получить данные по списку моделей: \n${
-            error.response?.data.message ?? error.response?.data
-          }`,
-        )
-      } else {
-        console.error(error)
-      }
-    }
-  },
-)
+export const getClassifierModels = createAsyncThunk<
+  WithoutMessage<ClassifierModels[]>,
+  void,
+  { rejectValue: string }
+>('classifier/getClassifierModels', async (_, thunkAPI) => {
+  try {
+    const { data } = await authhost.get<ClassifierModels[]>(
+      ApiEndPoints.Classifier.getClassifierModels,
+    )
+    return { data }
+  } catch (error) {
+    return handleApiError(
+      error,
+      'Не удалось получить данные по списку моделей: ',
+      thunkAPI.rejectWithValue,
+    )
+  }
+})
 
-export const getClassifierModelsById = createAsyncThunk(
+export const getClassifierModelsById = createAsyncThunk<
+  WithoutMessage<ClassifierModels[]>,
+  string,
+  { rejectValue: string }
+>(
   'classifier/getClassifierModelsById',
   async (id_equipment: string, thunkAPI) => {
     try {
@@ -38,22 +41,22 @@ export const getClassifierModelsById = createAsyncThunk(
         ApiEndPoints.Classifier.getClassifierModelsById,
         { id_equipment },
       )
-      return data
+      return { data }
     } catch (error) {
-      if (axios.isAxiosError<ValidationError, Record<string, unknown>>(error)) {
-        return thunkAPI.rejectWithValue(
-          `Не удалось получить данные по списку моделей: \n${
-            error.response?.data.message ?? error.response?.data
-          }`,
-        )
-      } else {
-        console.error(error)
-      }
+      return handleApiError(
+        error,
+        'Не удалось получить данные по списку моделей: ',
+        thunkAPI.rejectWithValue,
+      )
     }
   },
 )
 
-export const newClassifierModel = createAsyncThunk(
+export const newClassifierModel = createAsyncThunk<
+  WithMessage<ClassifierEquipment[]>,
+  ClassifierModels,
+  { rejectValue: string }
+>(
   'classifier/newClassifierModel',
   async (model: ClassifierModels, thunkAPI) => {
     try {
@@ -63,26 +66,23 @@ export const newClassifierModel = createAsyncThunk(
       )
       return {
         data,
-        message: {
-          text: 'Новый модель добавлена',
-          type: 'success',
-        },
+        ...handleApiSuccess('Новая модель добавлена'),
       }
     } catch (error) {
-      if (axios.isAxiosError<ValidationError, Record<string, unknown>>(error)) {
-        return thunkAPI.rejectWithValue(
-          `Не удалось создать новую модель: \n${
-            error.response?.data.message ?? error.response?.data
-          }`,
-        )
-      } else {
-        console.error(error)
-      }
+      return handleApiError(
+        error,
+        'Не удалось создать новую модель: ',
+        thunkAPI.rejectWithValue,
+      )
     }
   },
 )
 
-export const deleteClassifierModel = createAsyncThunk(
+export const deleteClassifierModel = createAsyncThunk<
+  WithMessage<ClassifierEquipment[]>,
+  string[],
+  { rejectValue: string }
+>(
   'classifier/deleteClassifierModel',
   async (selectedClassifierModels: string[], thunkAPI) => {
     try {
@@ -92,26 +92,23 @@ export const deleteClassifierModel = createAsyncThunk(
       )
       return {
         data,
-        message: {
-          text: 'Модель удалена',
-          type: 'success',
-        },
+        ...handleApiSuccess('Модель удалена!'),
       }
     } catch (error) {
-      if (axios.isAxiosError<ValidationError, Record<string, unknown>>(error)) {
-        return thunkAPI.rejectWithValue(
-          `Не удалось удалить модель: \n${
-            error.response?.data.message ?? error.response?.data
-          }`,
-        )
-      } else {
-        console.error(error)
-      }
+      return handleApiError(
+        error,
+        'Не удалось удалить модель: ',
+        thunkAPI.rejectWithValue,
+      )
     }
   },
 )
 
-export const changeClassifierModel = createAsyncThunk(
+export const changeClassifierModel = createAsyncThunk<
+  WithMessage<ClassifierEquipment[]>,
+  ChangeClassifierModel,
+  { rejectValue: string }
+>(
   'classifier/changeClassifierModel',
   async (
     { model, id, selectedTypicalMalfunctions }: ChangeClassifierModel,
@@ -124,26 +121,23 @@ export const changeClassifierModel = createAsyncThunk(
       )
       return {
         data,
-        message: {
-          text: 'Модель изменена!',
-          type: 'success',
-        },
+        ...handleApiSuccess('Модель изменена!'),
       }
     } catch (error) {
-      if (axios.isAxiosError<ValidationError, Record<string, unknown>>(error)) {
-        return thunkAPI.rejectWithValue(
-          `Не удалось изменить модель: \n${
-            error.response?.data.message ?? error.response?.data
-          }`,
-        )
-      } else {
-        console.error(error)
-      }
+      return handleApiError(
+        error,
+        'Не удалось изменить модель: ',
+        thunkAPI.rejectWithValue,
+      )
     }
   },
 )
 
-export const changeModelsInTypicalMalfunction = createAsyncThunk(
+export const changeModelsInTypicalMalfunction = createAsyncThunk<
+  WithMessage<TypicalMalfunctions[]>,
+  ChangeModelsInTypicalMalfunction,
+  { rejectValue: string }
+>(
   'classifier/changeModelsInTypicalMalfunction',
   async (
     { id_equipment, newTypicalMalfunction }: ChangeModelsInTypicalMalfunction,
@@ -156,21 +150,14 @@ export const changeModelsInTypicalMalfunction = createAsyncThunk(
       )
       return {
         data,
-        message: {
-          text: 'Модель изменена!',
-          type: 'success',
-        },
+        ...handleApiSuccess('Модель изменена!'),
       }
     } catch (error) {
-      if (axios.isAxiosError<ValidationError, Record<string, unknown>>(error)) {
-        return thunkAPI.rejectWithValue(
-          `Не удалось изменить модель: \n${
-            error.response?.data.message ?? error.response?.data
-          }`,
-        )
-      } else {
-        console.error(error)
-      }
+      return handleApiError(
+        error,
+        'Не удалось изменить модель: ',
+        thunkAPI.rejectWithValue,
+      )
     }
   },
 )

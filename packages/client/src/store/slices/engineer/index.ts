@@ -1,14 +1,19 @@
-import { createSlice } from '@reduxjs/toolkit'
+import {
+  createSlice,
+  isFulfilled,
+  isPending,
+  isRejected,
+  PayloadAction,
+} from '@reduxjs/toolkit'
 import {
   changeINCAddEngineerFiles,
-  changeStatusDoneSVR,
   getINCsByFieldEngineer,
   getINCbyID,
+  changeStatusDoneSVR,
 } from 'api/index.api'
-import { AnswerGetEngineerINC, INCEngineerState } from './interface'
-import { INC, IncidentLogsForINC } from '../incidents/interfaces'
+import { INCEngineerState, ISortEngineerStatus } from './interface'
+import { INC } from '../incidents/interfaces'
 import { SETTINGS_DEFAULT, SETTINGS_STORAGE_KEY } from 'pages/EngineerRoom/data'
-import { emptyINC } from 'pages/ControlRoom/Incidents/data'
 
 const initialState: INCEngineerState = {
   incs: [],
@@ -17,14 +22,30 @@ const initialState: INCEngineerState = {
   sortEngineerStatus: SETTINGS_DEFAULT.sortEngineerStatus,
   timeInterval: SETTINGS_DEFAULT.timeInterval,
   toCloud: false,
-  oldINC: emptyINC,
+  oldINCById: {},
+  error: '',
 }
 
+const engineerThunks = [
+  changeINCAddEngineerFiles,
+  getINCsByFieldEngineer,
+  getINCbyID,
+] as const
+
+const upsert = (incs: INC[], inc: INC) =>
+  incs.some(i => i.id === inc.id)
+    ? incs.map(i => (i.id === inc.id ? inc : i))
+    : [...incs, inc]
+
 const setLocalStorage = (state: INCEngineerState) => {
-  /* eslint-disable @typescript-eslint/no-unused-vars */
-  const { incs, isLoadingEngineerINC, toCloud, oldINC, error, ...newState } =
-    state
-  /* eslint-enable @typescript-eslint/no-unused-vars */
+  const {
+    incs: _incs,
+    isLoadingEngineerINC: _isLoadingEngineerINC,
+    toCloud: _toCloud,
+    oldINCById: _oldINCById,
+    error: _error,
+    ...newState
+  } = state
   return newState
 }
 
@@ -32,61 +53,37 @@ const createINCData = (data: INC[]) => {
   return data.map(item => {
     return {
       ...item,
-      client: item.Client?.client as string,
-      legalName: item.Client?.legalName as string,
-      contract: item.Contract?.contract as string,
-      object: item.Object?.object as string,
-      address: item.Object?.Address?.address as string,
-      coordinates: item.Object?.Address?.coordinates as string,
-      region: item.Object?.Region?.region as string,
-      sla: item.SLA?.sla as string,
-      typeOfWork: item.TypesOfWork?.typeOfWork as string,
-      typeCompletedWork: item.TypesCompletedWork?.typeCompletedWork as string,
-      userAccepted: item.User?.shortName as string,
-      userDone: item.UserDone?.shortName as string,
-      userClosingCheck: item.UserClosingCheck?.shortName as string,
-      userClosing: item.UserClosing?.shortName as string,
-      equipment: item.ClassifierEquipment?.equipment as string,
-      model: item.ClassifierModel?.model as string,
-      typicalMalfunction: item.TypicalMalfunction?.typicalMalfunction as string,
+      client: item.Client?.client ?? '',
+      legalName: item.Client?.legalName ?? '',
+      contract: item.Contract?.contract ?? '',
+      object: item.Object?.object ?? '',
+      address: item.Object?.Address?.address ?? '',
+      coordinates: item.Object?.Address?.coordinates ?? '',
+      region: item.Object?.Region?.region ?? '',
+      sla: item.SLA?.sla ?? '',
+      typeOfWork: item.TypesOfWork?.typeOfWork ?? '',
+      typeCompletedWork: item.TypesCompletedWork?.typeCompletedWork ?? '',
+      userAccepted: item.User?.shortName ?? '',
+      userDone: item.UserDone?.shortName ?? '',
+      userClosingCheck: item.UserClosingCheck?.shortName ?? '',
+      userClosing: item.UserClosing?.shortName ?? '',
+      equipment: item.ClassifierEquipment?.equipment ?? '',
+      model: item.ClassifierModel?.model ?? '',
+      typicalMalfunction: item.TypicalMalfunction?.typicalMalfunction ?? '',
       logs: item.IncidentLogs,
       files: item.Files,
-      act: item.Files?.map(item => item.name) as string[],
+      act: item.Files?.map(item => item.name) ?? [],
     }
   })
 }
 
-const createINC = (item: INC) => {
-  return {
-    ...item,
-    client: item.Client?.client as string,
-    legalName: item.Client?.legalName as string,
-    contract: item.Contract?.contract as string,
-    object: item.Object?.object as string,
-    address: item.Object?.Address?.address as string,
-    coordinates: item.Object?.Address?.coordinates as string,
-    region: item.Object?.Region?.region as string,
-    sla: item.SLA?.sla as string,
-    typeOfWork: item.TypesOfWork?.typeOfWork as string,
-    typeCompletedWork: item.TypesCompletedWork?.typeCompletedWork as string,
-    userAccepted: item.User?.shortName as string,
-    userDone: item.UserDone?.shortName as string,
-    userClosingCheck: item.UserClosingCheck?.shortName as string,
-    userClosing: item.UserClosing?.shortName as string,
-    equipment: item.ClassifierEquipment?.equipment as string,
-    model: item.ClassifierModel?.model as string,
-    typicalMalfunction: item.TypicalMalfunction?.typicalMalfunction as string,
-    logs: item.IncidentLogs,
-    files: item.Files,
-    act: item.Files?.map(item => item.name) as string[],
-  }
-}
+export const createINC = (item: INC) => createINCData([item])[0]
 
-export const engineerSlise = createSlice({
+export const engineerSlice = createSlice({
   name: 'engineer',
   initialState,
   reducers: {
-    changeFilterStatus(state, { payload }) {
+    changeFilterStatus(state, { payload }: PayloadAction<string[]>) {
       state.filterEngineerStatus = payload
       const stateForLocalStorage = setLocalStorage(state)
       localStorage.setItem(
@@ -98,7 +95,7 @@ export const engineerSlise = createSlice({
       )
       state.toCloud = true
     },
-    changeSortStatus(state, { payload }) {
+    changeSortStatus(state, { payload }: PayloadAction<ISortEngineerStatus>) {
       state.sortEngineerStatus = payload
       const stateForLocalStorage = setLocalStorage(state)
       localStorage.setItem(
@@ -110,60 +107,63 @@ export const engineerSlise = createSlice({
       )
       state.toCloud = true
     },
-    setFilterStatus(state, { payload }) {
+    setFilterStatus(state, { payload }: PayloadAction<string[]>) {
       state.filterEngineerStatus = payload
     },
-    setTimeInterval(state, action) {
-      state.timeInterval = action.payload
+    setTimeInterval(state, { payload }: PayloadAction<number>) {
+      state.timeInterval = payload
       const stateForLocalStorage = setLocalStorage(state)
       localStorage.setItem(
         SETTINGS_STORAGE_KEY,
         JSON.stringify({
           ...stateForLocalStorage,
-          timeInterval: action.payload,
+          timeInterval: payload,
         }),
       )
       state.toCloud = true
     },
-    setToCloud(state, action) {
-      state.toCloud = action.payload
+    setToCloud(state, { payload }: PayloadAction<boolean>) {
+      state.toCloud = payload
     },
     changeStatusDone(state, { payload }) {
       const { id, log, ...data } = payload
-      state.oldINC = state.incs.find(item => item.id === id)
-      state.incs = state.incs.map(item =>
-        item.id !== id
-          ? item
-          : ({
-              ...item,
-              ...data,
-              logs: [
-                ...(item?.logs as IncidentLogsForINC[]),
-                {
-                  User: log.User,
-                  id: `log_${log.log.id_incLog}_${item?.logs?.length}`,
-                  time: log.log.time,
-                  log: log.log.log,
-                },
-              ],
-            } as INC),
-      )
+      const index = state.incs.findIndex(inc => inc.id === id)
+      if (index === -1) return
+
+      const current = state.incs[index]
+      if (!state.oldINCById[id]) {
+        state.oldINCById[id] = current
+      }
+      state.incs[index] = {
+        ...current,
+        ...data,
+        logs: [
+          ...(current.logs ?? []),
+          {
+            User: log.User,
+            id: `log_${log.log.id_incLog}_${current.logs?.length ?? 0}`,
+            time: log.log.time,
+            log: log.log.log,
+          },
+        ],
+      }
     },
     changeStatus(state, { payload }) {
       const { id, ...data } = payload
       state.incs = state.incs.map(item =>
         item.id !== id
           ? item
-          : ({
+          : {
               ...item,
               ...createINC(data),
-            } as INC),
+            },
       )
     },
     setExecutor(state, { payload }) {
-      state.incs = [...state.incs, payload]
+      const inc = createINC(payload)
+      state.incs = upsert(state.incs, inc)
     },
-    clearINC(state, { payload }) {
+    clearINC(state, { payload }: PayloadAction<string>) {
       state.incs = state.incs.filter(({ id }) => id !== payload)
     },
   },
@@ -171,59 +171,52 @@ export const engineerSlise = createSlice({
     builder.addCase(getINCsByFieldEngineer.fulfilled, (state, { payload }) => {
       state.isLoadingEngineerINC = false
       state.error = ''
-      const { incs } = payload as AnswerGetEngineerINC
+      const { incs } = payload
       const _incs = createINCData(incs)
       state.incs = _incs
-    })
-    builder.addCase(getINCsByFieldEngineer.pending, state => {
-      state.isLoadingEngineerINC = true
-    })
-    builder.addCase(getINCsByFieldEngineer.rejected, (state, { payload }) => {
-      state.isLoadingEngineerINC = false
-      state.error = payload as string
     })
     builder.addCase(getINCbyID.fulfilled, (state, { payload }) => {
       state.isLoadingEngineerINC = false
       state.error = ''
-      const inc = createINC(payload as INC)
-      state.incs = [...state.incs, inc]
-    })
-    builder.addCase(getINCbyID.pending, state => {
-      state.isLoadingEngineerINC = false
-    })
-    builder.addCase(getINCbyID.rejected, (state, { payload }) => {
-      state.isLoadingEngineerINC = false
-      state.error = payload as string
+      const inc = createINC(payload)
+      state.incs = upsert(state.incs, inc)
     })
     builder.addCase(
       changeINCAddEngineerFiles.fulfilled,
       (state, { payload }) => {
         state.isLoadingEngineerINC = false
         state.error = ''
-        const { incs } = payload?.data as AnswerGetEngineerINC
+        const { incs } = payload.data
         const _incs = createINCData(incs)
         state.incs = _incs
       },
     )
-    builder.addCase(changeINCAddEngineerFiles.pending, state => {
-      state.isLoadingEngineerINC = true
-    })
-    builder.addCase(
-      changeINCAddEngineerFiles.rejected,
-      (state, { payload }) => {
-        state.isLoadingEngineerINC = false
-        state.error = payload as string
-      },
-    )
     builder.addCase(changeStatusDoneSVR.rejected, (state, { meta }) => {
-      state.incs = state.incs.map(item =>
-        item.id === meta.arg.id ? (state.oldINC as INC) : item,
-      )
+      const id = meta.arg.id
+      const snapshot = state.oldINCById[id]
+      if (snapshot) {
+        state.incs = state.incs.map(item =>
+          item.id === meta.arg.id ? snapshot : item,
+        )
+        delete state.oldINCById[id]
+      }
     })
+    builder
+      .addMatcher(isFulfilled(changeStatusDoneSVR), (state, { meta }) => {
+        const id = meta.arg.id
+        if (state.oldINCById[id]) delete state.oldINCById[id]
+      })
+      .addMatcher(isPending(...engineerThunks), state => {
+        state.isLoadingEngineerINC = true
+      })
+      .addMatcher(isRejected(...engineerThunks), (state, { payload }) => {
+        state.isLoadingEngineerINC = false
+        state.error = payload ?? ''
+      })
   },
 })
 
-export const engineerReducer = engineerSlise.reducer
+export const engineerReducer = engineerSlice.reducer
 export const {
   changeFilterStatus,
   setTimeInterval,
@@ -234,4 +227,4 @@ export const {
   changeStatus,
   setExecutor,
   clearINC,
-} = engineerSlise.actions
+} = engineerSlice.actions

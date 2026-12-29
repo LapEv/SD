@@ -1,6 +1,6 @@
 import { JSX } from 'react'
 import { FilesData } from 'store/slices/files/interfaces'
-import { User } from 'storeAuth/interfaces'
+import { User } from 'store/slices/auth/interfaces'
 import { ITheme } from 'themes/themeConfig'
 
 export interface DrawerHeaderProps {

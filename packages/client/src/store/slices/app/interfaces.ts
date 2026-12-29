@@ -1,4 +1,4 @@
-import { AppOptions } from 'storeAuth/interfaces'
+import { AppOptions } from 'store/slices/auth/interfaces'
 
 export interface AppState {
   dataWidth: number

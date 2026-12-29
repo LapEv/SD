@@ -49,7 +49,7 @@ export const SideBar = memo(({ open = false }: SideBarProps) => {
       </MuiDiv>
       <MuiDiv className="sideBarUserAuth">
         <LinkButton
-          onClick={() => user && signout()}
+          onClick={() => user && (signout(), localStorage.removeItem('token'))}
           sx={{ width: '90%', mt: 5, display: open ? 'flex' : 'none' }}
           to={`/${Routes.Login}`}>
           {user ? 'Выйти' : 'Войти'}

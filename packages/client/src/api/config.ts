@@ -1,20 +1,15 @@
 import axios, { InternalAxiosRequestConfig } from 'axios'
-import { store } from 'store/index.store'
-import { setViewFilePanel } from 'store/slices/files'
-import { setModal } from 'store/slices/tableINC'
-import { clearUser } from 'storeAuth/index'
 
 export const ApiEndPoints = {
   User: {
-    Login: 'user/login',
-    SetUser: 'user/setUser',
+    SignIn: 'user/signin',
     newUser: 'user/newUser',
     SignOut: 'user/logout',
     UserInfo: 'user/getUserInfo',
     GetUsers: 'user/getActiveUsers',
-    GetFieldEngineers: 'user/getFieldEngineers',
-    GetDispatchers: 'user/getDispatchers',
-    CheckUser: 'user/checkUser',
+    getFieldEngineers: 'user/getFieldEngineers',
+    getDispatchers: 'user/getDispatchers',
+    checkUser: 'user/checkUser',
     UserFullInfo: 'user/getUserFullInfo',
     ChangePassword: 'user/changePassword',
     ResetPassword: 'user/resetPassword',
@@ -185,29 +180,16 @@ export const url = __BASE_URL__.includes('https')
   ? `${__BASE_URL__}/api/`
   : `http://${__BASE_URL__}:${__SERVER_PORT__}/api/`
 
-const authhost = axios.create({
-  baseURL: url,
-  timeout: 10000,
-  headers: {
-    'Content-Type': 'application/json',
-  },
-})
+const createClient = (contentType: string) =>
+  axios.create({
+    baseURL: url,
+    timeout: 10000,
+    headers: { 'Content-Type': contentType },
+  })
 
-const authFileHost = axios.create({
-  baseURL: url,
-  timeout: 10000,
-  headers: {
-    'Content-Type': 'multipart/form-data',
-  },
-})
-
-const host = axios.create({
-  baseURL: url,
-  timeout: 10000,
-  headers: {
-    'Content-Type': 'application/json',
-  },
-})
+const authhost = createClient('application/json')
+const authFileHost = createClient('multipart/form-data')
+const host = createClient('application/json')
 
 const authInterceptor = (
   config: InternalAxiosRequestConfig,
@@ -218,34 +200,5 @@ const authInterceptor = (
 
 authhost.interceptors.request.use(authInterceptor)
 authFileHost.interceptors.request.use(authInterceptor)
-
-authhost.interceptors.response.use(
-  res => res,
-  error => {
-    if (error.response) {
-      if (error.response.status) {
-        if (
-          (error.response.status === 401 &&
-            error.response.statusText === 'Unauthorized') ||
-          (error.response.status === 403 &&
-            error.response.statusText === 'Forbidden')
-        ) {
-          localStorage.removeItem('token')
-          store.dispatch(clearUser())
-          store.dispatch(setViewFilePanel(false))
-          store.dispatch(
-            setModal({
-              active: false,
-              image: '',
-              id: '',
-              incident: '',
-            }),
-          )
-        }
-      }
-    }
-    return Promise.reject(error)
-  },
-)
 
 export { host, authhost, authFileHost }

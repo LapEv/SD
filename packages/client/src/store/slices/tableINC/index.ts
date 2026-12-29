@@ -92,7 +92,7 @@ const checkfirstElement = (data: IFilterListOptions[]) => {
   )
 }
 
-export const tableINCSlise = createSlice({
+export const tableINCSlice = createSlice({
   name: 'tableINC',
   initialState,
   reducers: {
@@ -293,7 +293,7 @@ export const tableINCSlise = createSlice({
   },
 })
 
-export const tableINCReducer = tableINCSlise.reducer
+export const tableINCReducer = tableINCSlice.reducer
 export const {
   setSettings,
   setSettingsFromTemplate,
@@ -314,4 +314,4 @@ export const {
   setSearchValue,
   setModal,
   setToCloud,
-} = tableINCSlise.actions
+} = tableINCSlice.actions

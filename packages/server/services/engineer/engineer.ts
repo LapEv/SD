@@ -25,7 +25,7 @@ import {
   IIncindentStatuses,
 } from 'models/index.models'
 import type { Request, Response } from 'express'
-const socket = require('utils/socket')
+import { getIOSocket } from 'utils/index.utils'
 
 export class engineerService {
   get Includes() {
@@ -333,9 +333,8 @@ export class engineerService {
         include: this.includes,
         order: this.orderINC,
       })) as IIncindent
-      const token = _req.header('Authorization')?.replace('Bearer ', '')
-      socket.getIO().emit('server_SD', {
-        token,
+      getIOSocket().emit('server_SD', {
+        authorId: userId,
         category: 'incidents',
         action: 'changeINCAddFiles',
         data: socketINC,
@@ -347,12 +346,18 @@ export class engineerService {
     }
   }
   changeStatusDone = async (_req: Request, res: Response) => {
-    const { id, log, ...data } = _req.body
+    const { id, log, authorId, ...data } = _req.body
     try {
       const currentDate = new Date()
       const statusDone = (await IncidentStatusesRepos.findOne({
         where: { statusINC: 'Выполнено' },
       })) as IIncindentStatuses
+
+      if (!statusDone) {
+        return res.status(500).json({
+          message: 'Статус "Выполнено" не найден в справочнике',
+        })
+      }
 
       const obj = {
         _data: {
@@ -370,8 +375,8 @@ export class engineerService {
             'Ошибка с изменением статуса! Попробуйте изменить статус заново или обратитесь к администратору.',
         })
       }
-      const _log = log.log
-      const logs = { ..._log, time: new Date() }
+      const logData = log.log
+      const logs = { ...logData, time: new Date() }
       await IncidentLogsRepos.create(logs)
       const inc = (await IncidentRepos.findOne({
         where: { id },
@@ -379,17 +384,19 @@ export class engineerService {
         order: this.orderINC,
       })) as IIncindent
 
-      const token = _req.header('Authorization')?.replace('Bearer ', '')
-      socket.getIO().emit('server_SD', {
-        token,
+      getIOSocket().emit('server_SD', {
+        authorId,
         category: 'incidents',
         action: 'changeStatus',
         data: inc,
       })
 
-      res.status(200).json()
+      res.status(200).end()
     } catch (err) {
-      res.status(500).json({ error: ['db error', err as Error] })
+      console.error('changeStatusDone db error:', err)
+      res.status(500).json({
+        message: 'Ошибка базы данных при изменении статуса',
+      })
     }
   }
 }

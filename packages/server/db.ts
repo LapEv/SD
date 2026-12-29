@@ -34,11 +34,8 @@ import {
   throughContractsModels,
   throughContractsIncStatusses,
 } from 'models/index.models'
-import dotenv from 'dotenv'
 import { isDev } from 'data/app'
 import { firstStart } from 'data/firstStart/index.startData'
-
-dotenv.config({ path: '../../.env' })
 
 const {
   POSTGRES_USER,
@@ -480,5 +477,6 @@ export async function db() {
     await firstStart()
   } catch (error) {
     console.error('Unable to connect to the database: ', error)
+    process.exit(1)
   }
 }

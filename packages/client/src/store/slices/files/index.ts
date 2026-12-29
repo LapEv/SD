@@ -1,5 +1,16 @@
-import { createSlice } from '@reduxjs/toolkit'
-import { FilesData, FilesState, ICheckViewFiles } from './interfaces'
+import {
+  createSlice,
+  isFulfilled,
+  isPending,
+  isRejected,
+  PayloadAction,
+} from '@reduxjs/toolkit'
+import {
+  AddActsModal,
+  FilesState,
+  ICheckViewFiles,
+  IViewFiles,
+} from './interfaces'
 import { getFile, getFilesData, getViewFile, uploadFiles } from 'api/index.api'
 
 const initialState: FilesState = {
@@ -15,6 +26,8 @@ const initialState: FilesState = {
   addAct: { status: false, incident: '', id_incFiles: '', files: [] },
 }
 
+const filesThunks = [getFile, getFilesData, getViewFile, uploadFiles] as const
+
 export const filesSlice = createSlice({
   name: 'files',
   initialState,
@@ -22,17 +35,17 @@ export const filesSlice = createSlice({
     resetUploadFiles(state) {
       state.uploadedFiles = []
     },
-    setViewFiles(state, action) {
-      state.viewFiles = action.payload
+    setViewFiles(state, { payload }: PayloadAction<IViewFiles>) {
+      state.viewFiles = payload
     },
-    setViewFilePanel(state, action) {
-      state.viewFilePanel = action.payload
+    setViewFilePanel(state, { payload }: PayloadAction<boolean>) {
+      state.viewFilePanel = payload
     },
-    setAddAct(state, action) {
-      state.addAct = action.payload
+    setAddAct(state, { payload }: PayloadAction<AddActsModal>) {
+      state.addAct = payload
     },
-    checkViewFiles(state, { payload }) {
-      const { id, files } = payload as ICheckViewFiles
+    checkViewFiles(state, { payload }: PayloadAction<ICheckViewFiles>) {
+      const { id, files } = payload
       const _files = files?.map(item =>
         item.id ? item : { ...item, id: item.path },
       )
@@ -43,56 +56,32 @@ export const filesSlice = createSlice({
   },
   extraReducers: builder => {
     builder.addCase(getFilesData.fulfilled, (state, { payload }) => {
-      state.isLoadingFiles = false
-      state.error = ''
-      state.filesData = payload as FilesData[]
-    })
-    builder.addCase(getFilesData.pending, state => {
-      state.isLoadingFiles = true
-    })
-    builder.addCase(getFilesData.rejected, (state, { payload }) => {
-      state.isLoadingFiles = false
-      state.error = payload as string
+      state.filesData = payload
     })
     builder.addCase(getFile.fulfilled, (state, { payload }) => {
-      state.isLoadingFiles = false
-      state.error = ''
-      state.files = payload as string
-    })
-    builder.addCase(getFile.pending, state => {
-      state.isLoadingFiles = true
-    })
-    builder.addCase(getFile.rejected, (state, { payload }) => {
-      state.isLoadingFiles = false
-      state.error = payload as string
+      state.files = payload
     })
     builder.addCase(getViewFile.fulfilled, (state, { payload }) => {
-      state.isLoadingFiles = false
-      state.error = ''
       const _newViewFiles = state.viewFiles.files?.map(item =>
-        item.id === payload?.id ? { ...item, src: payload?.data } : item,
+        item.id === payload.id ? { ...item, src: payload?.data } : item,
       )
       state.viewFiles.files = _newViewFiles
     })
-    builder.addCase(getViewFile.pending, state => {
-      state.isLoadingFiles = true
-    })
-    builder.addCase(getViewFile.rejected, (state, { payload }) => {
-      state.isLoadingFiles = false
-      state.error = payload as string
-    })
     builder.addCase(uploadFiles.fulfilled, (state, { payload }) => {
-      state.isLoadingFiles = false
-      state.error = ''
-      state.uploadedFiles = payload?.data as FilesData[]
+      state.uploadedFiles = payload.data
     })
-    builder.addCase(uploadFiles.pending, state => {
-      state.isLoadingFiles = true
-    })
-    builder.addCase(uploadFiles.rejected, (state, { payload }) => {
-      state.isLoadingFiles = false
-      state.error = payload as string
-    })
+    builder
+      .addMatcher(isFulfilled(...filesThunks), state => {
+        state.isLoadingFiles = false
+        state.error = ''
+      })
+      .addMatcher(isPending(...filesThunks), state => {
+        state.isLoadingFiles = true
+      })
+      .addMatcher(isRejected(...filesThunks), (state, { payload }) => {
+        state.isLoadingFiles = false
+        state.error = (payload as string) ?? ''
+      })
   },
 })
 

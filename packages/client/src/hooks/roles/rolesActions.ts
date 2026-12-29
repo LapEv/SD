@@ -1,9 +1,9 @@
+import { ChangeNameRole } from 'store/slices/roles/interfaces'
 import {
-  ChangeNameRole,
   ChangeNameRolesGroup,
   NewRole,
   NewRolesGroup,
-} from 'storeRoles/interfaces'
+} from 'store/slices/roles/interfaces'
 
 export interface RolesActions {
   getRoles: () => void

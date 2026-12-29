@@ -13,15 +13,15 @@ import {
   changeSLA,
   changeOLA,
 } from 'api/index.api'
-import { setActiveList, setActiveSLA } from 'store/slices/sla'
+import { setActiveSection, setActiveSLA } from 'store/slices/sla'
+import { useMemo } from 'react'
 
 export function useSLA(): [SLAState, SLAActions] {
   const sla = useSelector((state: RootState) => state.sla)
   const dispatch = useAppDispatch()
 
-  return [
-    sla,
-    {
+  const actions = useMemo<SLAActions>(
+    () => ({
       getSLA() {
         dispatch(getSLA())
       },
@@ -49,9 +49,11 @@ export function useSLA(): [SLAState, SLAActions] {
       setActiveSLA(id) {
         dispatch(setActiveSLA(id))
       },
-      setActiveList(id) {
-        dispatch(setActiveList(id))
+      setActiveSection(id) {
+        dispatch(setActiveSection(id))
       },
-    },
-  ]
+    }),
+    [dispatch],
+  )
+  return [sla, actions]
 }

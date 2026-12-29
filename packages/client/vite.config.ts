@@ -33,12 +33,6 @@ export default defineConfig(({ mode }) => {
         hoks: path.resolve(__dirname, './src/hoks'),
         hooks: path.resolve(__dirname, './src/hooks'),
         store: path.resolve(__dirname, './src/store'),
-        storeRoles: path.resolve(__dirname, './src/store/slices/roles/'),
-        storeAuth: path.resolve(__dirname, './src/store/slices/auth/'),
-        storeStructure: path.resolve(
-          __dirname,
-          './src/store/slices/structure/',
-        ),
         themes: path.resolve(__dirname, './src/themes/'),
       },
       dedupe: ['react', 'react-dom', '@mui/material', '@mui/x-date-pickers'],

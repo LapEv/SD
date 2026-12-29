@@ -18,7 +18,7 @@ import {
   MuiDiv,
 } from 'components/index.components'
 import { useAuth, useFilteredData, useSystem } from 'hooks/index.hooks'
-import { User } from 'storeAuth/interfaces'
+import { User } from 'store/slices/auth/interfaces'
 import { MapResetPasswordNameInputFields } from '../data'
 import LockResetIcon from '@mui/icons-material/LockReset'
 

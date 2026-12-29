@@ -7,13 +7,14 @@ import { useSLA } from 'hooks/index.hooks'
 import { SLAList } from '.'
 
 export const ServiceList = memo(({ name, label }: IServiceList) => {
-  const [{ sla, ola, activeList }, { setActiveList, getSLA, getOLA }] = useSLA()
+  const [{ sla, ola, activeSection }, { setActiveSection, getSLA, getOLA }] =
+    useSLA()
   const [open, setOpen] = useState<boolean>(false)
   const [data, setData] = useState<IServiceListDataPage[]>([])
 
   const handleClick = () => {
     setOpen(!open)
-    setActiveList(name as string)
+    setActiveSection(name as string)
   }
 
   useEffect(() => {
@@ -73,15 +74,15 @@ export const ServiceList = memo(({ name, label }: IServiceList) => {
   }, [ola])
 
   useEffect(() => {
-    if (activeList !== name) {
+    if (activeSection !== name) {
       setOpen(false)
     }
-    if (activeList === 'ola') {
+    if (activeSection === 'ola') {
       getOLA()
       return
     }
     getSLA()
-  }, [activeList])
+  }, [activeSection])
 
   return (
     <MuiDiv className={'containerCollapse'}>

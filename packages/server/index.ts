@@ -1,4 +1,4 @@
-import * as dotenv from 'dotenv'
+import 'data/env'
 import cors from 'cors'
 import express, { Express } from 'express'
 import { createServer } from 'vite'
@@ -17,7 +17,6 @@ import fileUpload from 'express-fileupload'
 
 async function init() {
   await db()
-  dotenv.config({ path: '../../.env' })
   const app: Express = express()
 
   const systemOptions = (await SystemRepos.findAll({})) as ISystem[]
@@ -27,7 +26,7 @@ async function init() {
     fileUpload({
       createParentPath: true,
       limits: {
-        fileSize: maxSizeFileUpload * 1024 * 1024 * 1024, //20MB max file(s) size
+        fileSize: maxSizeFileUpload * 1024 * 1024 * 1024,
       },
       tempFileDir: filesPath as string,
     }),
@@ -36,7 +35,6 @@ async function init() {
   app.use(express.json({ limit: '50mb' }))
   const corsOptions = {
     origin: [
-      `http://127.0.0.1:${process.env.CLIENT_PORT}`,
       `http://127.0.0.1:${process.env.CLIENT_PORT}`,
       `http://localhost:${process.env.CLIENT_PORT}`,
       `http://127.0.0.1:${process.env.SERVER_PORT}`,
@@ -51,7 +49,7 @@ async function init() {
     optionSuccessStatus: 200,
   }
   app.use(cors(corsOptions))
-  app.use(express.json())
+
   const port = Number(process.env.SERVER_PORT) || 3002
 
   app.use('/api', apiRouter)

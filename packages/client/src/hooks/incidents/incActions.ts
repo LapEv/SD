@@ -24,8 +24,8 @@ export interface INCActions {
   getTypesOfWork: () => void
   getTypesCompletedWork: () => void
   newINC: (data: AddINC) => void
-  newINCSocket: (data: AddINC) => void
-  newINCfromMailSocket: (data: AddINC) => void
+  newINCSocket: (data: INC) => void
+  newINCfromMailSocket: (data: INC) => void
   newIncidentStatuses: (data: AddINCStatuses) => void
   newTypesOfWork: (data: AddTypesOfWork) => void
   newTypeCompletedWork: (data: AddTypesCompletedWork) => void
@@ -46,7 +46,5 @@ export interface INCActions {
   changeTypesOfWork: (data: ChangeTypesOfWork) => void
   changeTypesCompletedWork: (data: ChangeTypesCompletedWork) => void
   setLoadingINC: (data: boolean) => void
-  setFilteredLength: (data: number) => void
-  setFiltered: (data: INC[]) => void
   checkForCloseINC: () => void
 }

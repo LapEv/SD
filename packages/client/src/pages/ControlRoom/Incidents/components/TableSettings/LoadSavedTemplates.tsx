@@ -79,7 +79,11 @@ export const LoadSavedTemplates = ({
           ...user.appOptions,
           savedTemplates: _savedTemplates,
         }
-        changeUserAppOptions({ id: user.id as string, appOptions })
+        changeUserAppOptions({
+          id: user.id as string,
+          appOptions,
+          message: true,
+        })
       }
     }
     if (type === 'delete' && answer) {
@@ -91,7 +95,11 @@ export const LoadSavedTemplates = ({
           ...user.appOptions,
           savedTemplates: _savedTemplates,
         }
-        changeUserAppOptions({ id: user.id as string, appOptions })
+        changeUserAppOptions({
+          id: user.id as string,
+          appOptions,
+          message: true,
+        })
       }
     }
   }

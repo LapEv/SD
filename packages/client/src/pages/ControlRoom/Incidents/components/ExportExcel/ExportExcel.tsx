@@ -1,35 +1,20 @@
-import { IconButton, Tooltip } from '@mui/material'
-import FileDownloadOutlinedIcon from '@mui/icons-material/FileDownloadOutlined'
+import { useFilterINCData } from 'hooks/index.hooks'
 import * as XLSX from 'xlsx'
-import { useIncidents } from 'hooks/index.hooks'
 import { prepareDataINCs } from './prepareDataINCs'
+import { useEffect } from 'react'
+import { IExportExcel } from '../../interfaces'
 
-export const ExportExcel = () => {
-  const [{ filtered }] = useIncidents()
+export const ExportExcel = ({ setExportExcel }: IExportExcel) => {
+  const filteredINCs = useFilterINCData()
 
-  const prepareData = () => {
-    const dataINCs = prepareDataINCs(filtered)
+  useEffect(() => {
+    const dataINCs = prepareDataINCs(filteredINCs)
     const workbook = XLSX.utils.book_new()
     const worksheet = XLSX.utils.aoa_to_sheet(dataINCs)
     XLSX.utils.book_append_sheet(workbook, worksheet, 'INCs')
     XLSX.writeFile(workbook, 'incidents.xlsx')
-  }
+    setExportExcel(false)
+  }, [])
 
-  return (
-    <>
-      <Tooltip
-        title="Export XLS"
-        enterDelay={300}
-        leaveDelay={100}
-        placement="top">
-        <IconButton
-          id="exportExcel-menu-trigger"
-          aria-haspopup="true"
-          className={'exportExcelIconButton'}
-          onClick={prepareData}>
-          <FileDownloadOutlinedIcon className={'exportExcelIcon'} />
-        </IconButton>
-      </Tooltip>
-    </>
-  )
+  return <></>
 }

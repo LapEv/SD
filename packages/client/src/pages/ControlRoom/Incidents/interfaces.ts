@@ -73,12 +73,7 @@ export interface INC_HeadCell {
 }
 
 export type INC_CellType =
-  | 'value'
-  | 'system'
-  | 'custom'
-  | 'dateTime'
-  | 'boolean'
-  | 'list'
+  'value' | 'system' | 'custom' | 'dateTime' | 'boolean' | 'list'
 
 export interface AnswerIndicatorData {
   percent: number
@@ -96,8 +91,6 @@ export interface IIndicatorCell {
   classContainer?: string
   theme: 'light' | 'dark'
 }
-
-export interface ICustomToolbar {}
 
 export interface Settings {
   dense: boolean
@@ -505,4 +498,13 @@ export interface ISocketData {
   userID?: string
   userShortName?: string
   _incident?: string
+}
+
+export interface IPrintType {
+  printType: string
+  setPrintType: (data: string) => void
+}
+
+export interface IExportExcel {
+  setExportExcel: (data: boolean) => void
 }

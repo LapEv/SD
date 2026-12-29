@@ -61,7 +61,7 @@ export const SavedButtonTemplate = ({
         ...user.appOptions,
         savedTemplates: _savedTemplates,
       }
-      changeUserAppOptions({ id: user.id as string, appOptions })
+      changeUserAppOptions({ id: user.id as string, appOptions, message: true })
       setModal({ ...modal, image: '', id: '' })
       setSettingsMenuOpen(false)
     }

@@ -21,14 +21,14 @@ import {
   setAddAct,
   checkViewFiles,
 } from 'store/slices/files'
+import { useMemo } from 'react'
 
 export function useFiles(): [FilesState, FilesActions] {
   const files = useSelector((state: RootState) => state.files)
   const dispatch = useAppDispatch()
 
-  return [
-    files,
-    {
+  const actions = useMemo<FilesActions>(
+    () => ({
       getFilesData() {
         dispatch(getFilesData())
       },
@@ -71,6 +71,8 @@ export function useFiles(): [FilesState, FilesActions] {
       checkViewFiles(data) {
         dispatch(checkViewFiles(data))
       },
-    },
-  ]
+    }),
+    [dispatch],
+  )
+  return [files, actions]
 }

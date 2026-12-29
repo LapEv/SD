@@ -2,7 +2,7 @@ import { Collapse, ListItemButton, ListItemText } from '@mui/material'
 import { RotateButton, SwitchMUI, MuiDiv } from 'components/index.components'
 import { memo, useState } from 'react'
 import { useAuth, useApp } from 'hooks/index.hooks'
-import { ThemeMode } from 'storeAuth/interfaces'
+import { ThemeMode } from 'store/slices/auth/interfaces'
 
 export const ProfileAppOptions = memo(() => {
   const [{ user }, { changeUserAppOptions }] = useAuth()
@@ -25,13 +25,13 @@ export const ProfileAppOptions = memo(() => {
       ...user.appOptions,
       theme: (theme ? 'light' : 'dark') as ThemeMode,
     }
-    changeUserAppOptions({ id: user.id as string, appOptions })
+    changeUserAppOptions({ id: user.id as string, appOptions, message: true })
   }
 
   const handleChangeFont = () => {
     setFont(!font)
     const appOptions = { ...user.appOptions, font: font ? 'large' : 'small' }
-    changeUserAppOptions({ id: user.id as string, appOptions })
+    changeUserAppOptions({ id: user.id as string, appOptions, message: true })
   }
 
   return (

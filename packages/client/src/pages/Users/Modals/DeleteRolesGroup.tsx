@@ -11,7 +11,7 @@ import {
   MuiDiv,
 } from 'components/index.components'
 import { useRoles, useFilteredData } from 'hooks/index.hooks'
-import { RolesGroup } from 'storeRoles/interfaces'
+import { RolesGroup } from 'store/slices/roles/interfaces'
 
 export const DeleteRolesGroup = memo(
   React.forwardRef<unknown, ChooseModalProps>(

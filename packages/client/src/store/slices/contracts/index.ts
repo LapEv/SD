@@ -1,5 +1,11 @@
-import { createSlice } from '@reduxjs/toolkit'
-import { Contracts, ContractsState } from './interfaces'
+import {
+  createSlice,
+  isFulfilled,
+  isPending,
+  isRejected,
+  PayloadAction,
+} from '@reduxjs/toolkit'
+import { ContractsState } from './interfaces'
 import {
   changeContract,
   deleteContract,
@@ -13,94 +19,45 @@ const initialState: ContractsState = {
   contracts: [],
   activeContract: '',
   isLoadingContracts: false,
+  error: '',
 }
 
-export const contractsSlise = createSlice({
+const contractsThunks = [
+  changeContract,
+  deleteContract,
+  getContracts,
+  getContractsByClientID,
+  newContract,
+  newContractName,
+] as const
+
+export const contractsSlice = createSlice({
   name: 'contracts',
   initialState,
   reducers: {
-    setActiveContract(state, action) {
-      state.activeContract = action.payload
+    setActiveContract(state, { payload }: PayloadAction<string>) {
+      state.activeContract = payload
     },
     resetContracts(state) {
       state.contracts = []
     },
   },
   extraReducers: builder => {
-    builder.addCase(getContracts.fulfilled, (state, { payload }) => {
-      state.isLoadingContracts = false
-      state.error = ''
-      state.contracts = payload as Contracts[]
-    })
-    builder.addCase(getContracts.pending, state => {
-      state.isLoadingContracts = true
-    })
-    builder.addCase(getContracts.rejected, (state, { payload }) => {
-      state.isLoadingContracts = false
-      state.error = payload as string
-    })
-    builder.addCase(getContractsByClientID.fulfilled, (state, { payload }) => {
-      state.isLoadingContracts = false
-      state.error = ''
-      state.contracts = payload as Contracts[]
-    })
-    builder.addCase(getContractsByClientID.pending, state => {
-      state.isLoadingContracts = true
-    })
-    builder.addCase(getContractsByClientID.rejected, (state, { payload }) => {
-      state.isLoadingContracts = false
-      state.error = payload as string
-    })
-    builder.addCase(newContract.fulfilled, (state, { payload }) => {
-      state.isLoadingContracts = false
-      state.error = ''
-      state.contracts = payload?.data as Contracts[]
-    })
-    builder.addCase(newContract.pending, state => {
-      state.isLoadingContracts = true
-    })
-    builder.addCase(newContract.rejected, (state, { payload }) => {
-      state.isLoadingContracts = false
-      state.error = payload as string
-    })
-    builder.addCase(newContractName.fulfilled, (state, { payload }) => {
-      state.isLoadingContracts = false
-      state.error = ''
-      state.contracts = payload?.data as Contracts[]
-    })
-    builder.addCase(newContractName.pending, state => {
-      state.isLoadingContracts = true
-    })
-    builder.addCase(newContractName.rejected, (state, { payload }) => {
-      state.isLoadingContracts = false
-      state.error = payload as string
-    })
-    builder.addCase(deleteContract.fulfilled, (state, { payload }) => {
-      state.isLoadingContracts = false
-      state.error = ''
-      state.contracts = payload?.data as Contracts[]
-    })
-    builder.addCase(deleteContract.pending, state => {
-      state.isLoadingContracts = true
-    })
-    builder.addCase(deleteContract.rejected, (state, { payload }) => {
-      state.isLoadingContracts = false
-      state.error = payload as string
-    })
-    builder.addCase(changeContract.fulfilled, (state, { payload }) => {
-      state.isLoadingContracts = false
-      state.error = ''
-      state.contracts = payload?.data as Contracts[]
-    })
-    builder.addCase(changeContract.pending, state => {
-      state.isLoadingContracts = true
-    })
-    builder.addCase(changeContract.rejected, (state, { payload }) => {
-      state.isLoadingContracts = false
-      state.error = payload as string
-    })
+    builder
+      .addMatcher(isFulfilled(...contractsThunks), (state, { payload }) => {
+        state.contracts = payload.data
+        state.isLoadingContracts = false
+        state.error = ''
+      })
+      .addMatcher(isPending(...contractsThunks), state => {
+        state.isLoadingContracts = true
+      })
+      .addMatcher(isRejected(...contractsThunks), (state, { payload }) => {
+        state.isLoadingContracts = false
+        state.error = payload ?? ''
+      })
   },
 })
 
-export const contractsReducer = contractsSlise.reducer
-export const { setActiveContract, resetContracts } = contractsSlise.actions
+export const contractsReducer = contractsSlice.reducer
+export const { setActiveContract, resetContracts } = contractsSlice.actions

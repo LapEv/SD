@@ -5,88 +5,80 @@ import {
   Contracts,
   NewContractName,
 } from 'store/slices/contracts/interfaces'
-import axios from 'axios'
-import { ValidationError } from 'api/interfaces'
+import { handleApiError, handleApiSuccess } from 'api/handleApi'
+import { WithMessage, WithoutMessage } from 'api/interfaces'
 
-export const getContracts = createAsyncThunk(
-  'contracts/getContracts',
-  async (_, thunkAPI) => {
-    try {
-      const { data } = await authhost.get<Contracts[]>(
-        ApiEndPoints.Contracts.getContracts,
-      )
-      return data
-    } catch (error) {
-      if (axios.isAxiosError<ValidationError, Record<string, unknown>>(error)) {
-        return thunkAPI.rejectWithValue(
-          `Не удалось получить данные по контрактам: \n${
-            error.response?.data.message ?? error.response?.data
-          }`,
-        )
-      } else {
-        console.error(error)
-      }
+export const getContracts = createAsyncThunk<
+  WithoutMessage<Contracts[]>,
+  void,
+  { rejectValue: string }
+>('contracts/getContracts', async (_, thunkAPI) => {
+  try {
+    const { data } = await authhost.get<Contracts[]>(
+      ApiEndPoints.Contracts.getContracts,
+    )
+    return { data }
+  } catch (error) {
+    return handleApiError(
+      error,
+      'Не удалось получить данные по контрактам: ',
+      thunkAPI.rejectWithValue,
+    )
+  }
+})
+
+export const getContractsByClientID = createAsyncThunk<
+  WithoutMessage<Contracts[]>,
+  string,
+  { rejectValue: string }
+>('contracts/getContractsByClientID', async (id_client: string, thunkAPI) => {
+  try {
+    const { data } = await authhost.post<Contracts[]>(
+      ApiEndPoints.Contracts.getContractsByClientID,
+      { id_client },
+    )
+    return { data }
+  } catch (error) {
+    return handleApiError(
+      error,
+      'Не удалось получить контракты выбранного клиента: ',
+      thunkAPI.rejectWithValue,
+    )
+  }
+})
+
+export const newContract = createAsyncThunk<
+  WithMessage<Contracts[]>,
+  Contracts,
+  { rejectValue: string }
+>('contracts/newContract', async (contract: Contracts, thunkAPI) => {
+  try {
+    const { data } = await authhost.post<Contracts[]>(
+      ApiEndPoints.Contracts.newContract,
+      contract,
+    )
+    return {
+      data,
+      ...handleApiSuccess('Новый контракт добавлен'),
     }
-  },
-)
+  } catch (error) {
+    return handleApiError(
+      error,
+      'Не удалось создать новый контракт: ',
+      thunkAPI.rejectWithValue,
+    )
+  }
+})
 
-export const getContractsByClientID = createAsyncThunk(
-  'contracts/getContractsByClientID',
-  async (id_client: string, thunkAPI) => {
-    try {
-      const { data } = await authhost.post<Contracts[]>(
-        ApiEndPoints.Contracts.getContractsByClientID,
-        { id_client },
-      )
-      return data
-    } catch (error) {
-      if (axios.isAxiosError<ValidationError, Record<string, unknown>>(error)) {
-        return thunkAPI.rejectWithValue(
-          `Не удалось получить данные по контрактам ID клиента: \n${
-            error.response?.data.message ?? error.response?.data
-          }`,
-        )
-      } else {
-        console.error(error)
-      }
-    }
-  },
-)
-
-export const newContract = createAsyncThunk(
-  'contracts/newContract',
-  async (contract: Contracts, thunkAPI) => {
-    try {
-      const { data } = await authhost.post(
-        ApiEndPoints.Contracts.newContract,
-        contract,
-      )
-      return {
-        data,
-        message: {
-          text: 'Новый контракт добавлен!',
-          type: 'success',
-        },
-      }
-    } catch (error) {
-      if (axios.isAxiosError<ValidationError, Record<string, unknown>>(error)) {
-        return thunkAPI.rejectWithValue(
-          `Не удалось создать новый контракт: \n${
-            error.response?.data.message ?? error.response?.data
-          }`,
-        )
-      } else {
-        console.error(error)
-      }
-    }
-  },
-)
-
-export const newContractName = createAsyncThunk(
+export const newContractName = createAsyncThunk<
+  WithMessage<Contracts[]>,
+  NewContractName,
+  { rejectValue: string }
+>(
   'contracts/newContractName',
   async ({ contract, id, id_client }: NewContractName, thunkAPI) => {
     try {
-      const { data } = await authhost.post(
+      const { data } = await authhost.post<Contracts[]>(
         ApiEndPoints.Contracts.newContractName,
         {
           contract,
@@ -96,106 +88,62 @@ export const newContractName = createAsyncThunk(
       )
       return {
         data,
-        message: {
-          text: 'Наименование контракта изменено!',
-          type: 'success',
-        },
+        ...handleApiSuccess('Наименование контракта изменено'),
       }
     } catch (error) {
-      if (axios.isAxiosError<ValidationError, Record<string, unknown>>(error)) {
-        return thunkAPI.rejectWithValue(
-          `Не удалось создать новый контракт: \n${
-            error.response?.data.message ?? error.response?.data
-          }`,
-        )
-      } else {
-        console.error(error)
-      }
+      return handleApiError(
+        error,
+        'Не удалось изменить наименование контракта: ',
+        thunkAPI.rejectWithValue,
+      )
     }
   },
 )
 
-export const deleteContract = createAsyncThunk(
-  'contracts/deleteContract',
-  async (selectedContracts: string[], thunkAPI) => {
-    try {
-      const { data } = await authhost.post(
-        ApiEndPoints.Contracts.deleteContract,
-        {
-          selectedContracts,
-        },
-      )
-      return {
-        data,
-        message: {
-          text: 'Контракты удалены',
-          type: 'success',
-        },
-      }
-    } catch (error) {
-      if (axios.isAxiosError<ValidationError, Record<string, unknown>>(error)) {
-        return thunkAPI.rejectWithValue(
-          `Не удалось удалить контракты: \n${
-            error.response?.data.message ?? error.response?.data
-          }`,
-        )
-      } else {
-        console.error(error)
-      }
+export const deleteContract = createAsyncThunk<
+  WithMessage<Contracts[]>,
+  string[],
+  { rejectValue: string }
+>('contracts/deleteContract', async (selectedContracts: string[], thunkAPI) => {
+  try {
+    const { data } = await authhost.post<Contracts[]>(
+      ApiEndPoints.Contracts.deleteContract,
+      {
+        selectedContracts,
+      },
+    )
+    return {
+      data,
+      ...handleApiSuccess('Контракты удалены'),
     }
-  },
-)
+  } catch (error) {
+    return handleApiError(
+      error,
+      'Не удалось удалить контракты: ',
+      thunkAPI.rejectWithValue,
+    )
+  }
+})
 
-export const changeContract = createAsyncThunk(
-  'contracts/changeContract',
-  async (
-    {
-      number,
-      date,
-      sla,
-      equipment,
-      model,
-      objects,
-      incStatusses,
-      id,
-      notificationEmail,
-      id_client,
-    }: ChangeContract,
-    thunkAPI,
-  ) => {
-    try {
-      const { data } = await authhost.post(
-        ApiEndPoints.Contracts.changeContract,
-        {
-          number,
-          date,
-          notificationEmail,
-          sla,
-          equipment,
-          model,
-          objects,
-          incStatusses,
-          id,
-          id_client,
-        },
-      )
-      return {
-        data,
-        message: {
-          text: 'Контракт изменен!',
-          type: 'success',
-        },
-      }
-    } catch (error) {
-      if (axios.isAxiosError<ValidationError, Record<string, unknown>>(error)) {
-        return thunkAPI.rejectWithValue(
-          `Не удалось изменить контракт: \n${
-            error.response?.data.message ?? error.response?.data
-          }`,
-        )
-      } else {
-        console.error(error)
-      }
+export const changeContract = createAsyncThunk<
+  WithMessage<Contracts[]>,
+  ChangeContract,
+  { rejectValue: string }
+>('contracts/changeContract', async (arg: ChangeContract, thunkAPI) => {
+  try {
+    const { data } = await authhost.post<Contracts[]>(
+      ApiEndPoints.Contracts.changeContract,
+      arg,
+    )
+    return {
+      data,
+      ...handleApiSuccess('Контракт изменен'),
     }
-  },
-)
+  } catch (error) {
+    return handleApiError(
+      error,
+      'Не удалось изменить контракт: ',
+      thunkAPI.rejectWithValue,
+    )
+  }
+})

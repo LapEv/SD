@@ -663,7 +663,7 @@ export class incidentService {
     })) as IIncindent
 
     getIOSocket().emit('server_SD', {
-      token: null,
+      authorId: null,
       category: 'incidents',
       action: 'newINCfromMail',
       data: inc,
@@ -822,9 +822,8 @@ export class incidentService {
             })) as IIncindent)
           : inc
 
-      const token = _req.header('Authorization')?.replace('Bearer ', '')
       getIOSocket().emit('server_SD', {
-        token,
+        authorId: responsibleID,
         category: 'incidents',
         action: 'newINC',
         data: socketINC,
@@ -1066,7 +1065,7 @@ export class incidentService {
     }
   }
   changeINC = async (_req: Request, res: Response) => {
-    const { editINC, logs, endDate } = _req.body
+    const { editINC, logs, endDate, authorId } = _req.body
     const { id, ...data } = editINC
     try {
       const isUpdate = await IncidentRepos.update(id, { ...data })
@@ -1093,9 +1092,8 @@ export class incidentService {
         include: this.includes,
         order: this.orderINC,
       })) as IIncindent
-      const token = _req.header('Authorization')?.replace('Bearer ', '')
       getIOSocket().emit('server_SD', {
-        token,
+        authorId,
         category: 'incidents',
         action: 'changeINC',
         data: socketINC,
@@ -1107,7 +1105,7 @@ export class incidentService {
     }
   }
   changeINCAddFiles = async (_req: Request, res: Response) => {
-    const { logs, endDate, id } = _req.body
+    const { logs, endDate, id, authorId } = _req.body
     try {
       if (logs.length > 0) {
         const log = (logs as IIncidentLogs[]).map(item => {
@@ -1134,9 +1132,8 @@ export class incidentService {
         include: this.includes,
         order: this.orderINC,
       })) as IIncindent
-      const token = _req.header('Authorization')?.replace('Bearer ', '')
       getIOSocket().emit('server_SD', {
-        token,
+        authorId,
         category: 'incidents',
         action: 'changeINCAddFiles',
         data: socketINC,
@@ -1171,15 +1168,14 @@ export class incidentService {
         include: this.includes,
         order: this.orderINC,
       })) as IIncindent
-      const token = _req.header('Authorization')?.replace('Bearer ', '')
       getIOSocket().emit('server_SD', {
-        token,
+        authorId: userID,
         category: 'incidents',
         action: 'changeExecutor',
         data: inc,
       })
 
-      res.status(200).json()
+      res.status(200).end()
     } catch (err) {
       res.status(500).json({ error: ['db error', err as Error] })
     }
@@ -1204,9 +1200,8 @@ export class incidentService {
             'Ошибка с назначением ответственного! Попробуйте назначить ответственного заново или обратитесь к администратору.',
         })
       }
-      const token = _req.header('Authorization')?.replace('Bearer ', '')
       getIOSocket().emit('server_SD', {
-        token,
+        authorId: userID,
         category: 'incidents',
         action: 'changeResponsible',
         data: {
@@ -1224,13 +1219,13 @@ export class incidentService {
         log: `${AppConst.ActionComment.changeResponsible.first}${incident}${AppConst.ActionComment.changeResponsible.second}${responsible}`,
         id_incLogUser: userID,
       })
-      res.status(200).json()
+      res.status(200).end()
     } catch (err) {
       res.status(500).json({ error: ['db error', err as Error] })
     }
   }
   changeStatus = async (_req: Request, res: Response) => {
-    const { id, log, ...data } = _req.body
+    const { id, log, authorId, ...data } = _req.body
     try {
       const obj = await this.prepareStatusObj(data, id)
       const isUpdate = await IncidentRepos.update(id, obj._data)
@@ -1249,9 +1244,8 @@ export class incidentService {
         order: this.orderINC,
       })) as IIncindent
 
-      const token = _req.header('Authorization')?.replace('Bearer ', '')
       getIOSocket().emit('server_SD', {
-        token,
+        authorId,
         category: 'incidents',
         action: 'changeStatus',
         data: inc,
@@ -1304,7 +1298,7 @@ export class incidentService {
           : null
 
       if (resultMailNotifications === null) {
-        return res.status(200).json()
+        return res.status(200).end()
       }
       const logResultMailNotifications = resultMailNotifications?.status
         ? AppConst.mailNotifications.successSend
@@ -1317,7 +1311,7 @@ export class incidentService {
           isSystem: true,
         })
       }
-      res.status(200).json()
+      res.status(200).end()
     } catch (err) {
       res.status(500).json({ error: ['db error', err as Error] })
     }
